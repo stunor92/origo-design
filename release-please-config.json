@@ -1,7 +1,9 @@
 {
   "release-type": "simple",
   "include-v-in-tag": false,
+  "include-component-in-tag": false,
   "bump-minor-pre-major": true,
+  "initial-version": "0.1.0",
   "packages": {
     ".": {
       "package-name": "origo-design",
