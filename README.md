@@ -78,7 +78,8 @@ request open against `main`; merging it tags the version, creates the GitHub rel
 [`release.yml`](.github/workflows/release.yml) publishes the library:
 
 1. it unpacks the Maven folder attached to the previous release (`maven-repo.zip`),
-2. publishes the new version on top of it,
+2. publishes the new version to Maven Local and moves it on top (`scripts/stage-maven-repo.py`, which also writes
+   the metadata and checksums a remote repository has),
 3. attaches the folder, now with every version, to the new release,
 4. and deploys the same folder to GitHub Pages.
 

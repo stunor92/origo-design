@@ -30,9 +30,7 @@ jobs:
 
       - uses: actions/cache@v5
         with:
-          path: |
-            ~/.cache/JetBrains/Kotlin
-            ~/.m2/repository
+          path: ~/.cache/JetBrains/Kotlin
           key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', 'design/module.yaml') }}
           restore-keys: ${{ runner.os }}-toolchain-
 

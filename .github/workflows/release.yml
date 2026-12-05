@@ -4,7 +4,8 @@ name: Release
 # og GitHub-releasen, og denne workflowen publiserer biblioteket:
 #
 #   1. Maven-mappa fra forrige release (vedlegget maven-repo.zip) pakkes ut.
-#   2. Den nye versjonen publiseres oppå, så mappa har alle versjoner.
+#   2. Den nye versjonen publiseres til Maven Local og flyttes oppå, så mappa har
+#      alle versjoner (scripts/stage-maven-repo.py).
 #   3. Mappa lastes opp som vedlegg til den nye releasen.
 #   4. Den samme mappa deployes til GitHub Pages:
 #      https://stunor92.github.io/origo-design/
@@ -23,6 +24,8 @@ permissions:
 
 env:
   LANG: C.UTF-8
+  # Mappa Pages serverer; scripts/restore-maven-repo.sh pakker ut hit.
+  MAVEN_REPO: /tmp/origo-design-maven-repo
 
 jobs:
   release-please:
@@ -61,11 +64,10 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      # Ikke ~/.m2/repository: det er Maven Local, som publiseringen skriver til.
       - uses: actions/cache/restore@v5
         with:
-          path: |
-            ~/.cache/JetBrains/Kotlin
-            ~/.m2/repository
+          path: ~/.cache/JetBrains/Kotlin
           key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', 'design/module.yaml') }}
           restore-keys: ${{ runner.os }}-toolchain-
 
@@ -76,16 +78,18 @@ jobs:
         run: scripts/restore-maven-repo.sh "$TAG"
 
       - name: Publish
-        run: ./kotlin publish releaseRepo -m design
+        run: |
+          ./kotlin publish mavenLocal -m design
+          python3 scripts/stage-maven-repo.py "$HOME/.m2/repository" "$MAVEN_REPO"
 
       - name: Attach to release
         run: |
-          (cd maven-repo && zip -qr ../maven-repo.zip .)
-          gh release upload "$TAG" maven-repo.zip --clobber
+          (cd "$MAVEN_REPO" && zip -qr "$RUNNER_TEMP/maven-repo.zip" .)
+          gh release upload "$TAG" "$RUNNER_TEMP/maven-repo.zip" --clobber
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: maven-repo
+          path: ${{ env.MAVEN_REPO }}
 
   # Bare workflow_dispatch: henter vedlegget fra siste release og deployer det.
   repack:
@@ -100,11 +104,11 @@ jobs:
         run: scripts/restore-maven-repo.sh
 
       - name: Fail when nothing is published yet
-        run: test -d maven-repo/no
+        run: test -d "$MAVEN_REPO/no"
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: maven-repo
+          path: ${{ env.MAVEN_REPO }}
 
   deploy-pages:
     needs: [publish, repack]

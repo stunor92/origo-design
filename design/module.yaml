@@ -12,10 +12,11 @@ aliases:
 repositories:
   - id: jitpack
     url: https://jitpack.io
-  # Publiseringsmålet: en lokal mappe med alle versjoner. Release-jobben legger den ved releasen
-  # og deployer den til https://stunor92.github.io/origo-design/. Brukes ikke til å hente.
-  - id: releaseRepo
-    url: file:../maven-repo
+  # Publiseringsmålet. Kotlin Toolchain kan ikke publisere til en vanlig mappe, bare til Maven
+  # Local; release-jobben flytter det derfra til https://stunor92.github.io/origo-design/
+  # (scripts/stage-maven-repo.py). Brukes ikke til å hente.
+  - id: mavenLocal
+    url: mavenLocal
     resolve: false
     publish: true
 
