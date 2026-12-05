@@ -3,10 +3,10 @@
 Tre merkevarer, én profil.
 
 - **OriGo** er appen for arrangører og løpere — påmelding, løpsinformasjon og resultater.
-- **OriMap** er konsulenttjenesten: synfaring, karttegning og trykk.
+- **OriMap** er alt av karttjenester: synfaring, karttegning, trykk og kartarkivet.
 - **OriDrive** er klubbenes dokumentarkiv: møtereferater, innbydelser og løypefiler, med tilgang styrt fra OriGo.
 
-De deler kompassmerket, ordmerket, typografien og hele oppsettet — det eneste som skifter er aksentfargen: **oransje for OriGo, rød for OriMap, petrol for OriDrive**. OriGo selger et produkt, OriMap et oppdrag, og OriDrive er et arbeidsverktøy for styret og arrangørene, så tonen skiller lag selv om formen ikke gjør det: OriGo snakker til mange på én gang, OriMap til én oppdragsgiver om ett kart, OriDrive til de som skal få jobben gjort.
+De deler kompassmerket, ordmerket, typografien og hele oppsettet — det eneste som skifter er aksentfargen: **oransje for OriGo, rød for OriMap, petrol for OriDrive**. OriGo selger et produkt, OriMap kartene og arbeidet med dem, og OriDrive er et arbeidsverktøy for styret og arrangørene, så tonen skiller lag selv om formen ikke gjør det: OriGo snakker til mange på én gang, OriMap til den som bestiller, eier eller leter etter et kart, OriDrive til de som skal få jobben gjort.
 
 Petrol er OriGo-oransjen dreid i fargehjulet med samme lyshet, så kontrastene holder på samme måte. Den ligger godt unna kartets blå (`result-blue`) og grønne (`entry-green`).
 
