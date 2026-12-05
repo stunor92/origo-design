@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/stunor92/origo-design/compare/0.1.0...0.1.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **release:** publish through Maven Local ([8a752c4](https://github.com/stunor92/origo-design/commit/8a752c44cb8e2ab86fd3eae2839afa565d0b0858))
+
 ## 0.1.0 (2026-12-05)
 
 
