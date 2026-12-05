@@ -40,7 +40,7 @@ package no.stunor.origo.ui.components.image
  * plattformforskjell: en rotert PNG-logo rettet opp på Android og stående skjev på web. De to
  * endringene hører sammen.
  */
-internal fun exifOrientation(bytes: ByteArray): Int {
+fun exifOrientation(bytes: ByteArray): Int {
     val range = orientationTiffRange(bytes) ?: return 1
     return orientationInTiff(bytes, range.first, range.second) ?: 1
 }
