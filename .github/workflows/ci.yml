@@ -23,6 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # Nettsiden leser tokens.json, brand/README.md, OrigoIcons.kt og komponentenes KDoc; feiler
+      # den her, ville neste Pages-deploy feilet.
+      - name: Build site
+        run: python3 scripts/build-site.py "$RUNNER_TEMP/site"
+
       - uses: actions/setup-java@v5
         with:
           java-version: '21'

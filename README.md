@@ -8,6 +8,9 @@ The design system shared by **OriGo**, **OriMap** and **OriDrive**: one profile,
   fields, filter panels, banners, pickers, the adaptive list/detail layout, the photo crop sheet, …).
 - [`brand/`](brand/) is the profile outside code: the tokens (`tokens.json`), the logos as PNG, the forest photo and
   the guide to colours, type and logo use (in Norwegian).
+- [`site/`](site/) and [`scripts/build-site.py`](scripts/build-site.py) make the design system's web page, at
+  <https://stunor92.github.io/origo-design/>: colours, type, logos, icons and components, all read from the sources
+  above, with a switch between the three brands and light and dark.
 
 ## Use it
 
@@ -81,10 +84,16 @@ request open against `main`; merging it tags the version, creates the GitHub rel
 2. publishes the new version to Maven Local and moves it on top (`scripts/stage-maven-repo.py`, which also writes
    the metadata and checksums a remote repository has),
 3. attaches the folder, now with every version, to the new release,
-4. and deploys the same folder to GitHub Pages.
+4. builds the web page into the same folder (`scripts/build-site.py`: `index.html` and `site/`, beside `no/`),
+5. and deploys it to GitHub Pages.
 
-So no binaries live in git. To redeploy Pages without a new version, run the workflow by hand
-(`workflow_dispatch`): it takes the folder from the latest release.
+So no binaries live in git. A push to `main` without a new version redeploys Pages too, with the folder from the
+latest release and the web page built from `main`, so the page follows `main`; so does running the workflow by hand
+(`workflow_dispatch`). To look at the page locally:
+
+```bash
+python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/origo-site
+```
 
 Repository settings this needs: **Pages → Source: GitHub Actions**, and **Actions → General → Allow GitHub Actions
 to create and approve pull requests** for release-please.

@@ -7,8 +7,12 @@ name: Release
 #   2. Den nye versjonen publiseres til Maven Local og flyttes oppå, så mappa har
 #      alle versjoner (scripts/stage-maven-repo.py).
 #   3. Mappa lastes opp som vedlegg til den nye releasen.
-#   4. Den samme mappa deployes til GitHub Pages:
+#   4. Nettsiden om designsystemet bygges inn i den samme mappa (scripts/build-site.py:
+#      index.html og site/, ved siden av no/), og mappa deployes til GitHub Pages:
 #      https://stunor92.github.io/origo-design/
+#
+# Uten ny versjon (vanlig push til main, eller kjørt for hånd) deployes Pages likevel, med
+# Maven-mappa fra siste release og siden bygd fra main, så nettsiden følger main.
 #
 # Ingen binærfiler står i git, og ingen trenger token for å hente biblioteket.
 # Repoets Pages-kilde må stå på «GitHub Actions».
@@ -16,7 +20,7 @@ name: Release
 on:
   push:
     branches: [main]
-  # Deployer Pages på nytt fra vedlegget til siste release, uten ny versjon.
+  # Deployer Pages på nytt fra vedlegget til siste release og siden fra main, uten ny versjon.
   workflow_dispatch:
 
 permissions:
@@ -87,13 +91,19 @@ jobs:
           (cd "$MAVEN_REPO" && zip -qr "$RUNNER_TEMP/maven-repo.zip" .)
           gh release upload "$TAG" "$RUNNER_TEMP/maven-repo.zip" --clobber
 
+      # Etter vedlegget, så maven-repo.zip bare har Maven-filene.
+      - name: Build site
+        run: python3 scripts/build-site.py "$MAVEN_REPO"
+
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ env.MAVEN_REPO }}
 
-  # Bare workflow_dispatch: henter vedlegget fra siste release og deployer det.
+  # Når ingen ny versjon ble laget (push til main uten release, eller workflow_dispatch): henter
+  # vedlegget fra siste release, bygger nettsiden fra main oppå og deployer det.
   repack:
-    if: github.event_name == 'workflow_dispatch'
+    needs: release-please
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (needs.release-please.result == 'success' && needs.release-please.outputs.release_created != 'true')) }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -105,6 +115,9 @@ jobs:
 
       - name: Fail when nothing is published yet
         run: test -d "$MAVEN_REPO/no"
+
+      - name: Build site
+        run: python3 scripts/build-site.py "$MAVEN_REPO"
 
       - uses: actions/upload-pages-artifact@v4
         with:
