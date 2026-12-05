@@ -1,0 +1,80 @@
+# OriGo, OriMap & OriDrive
+
+Tre merkevarer, én profil.
+
+- **OriGo** er appen for arrangører og løpere — påmelding, løpsinformasjon og resultater.
+- **OriMap** er konsulenttjenesten: synfaring, karttegning og trykk.
+- **OriDrive** er klubbenes dokumentarkiv: møtereferater, innbydelser og løypefiler, med tilgang styrt fra OriGo.
+
+De deler kompassmerket, ordmerket, typografien og hele oppsettet — det eneste som skifter er aksentfargen: **oransje for OriGo, rød for OriMap, petrol for OriDrive**. OriGo selger et produkt, OriMap et oppdrag, og OriDrive er et arbeidsverktøy for styret og arrangørene, så tonen skiller lag selv om formen ikke gjør det: OriGo snakker til mange på én gang, OriMap til én oppdragsgiver om ett kart, OriDrive til de som skal få jobben gjort.
+
+Petrol er OriGo-oransjen dreid i fargehjulet med samme lyshet, så kontrastene holder på samme måte. Den ligger godt unna kartets blå (`result-blue`) og grønne (`entry-green`).
+
+Fargene står i [`tokens.json`](tokens.json) og i koden, i `design/.../ui/theme/Brand.kt` og `Color.kt`. Logoene ligger i [`logoer/`](logoer/) og som Compose-ressurser bak `BrandLogo`. Verdiene er de samme begge steder: endres én, endres begge.
+
+## Prinsipper
+
+- **Skogen er bakgrunnen, ikke mønsteret.** Foto får bære flatene — forsider, seksjonsskiller, hero. Resten av systemet er hvitt, svart og én farge. For OriMap er kartutsnittet et like gyldig bakgrunnsmotiv som skogen.
+- **Én farge om gangen.** En flate bruker OriGo-oransje, OriMap-rødt *eller* OriDrive-petrol. Aldri to i samme visning, med mindre poenget er å vise at de hører sammen.
+- **Aksent, ikke flatedekning.** Merkefargen står i tall, titler, aktive tilstander og små flater. Store fargefelt er unntaket.
+- **Svart bærer merket.** Kompass-O-en og ordmerket er svarte på lys bunn og hvite på mørk bunn. Nålen i merket beholder merkefargen begge steder.
+
+## Farger
+
+Tokenene ligger i [`tokens.json`](tokens.json) med bruksnotat på hver enkelt. I appen velger `OriGoTheme(brand = …)` merkevaren, og `primaryColor()`, `backgroundOrange()`, `brandSurfaceColor()` og `brandLogoColor()` følger den. Kort fortalt:
+
+- `surface-100` er standardflaten. `surface-origo` / `surface-orimap` / `surface-drive` er den tonede flaten du bruker til kort, sitater og fremhevede blokker — med `ink` som tekst.
+- `origo-primary` / `orimap-primary` / `drive-primary` er grensesnittfargen: knapper, lenker, tall, aktiv tilstand. Den er mørkere i lyst tema og lysere i mørkt, slik at kontrasten holder begge veier.
+- `origo-brand` (#C55C14), `orimap-brand` (#CC0000) og `drive-brand` (#048DA4) er *logofargene*. De skifter ikke mellom temaene og brukes bare i logo og ikon.
+- Kart- og løypefargene (`start-red`, `result-blue`, `entry-green`) er funksjonelle og hører til kartgrafikken. De er ikke merkefarger og skal ikke brukes dekorativt. Merk at OriMap-rødt ligger nær ISOM-rødt i kartet — legg aldri merkefargen oppå et kartutsnitt der den kan forveksles med løypepåtegning.
+- `alert` er en flatefarge. Gul tekst leses ikke.
+
+Kontrast: `ink-muted` på `surface-100` er ~5:1, `origo-primary` og `drive-primary` på hvit er ~4.8:1. `alert` og `success` er under kravet som tekstfarger og er derfor definert som flate- og ikonfarger.
+
+## Typografi
+
+Systemet har ingen egen merkefont. Skjermflatene bruker systemfonten (`sans`), presentasjoner bruker Calibri (`deck`), som følger med Office på både Mac og Windows og dermed ser lik ut hos alle mottakere.
+
+Ordmerket har sin egen håndskrift: «go», «map» og «drive» er satt i *generous script* (Joanne Taylor), med en tynn kontur rundt så streken blir litt tykkere. Den er en del av logofilen og skal aldri brukes til vanlig tekst.
+
+Hold deg til skalaen i `tokens.json`. Titler i halvfet, brødtekst i vanlig vekt, bildetekst i `ink-muted`. Ingen understreking av titler, ingen fargede streker under overskrifter.
+
+## Logo
+
+Fire varianter per merke, alle i [`logoer/`](logoer/). I appen tegner `BrandLogo(brand, kind, onDark)` dem:
+
+- **Ordmerke lyst** — svart «Ori» og ring, nål og skrift («go», «map») i merkefargen. For hvite og lyse flater.
+- **Ordmerke mørkt** — hvit «Ori» og ring, nål og skrift i merkefargen. For mørke flater og foto.
+- **Merke lyst og mørkt (kompass-O)** — bare symbolet, til favicon, bunntekst, appikon og steder der ordmerket blir for smalt.
+
+OriDrive-ordmerket har kompasset og «Ori» fra OriMap-ordmerket, med nålen i petrol, og «drive» satt i generous script i samme størrelse, posisjon og strek som «map».
+
+Regler:
+
+- Frisone rundt logoen = høyden på O-en.
+- Minste bredde på ordmerket: 90 px på skjerm, 25 mm på trykk. Under det: bruk merket alene.
+- Ikke roter, strekk, legg på skygge eller bytt farge på logoen. Trenger du den i én farge, fyll hele merket i hvitt eller svart; det er det eneste unntaket fra at nålen beholder merkefargen.
+- På foto: bruk den mørke varianten og sørg for at området bak er nedtonet nok til at hvit tekst holder 4.5:1.
+
+## Ikoner
+
+Alle ikoner i appene er OrigoIcons, Origos eget sett (`design/.../ui/icons/OrigoIcons.kt`). Et nytt symbol tegnes på et rutenett på 256 med strek 16 og runde ender, i stedet for å lånes fra et ikonbibliotek som bare ligner, og det velges sammen med eieren før det tegnes. Ikonene er svarte i filen og får fargen fra flaten de står på: `ink-muted` i lister, merkefargen når de er valgt.
+
+## Komponenter
+
+Komponentene i `design/.../ui/components/` er de delte byggeklossene i appene: `FormSection` med skjemaradene, `OptionSelector`, bannerne, listene og resten. Finnes det en komponent for jobben, brukes den. Er den nesten riktig, får den en ny parameter.
+
+## Foto
+
+Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er systemets hovedbilde: høstskog med en orienteringspost. Det brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
+
+## Oppsett
+
+- Sidemarg `space-8`, avstand mellom blokker `space-5`.
+- Kort får `surface-origo` / `surface-orimap` / `surface-drive` og `radius-md`. Ingen ramme og ingen skygge på toppen av det.
+- Ikke sett fargede striper langs kanten av kort eller slides — flaten gjør jobben.
+- Tabeller: overskriftsrad i merkefargen med `ink-inverse` tekst, annenhver rad i `surface-200`, hårstrek i `border`.
+
+## PowerPoint-maler
+
+Profilen finnes som ferdige PowerPoint-maler (`OriGo-presentasjonsmal` og `OriMap-presentasjonsmal`) med elleve oppsett: forside, seksjon, tittel og innhold, to kolonner, tekst og bilde, tabell, diagram, app-skjermbilder, team, sitat og avslutning. De bruker tokenene på denne siden, med Calibri som font. Eksempelinnholdet er skrevet for hver sin virkelighet: OriGo-malen viser et produkt for arrangører og løpere, OriMap-malen et karttilbud fra synfaring til trykk.

@@ -1,0 +1,11 @@
+*.iml
+.kotlin
+**/build/
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+.claude/*
+!.claude/settings.json
+# Maven-mappen release-jobben publiserer til før den pushes til `maven`-grenen.
+/maven-repo/

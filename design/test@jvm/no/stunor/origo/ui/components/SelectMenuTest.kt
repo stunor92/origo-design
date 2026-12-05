@@ -1,0 +1,91 @@
+package no.stunor.origo.ui.components
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import no.stunor.origo.ui.theme.OriGoTheme
+
+/**
+ * Nedtrekksmenyen bak et valg i et skjema. Tag-påstander, aldri tekst — se AGENTS.md.
+ */
+@OptIn(ExperimentalTestApi::class)
+class SelectMenuTest {
+
+    private enum class Form { DRAWN, FREE, MASS }
+
+    private fun options(vararg forms: Form) =
+        forms.map { SelectorOption(value = it, label = it.name, testTag = "opt:${it.name}") }
+
+    @Test
+    fun theOptionsAppearOnlyWhileTheMenuIsOpenAndAChoiceIsReported() = runComposeUiTest {
+        var selected: Form? by mutableStateOf<Form?>(Form.DRAWN)
+        setContent {
+            OriGoTheme {
+                SelectMenu(
+                    options = options(Form.DRAWN, Form.FREE, Form.MASS),
+                    selected = selected,
+                    onSelect = { selected = it },
+                )
+            }
+        }
+        // Lukket meny: ankeret står der, valgene finnes ikke.
+        onNodeWithTag(SELECT_MENU_TAG).assertIsDisplayed()
+        onAllNodesWithTag("opt:FREE").assertCountEquals(0)
+
+        onNodeWithTag(SELECT_MENU_TAG).performClick()
+        onNodeWithTag("opt:FREE").performClick()
+        waitForIdle()
+
+        assertEquals(Form.FREE, selected)
+        // Valget lukker menyen igjen.
+        onAllNodesWithTag("opt:MASS").assertCountEquals(0)
+    }
+
+    /** Ingen av valgene er valgt — det er nettopp tilstanden [OptionSelector] ikke kan tegne. */
+    @Test
+    fun anUnknownSelectionStillLeavesAMenuToOpen() = runComposeUiTest {
+        var selected: Form? by mutableStateOf<Form?>(null)
+        setContent {
+            OriGoTheme {
+                SelectMenu(
+                    options = options(Form.DRAWN, Form.FREE),
+                    selected = selected,
+                    onSelect = { selected = it },
+                    placeholder = "Blandet",
+                )
+            }
+        }
+        onNodeWithTag(SELECT_MENU_TAG).assertIsDisplayed().performClick()
+        onNodeWithTag("opt:DRAWN").performClick()
+        waitForIdle()
+
+        assertEquals(Form.DRAWN, selected)
+    }
+
+    /** Avslått meny åpner ikke: verdien er en visning, ikke et valg. */
+    @Test
+    fun aDisabledMenuDoesNotOpen() = runComposeUiTest {
+        setContent {
+            OriGoTheme {
+                SelectMenu(
+                    options = options(Form.DRAWN, Form.FREE),
+                    selected = Form.DRAWN,
+                    onSelect = {},
+                    enabled = false,
+                )
+            }
+        }
+        onNodeWithTag(SELECT_MENU_TAG).performClick()
+        waitForIdle()
+        onAllNodesWithTag("opt:FREE").assertCountEquals(0)
+    }
+}

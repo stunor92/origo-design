@@ -1,0 +1,95 @@
+# Designsystemet: tema, merkevarer, farger, typografi, OrigoIcons, logoer og de delte komponentene
+# som ikke vet noe om løp, personer eller Eventor. Publiseres som `no.stunor.origo:origo-design`
+# og brukes av OriGo, OriMap og OriDrive.
+product:
+  type: kmp/lib
+  platforms: [android, iosArm64, iosSimulatorArm64, wasmJs, jvm]
+
+# Bildebeskjæringen bruker Skia direkte på alle mål unntatt Android, som har `android.graphics`.
+aliases:
+  - skia: [jvm, iosArm64, iosSimulatorArm64, wasmJs]
+
+repositories:
+  - id: jitpack
+    url: https://jitpack.io
+  # Publiseringsmålet: en lokal mappe med alle versjoner. Release-jobben legger den ved releasen
+  # og deployer den til https://stunor92.github.io/origo-design/. Brukes ikke til å hente.
+  - id: releaseRepo
+    url: file:../maven-repo
+    resolve: false
+    publish: true
+
+dependencies:
+  - $compose.runtime
+  - $compose.foundation
+  - $compose.ui
+  - org.jetbrains.compose.material3:material3:1.13.0
+  - org.jetbrains.compose.ui:ui-tooling-preview:1.13.0
+  - $compose.components.resources
+  - org.jetbrains.kotlinx:kotlinx-datetime:0.8.0-0.6.x-compat
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+  - dev.carlsen.flagkit:flagkit:1.1.0
+  - org.kimplify:countries-core:0.2.0
+  - org.kimplify:countries-i18n:0.2.0
+  # Fargehjulet i `ColorPickerDialog`.
+  - com.github.skydoves:colorpicker-compose:1.3.0
+
+dependencies@android:
+  - androidx.activity:activity-compose:1.13.0
+
+dependencies@skia:
+  - org.jetbrains.skiko:skiko:0.156.1
+
+settings:
+  kotlin:
+    # renovate: datasource=maven depName=org.jetbrains.kotlin:kotlin-stdlib
+    version: 2.5.0
+    optIns: [kotlin.uuid.ExperimentalUuidApi]
+    # `DecodedImage` er en expect/actual-klasse (Android-raster mot Skia-raster).
+    freeCompilerArgs: [-Xexpect-actual-classes]
+  compose:
+    enabled: true
+    # renovate: datasource=maven depName=org.jetbrains.compose.ui:ui
+    version: 1.13.0
+    resources:
+      packageName: origo.design.generated.resources
+  android:
+    # Samme nivåer som OriGo. Compose 1.13 krever compileSdk 37 med minor-nivå 1.
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 1
+    minSdk: 34
+    namespace: no.stunor.origo.design
+  jvm:
+    # OriGos server- og desktopbygg kjører på JDK 21.
+    release: 21
+  publishing:
+    enabled: true
+    group: no.stunor.origo
+    name: origo-design
+    version: 0.0.0 # x-release-please-version
+    # Kildene publiseres med, så OriGo kan lage iOS-ikonene fra `OrigoIcons.kt` i versjonen den bruker.
+    publishSources: true
+    pom:
+      name: OriGo design
+      description: Designsystemet til OriGo, OriMap og OriDrive for Compose Multiplatform.
+      url: https://github.com/stunor92/origo-design
+
+test-dependencies:
+  - org.jetbrains.kotlin:kotlin-test:2.5.0
+  - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0
+
+test-dependencies@android:
+  # Robolectric i NATIVE grafikk-modus kjører ekte `android.graphics`, som bildekoden i
+  # `src@android` trenger for å kunne testes. Robolectric er en JUnit4-runner, så vintage-motoren
+  # må med for at Jupiter skal plukke den opp.
+  - org.robolectric:robolectric:4.18.1
+  - junit:junit:4.13.2
+  - org.junit.vintage:junit-vintage-engine:6.1.3
+
+test-dependencies@jvm:
+  - org.jetbrains.compose.ui:ui-test:1.13.0
+  - org.jetbrains.skiko:skiko-awt-runtime-macos-arm64:0.156.1
+  - org.jetbrains.skiko:skiko-awt-runtime-macos-x64:0.156.1
+  - org.jetbrains.skiko:skiko-awt-runtime-windows-x64:0.156.1
+  - org.jetbrains.skiko:skiko-awt-runtime-linux-x64:0.156.1

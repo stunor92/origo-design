@@ -1,0 +1,81 @@
+# Agent Instructions for origo-design
+
+This repository is the design system of OriGo, OriMap and OriDrive. It is a public library that other apps pin by
+version, so every change here is a change to their look. Read this file before changing anything.
+
+## What lives here
+
+- `design/src/no/stunor/origo/ui/theme`: `OriGoTheme`, the colour schemes, `Brand.kt` (the three brands and their
+  palettes), `Color.kt` (the colour helpers) and `Type.kt`.
+- `design/src/no/stunor/origo/ui/icons/OrigoIcons.kt`: the whole icon set.
+- `design/src/no/stunor/origo/ui/components/**`: the generic components (`form/` for the inset grouped form rows,
+  `image/` for photo and logo handling), and `BrandLogo`.
+- `design/composeResources`: the components' own strings and the brand logos.
+- `brand/`: the profile outside code. `tokens.json` and `README.md` describe the same colours as `Brand.kt` and
+  `Color.kt`: change one, change the other in the same commit.
+
+Nothing here may know about races, persons, clubs, Eventor, Supabase or any app's data. A component that needs a
+domain type belongs in the app. The Kotlin packages (`no.stunor.origo.ui.*`) are the ones OriGo already imports, so
+keep them.
+
+## Rules
+
+- **Reuse first.** Before writing a component, look for one here and extend it with a parameter if it is close.
+  The pieces apps share are the `FormSection`/`FormRow` family and `SectionedListItem`, `FilterCard`,
+  `ActionBanner`/`ErrorActionBanner`/`EmptyListMessage`, `OptionSelector`, `ExpandableFab`, `ListDetailLayout`,
+  `AdaptiveFormContainer` and the breakpoints `TwoPaneMinWidth` (600 dp) and `SideBySideFiltersMinWidth` (900 dp).
+  Do not hand-roll a segmented button row or tab row; `OptionSelector` is the one.
+- **Theme colours, never literals.** Use `MaterialTheme.colorScheme.*` and the helpers in `Color.kt`
+  (`primaryColor()`, `backgroundOrange()`, `errorRed()`, `successColor()`, …). They follow `LocalOriGoDarkTheme` and
+  `LocalOriBrand`, so a component never branches on the theme or the brand itself.
+- **OriGo does not change by accident.** `OriBrand.OriGo` must keep giving exactly the colour scheme OriGo had;
+  `BrandTest` pins it. A deliberate change to OriGo's colours is a `feat` with a note in the commit body.
+- **Icons are drawn here, in `OrigoIcons`,** on a 256-unit grid with stroke 16 and round caps, never borrowed from
+  a font or an icon library. A new symbol is chosen with the owner: render three to six alternatives side by side
+  at 72 and 24 pt, say which you recommend and why, then draw the chosen one. One concept has one symbol. The iOS
+  apps in OriGo turn `OrigoIcons.kt` into asset catalogues with OriGo's `scripts/origo-icons-ios.py`, from the
+  version OriGo pins.
+- **Brand logos** are the PNGs in `design/composeResources/drawable/` (shown by `BrandLogo`) and the originals in
+  `brand/logoer/`. Do not recolour or redraw them.
+- **Strings.** A component that shows text takes it as a parameter where the caller knows better, and otherwise
+  uses a string from `design/composeResources/values/strings.xml`, added to `values-nb`, `values-nn` and `values-sv`
+  in the same change. No hardcoded display text.
+- **Little text.** Labels and buttons say what is going on; a footer or hint is the exception (see OriGo's
+  «Text in the Apps» rules).
+
+## Kotlin Multiplatform
+
+`src/` and the common `test/` compile for Android, iOS, wasm and the JVM. No JDK, Android, UIKit or browser APIs
+in common code; use the platform source sets (`src@android`, `src@skia`, `src@jvm`, `src@ios`, `src@wasmJs`).
+In common tests, backtick names must avoid `, . ; : [ ] < > / \ ( ) ? & @ # $ % * | { } ~` and JVM-only APIs such
+as `Thread.sleep` are out; `scripts/check-multiplatform-tests.sh` guards both. Compose UI tests live in `test@jvm`
+with `runComposeUiTest` from `androidx.compose.ui.test.v2`, and assert on `testTag`, not on text.
+
+Run before calling work done:
+
+```bash
+LANG=C.UTF-8 ./kotlin test -p jvm
+```
+
+```bash
+./kotlin task :design:compileWasmJs
+```
+
+```bash
+./kotlin task :design:compileIosSimulatorArm64Debug
+```
+
+CI also runs the Android tests. A green compile does not verify a visual change: render it and show it.
+
+## Versions and commits
+
+Conventional Commits, English subject, imperative, no trailing period: `feat(theme): …`, `fix(form): …`.
+release-please turns them into versions, so the type matters:
+
+- `fix`: a bug fix with the same API.
+- `feat`: a new component, parameter, icon or brand.
+- A removed or renamed public declaration, a changed default, or a changed signature is a breaking change: write
+  `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer. Prefer adding a parameter with a default over changing one.
+
+Apps pick up a change only when they bump the version they pin, so a change made for OriGo is followed by a bump
+in OriGo.

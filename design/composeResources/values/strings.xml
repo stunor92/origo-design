@@ -1,0 +1,23 @@
+<resources>
+    <string name="admin_bib">Bib</string>
+    <string name="admin_cancel">Cancel</string>
+    <string name="admin_close">Close</string>
+    <string name="admin_ok">OK</string>
+    <string name="admin_save_error">Could not save the change</string>
+    <string name="admin_select_item">Select an item from the list</string>
+    <string name="back">Back</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="circle">Circle</string>
+    <string name="confirm">Confirm</string>
+    <string name="form_clear_field">Clear field</string>
+    <string name="form_date_clear">No date</string>
+    <string name="person">Person</string>
+    <string name="photo_crop_cancel">Cancel</string>
+    <string name="photo_crop_confirm">Use this crop</string>
+    <string name="photo_crop_help">Drag to move, pinch to zoom.</string>
+    <string name="photo_crop_title">Choose the crop</string>
+    <string name="result">Result</string>
+    <string name="search_filer">Search filter</string>
+    <string name="search_name_or_club">Search by name or club...</string>
+    <string name="start">Start</string>
+</resources>

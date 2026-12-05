@@ -1,0 +1,75 @@
+package no.stunor.origo.ui.theme
+
+import androidx.compose.ui.graphics.Color
+import no.stunor.origo.ui.components.BrandLogoKind
+import no.stunor.origo.ui.components.brandLogoResource
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+
+class BrandTest {
+
+    @Test
+    fun theLogoColoursAreTheOnesInTheBrandTokens() {
+        assertEquals(Color(0xFFC55C14), OriBrand.OriGo.palette.logo)
+        assertEquals(Color(0xFFCC0000), OriBrand.OriMap.palette.logo)
+        assertEquals(Color(0xFF048DA4), OriBrand.OriDrive.palette.logo)
+    }
+
+    @Test
+    fun originsInterfaceColourIsTheOrangeTheAppAlreadyUses() {
+        assertEquals(darkOrange, OriBrand.OriGo.palette.primary(darkTheme = false))
+        assertEquals(lightOrange, OriBrand.OriGo.palette.primary(darkTheme = true))
+        assertEquals(darkBackgroundOrange, OriBrand.OriGo.palette.deep(darkTheme = false))
+        assertEquals(lightBackgroundOrange, OriBrand.OriGo.palette.deep(darkTheme = true))
+    }
+
+    @Test
+    fun choosingOriGoLeavesTheColourSchemeAsItWas() {
+        for (dark in listOf(false, true)) {
+            for (accent in OriGoAccent.entries) {
+                assertEquals(origoColorScheme(dark, accent), origoColorScheme(dark, accent, OriBrand.OriGo))
+            }
+        }
+    }
+
+    @Test
+    fun oriMapAndOriDriveGetTheirOwnAccentWhicheverAccentIsAsked() {
+        for (accent in OriGoAccent.entries) {
+            assertEquals(Color(0xFFCC0000), origoColorScheme(false, accent, OriBrand.OriMap).primary)
+            assertEquals(Color(0xFFFF3B30), origoColorScheme(true, accent, OriBrand.OriMap).primary)
+            assertEquals(Color(0xFF067E93), origoColorScheme(false, accent, OriBrand.OriDrive).primary)
+            assertEquals(Color(0xFF0DBDDB), origoColorScheme(true, accent, OriBrand.OriDrive).primary)
+        }
+    }
+
+    @Test
+    fun theTintedPanelOfAnotherBrandIsItsOwnSurfaceToken() {
+        assertEquals(Color(0xFFFBE7E7), origoColorScheme(false, brand = OriBrand.OriMap).surfaceContainer)
+        assertEquals(Color(0xFFE2F4F8), origoColorScheme(false, brand = OriBrand.OriDrive).surfaceContainer)
+    }
+
+    @Test
+    fun anotherBrandKeepsTheSharedErrorAndBackgroundColours() {
+        for (dark in listOf(false, true)) {
+            val origo = origoColorScheme(dark)
+            for (brand in listOf(OriBrand.OriMap, OriBrand.OriDrive)) {
+                val other = origoColorScheme(dark, brand = brand)
+                assertEquals(origo.error, other.error)
+                assertEquals(origo.background, other.background)
+                assertEquals(origo.surface, other.surface)
+                assertNotEquals(origo.surfaceContainer, other.surfaceContainer)
+            }
+        }
+    }
+
+    @Test
+    fun everyBrandKindAndBackgroundHasItsOwnLogoFile() {
+        val files = OriBrand.entries.flatMap { brand ->
+            BrandLogoKind.entries.flatMap { kind ->
+                listOf(false, true).map { onDark -> brandLogoResource(brand, kind, onDark) }
+            }
+        }
+        assertEquals(12, files.toSet().size)
+    }
+}

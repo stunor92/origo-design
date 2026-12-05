@@ -1,0 +1,23 @@
+<resources>
+    <string name="admin_bib">Startnummer</string>
+    <string name="admin_cancel">Avbryt</string>
+    <string name="admin_close">Lukk</string>
+    <string name="admin_ok">OK</string>
+    <string name="admin_save_error">Kunne ikkje lagre endringa</string>
+    <string name="admin_select_item">Vel eit element frå lista</string>
+    <string name="back">Tilbake</string>
+    <string name="cancelled">Avlyst</string>
+    <string name="circle">Sirkel</string>
+    <string name="confirm">Stadfest</string>
+    <string name="form_clear_field">Tøm feltet</string>
+    <string name="form_date_clear">Ingen dato</string>
+    <string name="person">Person</string>
+    <string name="photo_crop_cancel">Avbryt</string>
+    <string name="photo_crop_confirm">Bruk dette utsnittet</string>
+    <string name="photo_crop_help">Dra for å flytte, knip for å zoome.</string>
+    <string name="photo_crop_title">Vel utsnitt</string>
+    <string name="result">Resultat</string>
+    <string name="search_filer">Søkefilter</string>
+    <string name="search_name_or_club">Søk på namn eller klubb...</string>
+    <string name="start">Start</string>
+</resources>
