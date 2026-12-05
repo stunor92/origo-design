@@ -13,6 +13,11 @@ version, so every change here is a change to their look. Read this file before c
 - `design/composeResources`: the components' own strings and the brand logos.
 - `brand/`: the profile outside code. `tokens.json` and `README.md` describe the same colours as `Brand.kt` and
   `Color.kt`: change one, change the other in the same commit.
+- `site/` and `scripts/build-site.py`: the web page on GitHub Pages. It holds no content of its own: colours, type,
+  spacing and radii come from `tokens.json`, the text from `brand/README.md` (each `## ` section on its page), the
+  logos and photo from `brand/`, the icons from the paths and KDoc in `OrigoIcons.kt`, the components from the KDoc
+  of the public `@Composable` functions. So a change there shows on the page after the next push to `main`, and the
+  page is fixed in those sources, not in `site/`. CI builds it; render it (see `README.md`) after a visual change.
 
 Nothing here may know about races, persons, clubs, Eventor, Supabase or any app's data. A component that needs a
 domain type belongs in the app. The Kotlin packages (`no.stunor.origo.ui.*`) are the ones OriGo already imports, so
