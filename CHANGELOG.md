@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/stunor92/origo-design/compare/0.2.0...0.3.0) (2026-12-06)
+
+
+### ⚠ BREAKING CHANGES
+
+* **release:** new versions are only on https://maven.pkg.github.com/stunor92/origo-design, which needs a personal access token (classic) with read:packages even though the package is public. See README.md for the Kotlin Toolchain and Gradle setup.
+
+### Features
+
+* **release:** publish the library to GitHub Packages ([#5](https://github.com/stunor92/origo-design/issues/5)) ([478141b](https://github.com/stunor92/origo-design/commit/478141bc652ff973a8d5428b8ddd7b67ac5bc270))
+
 ## [0.2.0](https://github.com/stunor92/origo-design/compare/0.1.1...0.2.0) (2026-12-05)
 
 
