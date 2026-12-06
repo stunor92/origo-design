@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.theme.OriBrand
@@ -25,10 +26,15 @@ class WebTopBarTest {
     private var privacy = 0
     private var help = 0
     private var home = 0
+    private var accountOpened = 0
 
-    private fun androidx.compose.ui.test.ComposeUiTest.showBar(languages: List<WebLanguage>) = setContent {
+    private fun androidx.compose.ui.test.ComposeUiTest.showBar(
+        languages: List<WebLanguage>,
+        account: Boolean = true,
+        width: Dp = 1000.dp,
+    ) = setContent {
         OriGoTheme(brand = OriBrand.OriMap) {
-            Box(Modifier.requiredWidth(1280.dp)) {
+            Box(Modifier.requiredWidth(width)) {
                 WebTopBar(
                     destinations = listOf(WebDestination("Hjem", OrigoIcons.Overview) { home++ }),
                     languages = languages,
@@ -39,6 +45,7 @@ class WebTopBarTest {
                     onOpenHelp = { help++ },
                     onOpenPrivacy = { privacy++ },
                     onOpenApp = { openedApp = it },
+                    onOpenAccount = if (account) { { accountOpened++ } } else null,
                 )
             }
         }
@@ -74,5 +81,25 @@ class WebTopBarTest {
         onNodeWithTag(webDestinationTag(0)).performClick()
         waitForIdle()
         assertEquals(listOf(1, 1, 1), listOf(help, privacy, home))
+    }
+
+    @Test
+    fun theAccountButtonOpensTheAccount() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal))
+        onNodeWithTag(WEB_ACCOUNT_TAG).assertIsDisplayed().performClick()
+        waitForIdle()
+        assertEquals(1, accountOpened)
+    }
+
+    @Test
+    fun noAccountButtonWithoutACallback() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), account = false)
+        onAllNodesWithTag(WEB_ACCOUNT_TAG).assertCountEquals(0)
+    }
+
+    @Test
+    fun theAccountButtonIsVisibleOnANarrowScreen() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), width = 400.dp)
+        onNodeWithTag(WEB_ACCOUNT_TAG).assertIsDisplayed()
     }
 }
