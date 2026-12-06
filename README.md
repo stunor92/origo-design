@@ -102,9 +102,7 @@ request open against `main`; merging it tags the version and creates the GitHub 
 `./kotlin publish githubPackages -m design`, using the workflow's own `GITHUB_TOKEN`.
 
 Every push to `main` also builds the web page from `main` and deploys it to GitHub Pages; so does running the
-workflow by hand (`workflow_dispatch`). Until the apps have moved to GitHub Packages, the Maven folder that served
-versions up to 0.2.0 from Pages (`maven-repo.zip` on that release) is deployed under the page, so they keep
-building. No binaries live in git. To look at the page locally:
+workflow by hand (`workflow_dispatch`). No binaries live in git. To look at the page locally:
 
 ```bash
 python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/origo-site
