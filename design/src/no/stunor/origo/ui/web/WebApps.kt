@@ -25,8 +25,12 @@ fun resolveWebLanguage(requested: String?, supported: List<WebLanguage>): WebLan
     return supported.firstOrNull { it.code == code } ?: supported.first()
 }
 
-/** En av appene i appvelgeren: merkevaren, som gir logo og navn, og adressen den åpnes på. */
-data class OriApp(val brand: OriBrand, val url: String)
+/**
+ * En av appene i appvelgeren: merkevaren, som gir logo og navn, og adressen den åpnes på. Har én merkevare
+ * flere apper, er [section] navnet på den andre (i OriGo: «Arrangør»), allerede oversatt. Appvelgeren
+ * viser den i en pille ved logoen og som «OriGo Arrangør» i menyen. Hovedappen har ingen.
+ */
+data class OriApp(val brand: OriBrand, val url: String, val section: String? = null)
 
 /**
  * Appene appvelgeren tilbyr. OriDrive kommer med når den har en egen adresse; til da ligger den i OriGo.
