@@ -1,0 +1,312 @@
+package no.stunor.origo.ui.web
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import no.stunor.origo.ui.components.BrandLogo
+import no.stunor.origo.ui.components.BrandLogoKind
+import no.stunor.origo.ui.components.Flag
+import no.stunor.origo.ui.icons.OrigoIcons
+import no.stunor.origo.ui.theme.LocalOriBrand
+import no.stunor.origo.ui.theme.OriBrand
+import no.stunor.origo.ui.theme.primaryColor
+import org.jetbrains.compose.resources.stringResource
+import origo.design.generated.resources.Res
+import origo.design.generated.resources.web_help
+import origo.design.generated.resources.web_language
+import origo.design.generated.resources.web_menu
+import origo.design.generated.resources.web_privacy
+import origo.design.generated.resources.web_switch_app
+import origo.design.generated.resources.web_theme_dark
+import origo.design.generated.resources.web_theme_light
+import origo.design.generated.resources.web_theme_system
+
+/** En side i toppmenyen, som en knapp i merkevarens farge. */
+data class WebDestination(val label: String, val icon: ImageVector, val onClick: () -> Unit)
+
+const val WEB_LANGUAGE_TAG = "web-language"
+const val WEB_APP_SWITCHER_TAG = "web-app-switcher"
+const val WEB_HELP_TAG = "web-help"
+const val WEB_PRIVACY_TAG = "web-privacy"
+const val WEB_MENU_TAG = "web-menu"
+fun webLanguageItemTag(code: String) = "web-language-$code"
+fun webAppItemTag(brand: OriBrand) = "web-app-${brand.name}"
+fun webDestinationTag(index: Int) = "web-destination-$index"
+
+/** Under denne bredden står logoen i midten og resten bak en menyknapp, som i OriGo. */
+private val CompactTopBarMaxWidth = 900.dp
+
+/**
+ * Toppmenyen i webappene til OriGo, OriMap og OriDrive. Logoen og fargene kommer fra merkevaren i
+ * `OriGoTheme`, så samme meny passer i alle appene.
+ *
+ * Til venstre står logoen, som også er appvelgeren: den åpner [apps], og [onOpenApp] får den som
+ * velges. Sidene ([destinations]) står som knapper i midten. Til høyre står [context] (det appen
+ * jobber i, for eksempel en klubb), språkvelgeren, hjelp, personvernerklæringen og temavalget.
+ * Språkvelgeren vises med flagget også når appen bare har ett språk, så den er der når flere kommer.
+ *
+ * På smal skjerm står logoen i midten med en menyknapp, og [context] på en egen linje under.
+ * [darkMode] er null når temaet følger systemet.
+ */
+@Composable
+fun WebTopBar(
+    destinations: List<WebDestination>,
+    languages: List<WebLanguage>,
+    language: WebLanguage,
+    onLanguage: (WebLanguage) -> Unit,
+    darkMode: Boolean?,
+    onDarkMode: (Boolean?) -> Unit,
+    onOpenHelp: () -> Unit,
+    onOpenPrivacy: () -> Unit,
+    onOpenApp: (OriApp) -> Unit,
+    modifier: Modifier = Modifier,
+    apps: List<OriApp> = OriApps.all,
+    context: (@Composable () -> Unit)? = null,
+) {
+    var menuOpen by remember { mutableStateOf(false) }
+    Surface(
+        modifier = modifier,
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth < CompactTopBarMaxWidth) {
+                Column(Modifier.fillMaxWidth()) {
+                    Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
+                        AppSwitcher(apps, onOpenApp, logoHeight = 32, modifier = Modifier.align(Alignment.Center))
+                        TextButton(
+                            onClick = { menuOpen = !menuOpen },
+                            modifier = Modifier.align(Alignment.CenterEnd).testTag(WEB_MENU_TAG),
+                            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                        ) {
+                            Icon(OrigoIcons.Menu, contentDescription = stringResource(Res.string.web_menu), modifier = Modifier.size(24.dp))
+                        }
+                    }
+                    context?.let {
+                        Box(Modifier.fillMaxWidth().padding(bottom = 6.dp), contentAlignment = Alignment.Center) { it() }
+                    }
+                    if (menuOpen) {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                            destinations.forEachIndexed { index, destination ->
+                                Row(
+                                    Modifier.fillMaxWidth()
+                                        .testTag(webDestinationTag(index))
+                                        .clickable { menuOpen = false; destination.onClick() }
+                                        .padding(vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    Icon(destination.icon, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Text(destination.label, style = MaterialTheme.typography.bodyLarge)
+                                }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                LanguagePicker(languages, language, onLanguage)
+                                TopBarTextButton(Res.string.web_help, WEB_HELP_TAG) { menuOpen = false; onOpenHelp() }
+                                TopBarTextButton(Res.string.web_privacy, WEB_PRIVACY_TAG) { menuOpen = false; onOpenPrivacy() }
+                                ThemePicker(darkMode, onDarkMode)
+                            }
+                        }
+                    }
+                }
+            } else {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    AppSwitcher(apps, onOpenApp, logoHeight = 40)
+                    Spacer(Modifier.weight(1f))
+                    destinations.forEachIndexed { index, destination ->
+                        Button(
+                            onClick = destination.onClick,
+                            modifier = Modifier.testTag(webDestinationTag(index)),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = primaryColor(),
+                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                            ),
+                        ) {
+                            Icon(destination.icon, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(destination.label)
+                        }
+                    }
+                    Spacer(Modifier.weight(1f))
+                    context?.invoke()
+                    LanguagePicker(languages, language, onLanguage)
+                    TopBarTextButton(Res.string.web_help, WEB_HELP_TAG, onOpenHelp)
+                    TopBarTextButton(Res.string.web_privacy, WEB_PRIVACY_TAG, onOpenPrivacy)
+                    ThemePicker(darkMode, onDarkMode)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Logoen til appen man er i, med en pil: trykk for å bytte til en av de andre. Appen man er i står
+ * med hake og åpner ingenting.
+ */
+@Composable
+private fun AppSwitcher(apps: List<OriApp>, onOpenApp: (OriApp) -> Unit, logoHeight: Int, modifier: Modifier = Modifier) {
+    var expanded by remember { mutableStateOf(false) }
+    val current = LocalOriBrand.current
+    Box(modifier) {
+        Row(
+            Modifier
+                .testTag(WEB_APP_SWITCHER_TAG)
+                .clickable(onClickLabel = stringResource(Res.string.web_switch_app)) { expanded = true }
+                .padding(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BrandLogo(Modifier.height(logoHeight.dp))
+            Spacer(Modifier.width(4.dp))
+            Icon(OrigoIcons.CaretDown, contentDescription = null, modifier = Modifier.size(16.dp))
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            apps.forEach { app ->
+                DropdownMenuItem(
+                    modifier = Modifier.testTag(webAppItemTag(app.brand)),
+                    leadingIcon = { BrandLogo(Modifier.size(24.dp), brand = app.brand, kind = BrandLogoKind.Mark) },
+                    text = { Text(app.brand.displayName, style = MaterialTheme.typography.labelLarge) },
+                    trailingIcon = if (app.brand == current) {
+                        { Icon(OrigoIcons.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
+                    } else {
+                        null
+                    },
+                    onClick = {
+                        expanded = false
+                        if (app.brand != current) onOpenApp(app)
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LanguagePicker(languages: List<WebLanguage>, language: WebLanguage, onLanguage: (WebLanguage) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val description = stringResource(Res.string.web_language)
+    Box {
+        TextButton(
+            onClick = { expanded = true },
+            modifier = Modifier.testTag(WEB_LANGUAGE_TAG),
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        ) {
+            Flag(language.flagCountry, 16.dp)
+            Spacer(Modifier.width(6.dp))
+            Text(language.label, style = MaterialTheme.typography.labelSmall)
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            languages.forEach { option ->
+                DropdownMenuItem(
+                    modifier = Modifier.testTag(webLanguageItemTag(option.code)),
+                    leadingIcon = { Flag(option.flagCountry, 16.dp) },
+                    text = { Text(option.label, style = MaterialTheme.typography.labelMedium) },
+                    trailingIcon = if (option == language) {
+                        { Icon(OrigoIcons.Check, contentDescription = description, modifier = Modifier.size(18.dp)) }
+                    } else {
+                        null
+                    },
+                    onClick = { expanded = false; onLanguage(option) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TopBarTextButton(
+    label: org.jetbrains.compose.resources.StringResource,
+    tag: String,
+    onClick: () -> Unit,
+) {
+    TextButton(
+        onClick = onClick,
+        modifier = Modifier.testTag(tag),
+        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+    ) {
+        Text(stringResource(label), style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
+private fun ThemePicker(darkMode: Boolean?, onDarkMode: (Boolean?) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val choices = listOf(
+        Triple<Boolean?, ImageVector, String>(null, OrigoIcons.ThemeSystem, stringResource(Res.string.web_theme_system)),
+        Triple(false, OrigoIcons.Sun, stringResource(Res.string.web_theme_light)),
+        Triple(true, OrigoIcons.Moon, stringResource(Res.string.web_theme_dark)),
+    )
+    val (_, icon, label) = choices.first { it.first == darkMode }
+    Box {
+        TextButton(
+            onClick = { expanded = true },
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        ) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(4.dp))
+            Text(label, style = MaterialTheme.typography.labelSmall)
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            choices.forEach { (value, choiceIcon, choiceLabel) ->
+                DropdownMenuItem(
+                    leadingIcon = { Icon(choiceIcon, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                    text = { Text(choiceLabel, style = MaterialTheme.typography.labelMedium) },
+                    onClick = { onDarkMode(value); expanded = false },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * En valgpille for toppmenyens [WebTopBar] `context`: en avrundet pille med fast høyde på en tonet
+ * flate. Innholdet (for eksempel et navn over et annet) bestemmes av appen.
+ */
+@Composable
+fun WebContextPill(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.height(44.dp),
+        shape = RoundedCornerShape(50),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            content()
+            Spacer(Modifier.width(6.dp))
+            Icon(OrigoIcons.CaretDown, contentDescription = null, modifier = Modifier.size(16.dp))
+        }
+    }
+}
