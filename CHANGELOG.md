@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/stunor92/origo-design/compare/0.7.0...0.8.0) (2026-12-06)
+
+
+### Features
+
+* **web:** show an app's section beside the logo in the app switcher ([#17](https://github.com/stunor92/origo-design/issues/17)) ([b50bd1b](https://github.com/stunor92/origo-design/commit/b50bd1b312efe38a0163e29d58638ed6f20441b5))
+
 ## [0.7.0](https://github.com/stunor92/origo-design/compare/0.6.0...0.7.0) (2026-12-06)
 
 
