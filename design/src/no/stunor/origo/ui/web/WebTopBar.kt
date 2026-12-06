@@ -18,6 +18,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -41,6 +42,7 @@ import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.primaryColor
 import org.jetbrains.compose.resources.stringResource
 import origo.design.generated.resources.Res
+import origo.design.generated.resources.web_account
 import origo.design.generated.resources.web_help
 import origo.design.generated.resources.web_language
 import origo.design.generated.resources.web_menu
@@ -58,6 +60,7 @@ const val WEB_APP_SWITCHER_TAG = "web-app-switcher"
 const val WEB_HELP_TAG = "web-help"
 const val WEB_PRIVACY_TAG = "web-privacy"
 const val WEB_MENU_TAG = "web-menu"
+const val WEB_ACCOUNT_TAG = "web-account"
 fun webLanguageItemTag(code: String) = "web-language-$code"
 fun webAppItemTag(brand: OriBrand) = "web-app-${brand.name}"
 fun webDestinationTag(index: Int) = "web-destination-$index"
@@ -75,7 +78,8 @@ private val CompactTopBarMaxWidth = 900.dp
  * Språkvelgeren vises med flagget også når appen bare har ett språk, så den er der når flere kommer.
  *
  * På smal skjerm står logoen i midten med en menyknapp, og [context] på en egen linje under.
- * [darkMode] er null når temaet følger systemet.
+ * [darkMode] er null når temaet følger systemet. Gir appen [onOpenAccount], står en kontoknapp
+ * lengst til høyre, også på smal skjerm.
  */
 @Composable
 fun WebTopBar(
@@ -91,6 +95,7 @@ fun WebTopBar(
     modifier: Modifier = Modifier,
     apps: List<OriApp> = OriApps.all,
     context: (@Composable () -> Unit)? = null,
+    onOpenAccount: (() -> Unit)? = null,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     Surface(
@@ -103,12 +108,15 @@ fun WebTopBar(
                 Column(Modifier.fillMaxWidth()) {
                     Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
                         AppSwitcher(apps, onOpenApp, logoHeight = 32, modifier = Modifier.align(Alignment.Center))
-                        TextButton(
-                            onClick = { menuOpen = !menuOpen },
-                            modifier = Modifier.align(Alignment.CenterEnd).testTag(WEB_MENU_TAG),
-                            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-                        ) {
-                            Icon(OrigoIcons.Menu, contentDescription = stringResource(Res.string.web_menu), modifier = Modifier.size(24.dp))
+                        Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+                            onOpenAccount?.let { AccountButton(it) }
+                            TextButton(
+                                onClick = { menuOpen = !menuOpen },
+                                modifier = Modifier.testTag(WEB_MENU_TAG),
+                                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                            ) {
+                                Icon(OrigoIcons.Menu, contentDescription = stringResource(Res.string.web_menu), modifier = Modifier.size(24.dp))
+                            }
                         }
                     }
                     context?.let {
@@ -166,6 +174,7 @@ fun WebTopBar(
                     TopBarTextButton(Res.string.web_help, WEB_HELP_TAG, onOpenHelp)
                     TopBarTextButton(Res.string.web_privacy, WEB_PRIVACY_TAG, onOpenPrivacy)
                     ThemePicker(darkMode, onDarkMode)
+                    onOpenAccount?.let { AccountButton(it) }
                 }
             }
         }
@@ -257,6 +266,18 @@ private fun TopBarTextButton(
         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
     ) {
         Text(stringResource(label), style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
+private fun AccountButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.testTag(WEB_ACCOUNT_TAG)) {
+        Icon(
+            OrigoIcons.Account,
+            contentDescription = stringResource(Res.string.web_account),
+            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(24.dp),
+        )
     }
 }
 
