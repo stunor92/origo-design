@@ -20,4 +20,15 @@
     <string name="search_filer">Søkefilter</string>
     <string name="search_name_or_club">Søk på namn eller klubb...</string>
     <string name="start">Start</string>
+    <string name="web_help">Hjelp</string>
+    <string name="web_privacy">Personvernerklæring</string>
+    <string name="web_menu">Meny</string>
+    <string name="web_language">Språk</string>
+    <string name="web_switch_app">Byt app</string>
+    <string name="web_theme_system">System</string>
+    <string name="web_theme_light">Ljos</string>
+    <string name="web_theme_dark">Mørk</string>
+    <string name="web_privacy_pending">Personvernerklæringa for %1$s er under arbeid.</string>
+    <string name="web_privacy_account">Du loggar inn med OriGo-kontoen din, og personvernerklæringa til OriGo gjeld for han.</string>
+    <string name="web_privacy_origo">Les personvernerklæringa til OriGo</string>
 </resources>

@@ -20,4 +20,15 @@
     <string name="search_filer">Search filter</string>
     <string name="search_name_or_club">Search by name or club...</string>
     <string name="start">Start</string>
+    <string name="web_help">Help</string>
+    <string name="web_privacy">Privacy policy</string>
+    <string name="web_menu">Menu</string>
+    <string name="web_language">Language</string>
+    <string name="web_switch_app">Switch app</string>
+    <string name="web_theme_system">System</string>
+    <string name="web_theme_light">Light</string>
+    <string name="web_theme_dark">Dark</string>
+    <string name="web_privacy_pending">The privacy policy for %1$s is being written.</string>
+    <string name="web_privacy_account">You sign in with your OriGo account, and OriGo’s privacy policy applies to it.</string>
+    <string name="web_privacy_origo">Read OriGo’s privacy policy</string>
 </resources>
