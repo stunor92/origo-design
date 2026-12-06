@@ -12,13 +12,16 @@ aliases:
 repositories:
   - id: jitpack
     url: https://jitpack.io
-  # Publiseringsmålet. Kotlin Toolchain kan ikke publisere til en vanlig mappe, bare til Maven
-  # Local; release-jobben flytter det derfra til https://stunor92.github.io/origo-design/
-  # (scripts/stage-maven-repo.py). Brukes ikke til å hente.
-  - id: mavenLocal
-    url: mavenLocal
+  # Publiseringsmålet: GitHub Packages. Brukes ikke til å hente. Release-jobben skriver
+  # github-packages.properties (gitignorert) med GITHUB_TOKEN før `kotlin publish githubPackages`.
+  - id: githubPackages
+    url: https://maven.pkg.github.com/stunor92/origo-design
     resolve: false
     publish: true
+    credentials:
+      file: ../github-packages.properties
+      usernameKey: username
+      passwordKey: password
 
 dependencies:
   - $compose.runtime
