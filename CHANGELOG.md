@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/stunor92/origo-design/compare/0.4.0...0.5.0) (2026-12-06)
+
+
+### Features
+
+* **image:** add ImageAvatar for photos and logos from an address ([#10](https://github.com/stunor92/origo-design/issues/10)) ([301efc6](https://github.com/stunor92/origo-design/commit/301efc6e475466846a6e82e49a98577e3a0e30cf))
+
 ## [0.4.0](https://github.com/stunor92/origo-design/compare/0.3.0...0.4.0) (2026-12-06)
 
 
