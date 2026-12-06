@@ -15,7 +15,8 @@ import androidx.compose.ui.unit.dp
  * - Rutenett på 256 × 256 enheter (det Phosphor brukte), vist som 24 dp.
  * - Strek 16 med runde ender og hjørner. Fylte flater bare for små detaljer (et hull, et hode) og for
  *   statusmerkene, som er én fylt flate med tegnet som et motsatt vridd hull. Noen symboler har i tillegg
- *   en fylt utgave, `…Filled`, bygd på samme måte: for den valgte fanen ([selected]) og for plasseringene.
+ *   en fylt utgave, `…Filled`, bygd på samme måte: for den valgte fanen ([selected]), knappene i toppmenyen
+ *   på web og plasseringene.
  * - Tegnet i svart. Fargen kommer fra tinten til `Icon`, så lys og mørk modus følger av seg selv.
  * - Ingen tekst i symbolet.
  *
