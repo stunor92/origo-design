@@ -14,23 +14,43 @@ The design system shared by **OriGo**, **OriMap** and **OriDrive**: one profile,
 
 ## Use it
 
-The library is served as a Maven repository from GitHub Pages. No token is needed.
+The library is published to [GitHub Packages](https://github.com/stunor92/origo-design/packages). GitHub Packages
+asks for a token even for a public package: a personal access token (classic) with the `read:packages` scope. A
+fine-grained token does not work there.
 
-Kotlin Toolchain (`module.yaml`):
+Kotlin Toolchain (`module.yaml`) reads the user name and token from a properties file:
 
 ```yaml
 repositories:
-  - https://stunor92.github.io/origo-design/
+  - id: origoDesign
+    url: https://maven.pkg.github.com/stunor92/origo-design
+    credentials:
+      file: ../github-packages.properties   # relative to this module.yaml; keep it out of git
+      usernameKey: username
+      passwordKey: password
 
 dependencies:
   - no.stunor.origo:origo-design:<version>
 ```
 
+```properties
+username=<GitHub user name>
+password=<token with read:packages>
+```
+
+The file has to exist whenever the project model is read, even by a build that does not need the library, so a CI
+job or a Docker build that has no token writes one with placeholder values.
+
 Gradle:
 
 ```kotlin
 repositories {
-    maven("https://stunor92.github.io/origo-design/")
+    maven("https://maven.pkg.github.com/stunor92/origo-design") {
+        credentials {
+            username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GH_PACKAGES_USER")
+            password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GH_PACKAGES_TOKEN")
+        }
+    }
 }
 dependencies {
     implementation("no.stunor.origo:origo-design:<version>")
@@ -77,19 +97,14 @@ pull request. Rules for changing the design system are in [`AGENTS.md`](AGENTS.m
 ## Release
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). release-please keeps a release pull
-request open against `main`; merging it tags the version, creates the GitHub release, and
-[`release.yml`](.github/workflows/release.yml) publishes the library:
+request open against `main`; merging it tags the version and creates the GitHub release, and
+[`release.yml`](.github/workflows/release.yml) publishes the library to GitHub Packages with
+`./kotlin publish githubPackages -m design`, using the workflow's own `GITHUB_TOKEN`.
 
-1. it unpacks the Maven folder attached to the previous release (`maven-repo.zip`),
-2. publishes the new version to Maven Local and moves it on top (`scripts/stage-maven-repo.py`, which also writes
-   the metadata and checksums a remote repository has),
-3. attaches the folder, now with every version, to the new release,
-4. builds the web page into the same folder (`scripts/build-site.py`: `index.html` and `site/`, beside `no/`),
-5. and deploys it to GitHub Pages.
-
-So no binaries live in git. A push to `main` without a new version redeploys Pages too, with the folder from the
-latest release and the web page built from `main`, so the page follows `main`; so does running the workflow by hand
-(`workflow_dispatch`). To look at the page locally:
+Every push to `main` also builds the web page from `main` and deploys it to GitHub Pages; so does running the
+workflow by hand (`workflow_dispatch`). Until the apps have moved to GitHub Packages, the Maven folder that served
+versions up to 0.2.0 from Pages (`maven-repo.zip` on that release) is deployed under the page, so they keep
+building. No binaries live in git. To look at the page locally:
 
 ```bash
 python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/origo-site

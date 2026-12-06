@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Pakker ut Maven-mappa (vedlegget maven-repo.zip) fra den nyeste releasen som har
-# den, til mappa Pages serverer (/tmp/origo-design-maven-repo).
-# Med en tagg som argument hoppes den releasen over: det er releasen som publiseres
-# nå, og den har ikke fått vedlegget ennå.
+# Pakker ut Maven-mappa (vedlegget maven-repo.zip) fra den nyeste releasen som har den, til
+# mappa Pages serverer (/tmp/origo-design-maven-repo).
 #
-# Finnes ingen slik release (første versjon), blir mappa tom, og publiseringen
-# starter den.
+# Overgang: biblioteket publiseres nå til GitHub Packages, og ingen ny release får vedlegget, så
+# dette er alltid mappa fra 0.2.0. Den ligger under nettsiden til appene har byttet, og skriptet
+# kan slettes da (med steget i release.yml).
+#
+# Med en tagg som argument hoppes den releasen over. Finnes ingen slik release, blir mappa tom.
 set -euo pipefail
 
 skip="${1:-}"
