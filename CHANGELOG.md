@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/stunor92/origo-design/compare/0.6.0...0.7.0) (2026-12-06)
+
+
+### Features
+
+* **web:** readable top bar buttons with filled symbols ([#15](https://github.com/stunor92/origo-design/issues/15)) ([7611bb1](https://github.com/stunor92/origo-design/commit/7611bb125cabcf3b64d3c81e64bf669371fbd236))
+
 ## [0.6.0](https://github.com/stunor92/origo-design/compare/0.5.0...0.6.0) (2026-12-06)
 
 
