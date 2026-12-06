@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -17,6 +18,8 @@ import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.OriGoTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /** Toppmenyen på bred skjerm. Tag-påstander, aldri tekst — se AGENTS.md. */
 @OptIn(ExperimentalTestApi::class)
@@ -32,8 +35,11 @@ class WebTopBarTest {
         languages: List<WebLanguage>,
         account: Boolean = true,
         width: Dp = 1000.dp,
+        brand: OriBrand = OriBrand.OriMap,
+        apps: List<OriApp> = OriApps.all,
+        currentApp: OriApp? = null,
     ) = setContent {
-        OriGoTheme(brand = OriBrand.OriMap) {
+        OriGoTheme(brand = brand) {
             Box(Modifier.requiredWidth(width)) {
                 WebTopBar(
                     destinations = listOf(WebDestination("Hjem", OrigoIcons.Overview) { home++ }),
@@ -46,6 +52,8 @@ class WebTopBarTest {
                     onOpenPrivacy = { privacy++ },
                     onOpenApp = { openedApp = it },
                     onOpenAccount = if (account) { { accountOpened++ } } else null,
+                    apps = apps,
+                    currentApp = currentApp,
                 )
             }
         }
@@ -101,5 +109,67 @@ class WebTopBarTest {
     fun theAccountButtonIsVisibleOnANarrowScreen() = runComposeUiTest {
         showBar(listOf(WebLanguages.Bokmal), width = 400.dp)
         onNodeWithTag(WEB_ACCOUNT_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun theMainAppHasNoSectionPill() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), brand = OriBrand.OriGo, apps = origoApps)
+        onAllNodesWithTag(WEB_APP_SECTION_TAG).assertCountEquals(0)
+    }
+
+    @Test
+    fun theSectionStandsInThePillBesideTheLogo() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), brand = OriBrand.OriGo, apps = origoApps, currentApp = organiser)
+        val switcher = onNodeWithTag(WEB_APP_SWITCHER_TAG).getUnclippedBoundsInRoot()
+        val pill = onNodeWithTag(WEB_APP_SECTION_TAG, useUnmergedTree = true).assertIsDisplayed().getUnclippedBoundsInRoot()
+        val firstPage = onNodeWithTag(webDestinationTag(0)).getUnclippedBoundsInRoot()
+        assertTrue(pill.left >= switcher.left && pill.right <= switcher.right, "the pill is part of the app switcher")
+        assertTrue(switcher.right <= firstPage.left, "the switcher comes before the pages")
+    }
+
+    @Test
+    fun theSectionPillIsVisibleOnANarrowScreen() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), width = 320.dp, brand = OriBrand.OriGo, apps = origoApps, currentApp = organiser)
+        onNodeWithTag(WEB_APP_SECTION_TAG, useUnmergedTree = true).assertIsDisplayed()
+        val switcher = onNodeWithTag(WEB_APP_SWITCHER_TAG).getUnclippedBoundsInRoot()
+        val account = onNodeWithTag(WEB_ACCOUNT_TAG).assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(switcher.right <= account.left, "the switcher stays clear of the account button")
+    }
+
+    @Test
+    fun theMenuOffersBothPartsOfTheBrand() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), brand = OriBrand.OriGo, apps = origoApps)
+        onNodeWithTag(WEB_APP_SWITCHER_TAG).performClick()
+        waitForIdle()
+        onNodeWithTag(webAppItemTag(OriBrand.OriGo)).assertIsDisplayed()
+        onNodeWithTag(webAppItemTag(OriBrand.OriMap)).assertIsDisplayed()
+        onNodeWithTag(webAppItemTag(OriBrand.OriGo, section = true)).performClick()
+        waitForIdle()
+        assertEquals(organiser, openedApp)
+    }
+
+    @Test
+    fun theSectionYouAreInOpensNothing() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), brand = OriBrand.OriGo, apps = origoApps, currentApp = organiser)
+        onNodeWithTag(WEB_APP_SWITCHER_TAG).performClick()
+        waitForIdle()
+        onNodeWithTag(webAppItemTag(OriBrand.OriGo, section = true)).performClick()
+        waitForIdle()
+        assertNull(openedApp)
+    }
+
+    @Test
+    fun fromASectionTheMainAppOpens() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), brand = OriBrand.OriGo, apps = origoApps, currentApp = organiser)
+        onNodeWithTag(WEB_APP_SWITCHER_TAG).performClick()
+        waitForIdle()
+        onNodeWithTag(webAppItemTag(OriBrand.OriGo)).performClick()
+        waitForIdle()
+        assertEquals(OriApps.OriGo, openedApp)
+    }
+
+    private companion object {
+        val organiser = OriApp(OriBrand.OriGo, "https://admin.ori-go.app", section = "Arrangør")
+        val origoApps = listOf(OriApps.OriGo, organiser, OriApps.OriMap)
     }
 }

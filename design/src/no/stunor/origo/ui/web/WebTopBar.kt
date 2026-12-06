@@ -31,7 +31,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import no.stunor.origo.ui.components.BrandLogo
 import no.stunor.origo.ui.components.BrandLogoKind
@@ -40,6 +42,7 @@ import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.theme.LocalOriBrand
 import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.backgroundColor
+import no.stunor.origo.ui.theme.backgroundOrange
 import no.stunor.origo.ui.theme.primaryColor
 import org.jetbrains.compose.resources.stringResource
 import origo.design.generated.resources.Res
@@ -66,7 +69,8 @@ const val WEB_PRIVACY_TAG = "web-privacy"
 const val WEB_MENU_TAG = "web-menu"
 const val WEB_ACCOUNT_TAG = "web-account"
 fun webLanguageItemTag(code: String) = "web-language-$code"
-fun webAppItemTag(brand: OriBrand) = "web-app-${brand.name}"
+const val WEB_APP_SECTION_TAG = "web-app-section"
+fun webAppItemTag(brand: OriBrand, section: Boolean = false) = "web-app-${brand.name}" + if (section) "-section" else ""
 fun webDestinationTag(index: Int) = "web-destination-$index"
 
 /** Under denne bredden står logoen i midten og resten bak en menyknapp, som i OriGo. */
@@ -77,7 +81,8 @@ private val CompactTopBarMaxWidth = 900.dp
  * `OriGoTheme`, så samme meny passer i alle appene.
  *
  * Til venstre står logoen, som også er appvelgeren: den åpner [apps], og [onOpenApp] får den som
- * velges. Sidene ([destinations]) står som knapper i midten. Til høyre står [context] (det appen
+ * velges. [currentApp] er appen man er i, som standard hovedappen til merkevaren i temaet; har den en
+ * `section`, står den i en pille i merkevarens dype farge ved logoen. Sidene ([destinations]) står som knapper i midten. Til høyre står [context] (det appen
  * jobber i, for eksempel en klubb), språkvelgeren, hjelp, personvernerklæringen og temavalget.
  * Språkvelgeren vises med flagget også når appen bare har ett språk, så den er der når flere kommer.
  *
@@ -98,6 +103,8 @@ fun WebTopBar(
     onOpenApp: (OriApp) -> Unit,
     modifier: Modifier = Modifier,
     apps: List<OriApp> = OriApps.all,
+    currentApp: OriApp? = null,
+    appSwitcherModifier: Modifier = Modifier,
     context: (@Composable () -> Unit)? = null,
     onOpenAccount: (() -> Unit)? = null,
 ) {
@@ -110,9 +117,9 @@ fun WebTopBar(
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             if (maxWidth < CompactTopBarMaxWidth) {
                 Column(Modifier.fillMaxWidth()) {
-                    Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
-                        AppSwitcher(apps, onOpenApp, logoHeight = 32, modifier = Modifier.align(Alignment.Center))
-                        Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+                    CenteredBeforeTrailing(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
+                        AppSwitcher(apps, currentApp, onOpenApp, logoHeight = 32, modifier = appSwitcherModifier)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             onOpenAccount?.let { AccountButton(it) }
                             TextButton(
                                 onClick = { menuOpen = !menuOpen },
@@ -156,7 +163,7 @@ fun WebTopBar(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    AppSwitcher(apps, onOpenApp, logoHeight = 40)
+                    AppSwitcher(apps, currentApp, onOpenApp, logoHeight = 40, modifier = appSwitcherModifier)
                     Spacer(Modifier.weight(1f))
                     destinations.forEachIndexed { index, destination ->
                         Button(
@@ -188,13 +195,41 @@ fun WebTopBar(
 }
 
 /**
- * Logoen til appen man er i, med en pil: trykk for å bytte til en av de andre. Appen man er i står
- * med hake og åpner ingenting.
+ * To barn på én linje: det første midt på, det andre helt til høyre. Får ikke det første plass midt på
+ * uten å gå inn i det andre (logoen med en pille på en smal telefon), flyttes det mot venstre.
  */
 @Composable
-private fun AppSwitcher(apps: List<OriApp>, onOpenApp: (OriApp) -> Unit, logoHeight: Int, modifier: Modifier = Modifier) {
+private fun CenteredBeforeTrailing(modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val trailing = measurables[1].measure(loose)
+        val centered = measurables[0].measure(loose.copy(maxWidth = (loose.maxWidth - trailing.width).coerceAtLeast(0)))
+        val width = constraints.maxWidth
+        val height = maxOf(centered.height, trailing.height).coerceAtLeast(constraints.minHeight)
+        layout(width, height) {
+            val x = minOf((width - centered.width) / 2, width - trailing.width - centered.width).coerceAtLeast(0)
+            centered.placeRelative(x, (height - centered.height) / 2)
+            trailing.placeRelative(width - trailing.width, (height - trailing.height) / 2)
+        }
+    }
+}
+
+/**
+ * Logoen til appen man er i, med en pil: trykk for å bytte til en av de andre. Er man i en annen del enn
+ * hovedappen ([OriApp.section]), står den i en pille mellom logoen og pila. Appen man er i står med hake
+ * og åpner ingenting.
+ */
+@Composable
+private fun AppSwitcher(
+    apps: List<OriApp>,
+    currentApp: OriApp?,
+    onOpenApp: (OriApp) -> Unit,
+    logoHeight: Int,
+    modifier: Modifier = Modifier,
+) {
     var expanded by remember { mutableStateOf(false) }
-    val current = LocalOriBrand.current
+    val brand = LocalOriBrand.current
+    val current = currentApp ?: apps.firstOrNull { it.brand == brand && it.section == null }
     Box(modifier) {
         Row(
             Modifier
@@ -204,26 +239,53 @@ private fun AppSwitcher(apps: List<OriApp>, onOpenApp: (OriApp) -> Unit, logoHei
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BrandLogo(Modifier.height(logoHeight.dp))
+            current?.section?.let { section ->
+                Spacer(Modifier.width(8.dp))
+                AppSectionPill(section, height = (logoHeight * 3 / 4).dp)
+            }
             Spacer(Modifier.width(4.dp))
             Icon(OrigoIcons.CaretDown, contentDescription = null, modifier = Modifier.size(16.dp))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             apps.forEach { app ->
                 DropdownMenuItem(
-                    modifier = Modifier.testTag(webAppItemTag(app.brand)),
+                    modifier = Modifier.testTag(webAppItemTag(app.brand, section = app.section != null)),
                     leadingIcon = { BrandLogo(Modifier.size(24.dp), brand = app.brand, kind = BrandLogoKind.Mark) },
-                    text = { Text(app.brand.displayName, style = MaterialTheme.typography.labelLarge) },
-                    trailingIcon = if (app.brand == current) {
+                    text = {
+                        Text(
+                            listOfNotNull(app.brand.displayName, app.section).joinToString(" "),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    },
+                    trailingIcon = if (app == current) {
                         { Icon(OrigoIcons.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
                     } else {
                         null
                     },
                     onClick = {
                         expanded = false
-                        if (app.brand != current) onOpenApp(app)
+                        if (app != current) onOpenApp(app)
                     },
                 )
             }
+        }
+    }
+}
+
+/**
+ * Delen av appen ved logoen, fylt med merkevarens dype farge og svart eller hvit skrift, så den skiller
+ * seg fra knappene og valgpillene ellers i toppmenyen.
+ */
+@Composable
+private fun AppSectionPill(section: String, height: Dp) {
+    Surface(
+        modifier = Modifier.height(height).testTag(WEB_APP_SECTION_TAG),
+        shape = RoundedCornerShape(50),
+        color = backgroundOrange(),
+        contentColor = backgroundColor(),
+    ) {
+        Box(Modifier.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+            Text(section, style = MaterialTheme.typography.labelLarge, maxLines = 1)
         }
     }
 }
