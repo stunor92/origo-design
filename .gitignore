@@ -7,6 +7,5 @@ local.properties
 .DS_Store
 .claude/*
 !.claude/settings.json
-# Maven-mappen release-jobben publiserer til før den pushes til `maven`-grenen.
 # Credentials for `kotlin publish githubPackages`; the release job writes it from GITHUB_TOKEN.
 github-packages.properties

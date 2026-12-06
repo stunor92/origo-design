@@ -7,16 +7,12 @@ name: Release
 # Hver push til main (og kjøring for hånd) bygger nettsiden om designsystemet fra main og
 # deployer den til GitHub Pages: https://stunor92.github.io/origo-design/
 #
-# Overgang: versjonene til og med 0.2.0 ble servert som et Maven-repo fra Pages. Til appene har
-# byttet til GitHub Packages, legges den mappa (vedlegget maven-repo.zip på 0.2.0-releasen) under
-# nettsiden, så de fortsatt bygger. Det lages ingen nye slike vedlegg.
-#
 # Repoets Pages-kilde må stå på «GitHub Actions».
 
 on:
   push:
     branches: [main]
-  # Deployer Pages på nytt fra vedlegget til siste release og siden fra main, uten ny versjon.
+  # Deployer nettsiden fra main på nytt, uten ny versjon.
   workflow_dispatch:
 
 permissions:
@@ -24,8 +20,8 @@ permissions:
 
 env:
   LANG: C.UTF-8
-  # Mappa Pages serverer; scripts/restore-maven-repo.sh pakker ut hit.
-  PAGES_DIR: /tmp/origo-design-maven-repo
+  # Mappa Pages serverer.
+  PAGES_DIR: /tmp/origo-design-site
 
 jobs:
   release-please:
@@ -83,18 +79,13 @@ jobs:
       - name: Publish
         run: ./kotlin publish githubPackages -m design
 
-  # Nettsiden fra main, oppå Maven-mappa fra 0.2.0 (se overgangen øverst).
+  # Nettsiden fra main.
   pages:
     needs: release-please
     if: ${{ always() && (github.event_name == 'workflow_dispatch' || needs.release-please.result == 'success') }}
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
-
-      - name: Restore the Maven folder from 0.2.0
-        run: scripts/restore-maven-repo.sh
 
       - name: Build site
         run: python3 scripts/build-site.py "$PAGES_DIR"

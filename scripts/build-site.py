@@ -10,10 +10,9 @@ Siden lages fra kildene som allerede står i repoet, så den aldri forteller noe
   - komponentene fra de offentlige @Composable-funksjonene og KDoc-en deres,
   - versjonen fra design/module.yaml.
 
-Bare standardbiblioteket. Utmappa kan være den samme som Maven-repoet Pages serverer: siden legger
-seg i index.html og site/ og rører ikke no/.
+Bare standardbiblioteket.
 
-    scripts/build-site.py /tmp/origo-design-maven-repo
+    scripts/build-site.py /tmp/origo-design-site
 """
 import argparse
 import html
