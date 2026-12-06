@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/stunor92/origo-design/compare/0.5.0...0.6.0) (2026-12-06)
+
+
+### Features
+
+* **web:** add an account button to the web top bar ([#12](https://github.com/stunor92/origo-design/issues/12)) ([a1a4a9c](https://github.com/stunor92/origo-design/commit/a1a4a9ce3eda610dc5fe26b70c0acf62d4441aac))
+
 ## [0.5.0](https://github.com/stunor92/origo-design/compare/0.4.0...0.5.0) (2026-12-06)
 
 
