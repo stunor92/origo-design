@@ -1,20 +1,16 @@
 name: Release
 
-# release-please holder en release-PR åpen mot main. Når den merges, lages taggen
-# og GitHub-releasen, og denne workflowen publiserer biblioteket:
+# release-please holder en release-PR åpen mot main. Når den merges, lages taggen og
+# GitHub-releasen, og `publish` publiserer biblioteket til GitHub Packages:
+# https://github.com/stunor92/origo-design/packages
 #
-#   1. Maven-mappa fra forrige release (vedlegget maven-repo.zip) pakkes ut.
-#   2. Den nye versjonen publiseres til Maven Local og flyttes oppå, så mappa har
-#      alle versjoner (scripts/stage-maven-repo.py).
-#   3. Mappa lastes opp som vedlegg til den nye releasen.
-#   4. Nettsiden om designsystemet bygges inn i den samme mappa (scripts/build-site.py:
-#      index.html og site/, ved siden av no/), og mappa deployes til GitHub Pages:
-#      https://stunor92.github.io/origo-design/
+# Hver push til main (og kjøring for hånd) bygger nettsiden om designsystemet fra main og
+# deployer den til GitHub Pages: https://stunor92.github.io/origo-design/
 #
-# Uten ny versjon (vanlig push til main, eller kjørt for hånd) deployes Pages likevel, med
-# Maven-mappa fra siste release og siden bygd fra main, så nettsiden følger main.
+# Overgang: versjonene til og med 0.2.0 ble servert som et Maven-repo fra Pages. Til appene har
+# byttet til GitHub Packages, legges den mappa (vedlegget maven-repo.zip på 0.2.0-releasen) under
+# nettsiden, så de fortsatt bygger. Det lages ingen nye slike vedlegg.
 #
-# Ingen binærfiler står i git, og ingen trenger token for å hente biblioteket.
 # Repoets Pages-kilde må stå på «GitHub Actions».
 
 on:
@@ -29,7 +25,7 @@ permissions:
 env:
   LANG: C.UTF-8
   # Mappa Pages serverer; scripts/restore-maven-repo.sh pakker ut hit.
-  MAVEN_REPO: /tmp/origo-design-maven-repo
+  PAGES_DIR: /tmp/origo-design-maven-repo
 
 jobs:
   release-please:
@@ -54,10 +50,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      TAG: ${{ needs.release-please.outputs.tag_name }}
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -68,7 +62,6 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      # Ikke ~/.m2/repository: det er Maven Local, som publiseringen skriver til.
       - uses: actions/cache/restore@v5
         with:
           path: ~/.cache/JetBrains/Kotlin
@@ -78,54 +71,41 @@ jobs:
       - name: Prefetch toolchain JDK
         run: scripts/prefetch-toolchain-jdk.sh
 
-      - name: Restore earlier versions
-        run: scripts/restore-maven-repo.sh "$TAG"
+      # design/module.yaml leser brukernavn og passord til githubPackages fra denne fila.
+      - name: Write GitHub Packages credentials
+        env:
+          GH_PACKAGES_USER: ${{ github.actor }}
+          GH_PACKAGES_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          printf 'username=%s\npassword=%s\n' "$GH_PACKAGES_USER" "$GH_PACKAGES_TOKEN" > github-packages.properties
 
       - name: Publish
-        run: |
-          ./kotlin publish mavenLocal -m design
-          python3 scripts/stage-maven-repo.py "$HOME/.m2/repository" "$MAVEN_REPO"
+        run: ./kotlin publish githubPackages -m design
 
-      - name: Attach to release
-        run: |
-          (cd "$MAVEN_REPO" && zip -qr "$RUNNER_TEMP/maven-repo.zip" .)
-          gh release upload "$TAG" "$RUNNER_TEMP/maven-repo.zip" --clobber
-
-      # Etter vedlegget, så maven-repo.zip bare har Maven-filene.
-      - name: Build site
-        run: python3 scripts/build-site.py "$MAVEN_REPO"
-
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: ${{ env.MAVEN_REPO }}
-
-  # Når ingen ny versjon ble laget (push til main uten release, eller workflow_dispatch): henter
-  # vedlegget fra siste release, bygger nettsiden fra main oppå og deployer det.
-  repack:
+  # Nettsiden fra main, oppå Maven-mappa fra 0.2.0 (se overgangen øverst).
+  pages:
     needs: release-please
-    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (needs.release-please.result == 'success' && needs.release-please.outputs.release_created != 'true')) }}
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || needs.release-please.result == 'success') }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
 
-      - name: Restore latest release
+      - name: Restore the Maven folder from 0.2.0
         run: scripts/restore-maven-repo.sh
 
-      - name: Fail when nothing is published yet
-        run: test -d "$MAVEN_REPO/no"
-
       - name: Build site
-        run: python3 scripts/build-site.py "$MAVEN_REPO"
+        run: python3 scripts/build-site.py "$PAGES_DIR"
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: ${{ env.MAVEN_REPO }}
+          path: ${{ env.PAGES_DIR }}
 
   deploy-pages:
-    needs: [publish, repack]
-    if: ${{ always() && (needs.publish.result == 'success' || needs.repack.result == 'success') }}
+    needs: pages
+    if: ${{ always() && needs.pages.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
