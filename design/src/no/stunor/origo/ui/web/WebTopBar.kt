@@ -39,6 +39,7 @@ import no.stunor.origo.ui.components.Flag
 import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.theme.LocalOriBrand
 import no.stunor.origo.ui.theme.OriBrand
+import no.stunor.origo.ui.theme.backgroundColor
 import no.stunor.origo.ui.theme.primaryColor
 import org.jetbrains.compose.resources.stringResource
 import origo.design.generated.resources.Res
@@ -52,7 +53,10 @@ import origo.design.generated.resources.web_theme_dark
 import origo.design.generated.resources.web_theme_light
 import origo.design.generated.resources.web_theme_system
 
-/** En side i toppmenyen, som en knapp i merkevarens farge. */
+/**
+ * En side i toppmenyen, som en knapp i merkevarens farge. Knappen viser den fylte utgaven av [icon]
+ * ([OrigoIcons.selected]) når symbolet har en, så den står fram på den fargede knappen.
+ */
 data class WebDestination(val label: String, val icon: ImageVector, val onClick: () -> Unit)
 
 const val WEB_LANGUAGE_TAG = "web-language"
@@ -133,7 +137,7 @@ fun WebTopBar(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                                 ) {
-                                    Icon(destination.icon, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Icon(destination.shownIcon(), contentDescription = null, modifier = Modifier.size(18.dp))
                                     Text(destination.label, style = MaterialTheme.typography.bodyLarge)
                                 }
                             }
@@ -158,12 +162,14 @@ fun WebTopBar(
                         Button(
                             onClick = destination.onClick,
                             modifier = Modifier.testTag(webDestinationTag(index)),
+                            // Svart på den lyse aksenten i mørkt tema, hvitt på den mørke i lyst: OriGos
+                            // `onPrimary` er hvit i begge, og hvitt på lys oransje gir bare 2,5:1.
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = primaryColor(),
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                                contentColor = backgroundColor(),
                             ),
                         ) {
-                            Icon(destination.icon, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(destination.shownIcon(), contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(destination.label)
                         }
@@ -269,13 +275,16 @@ private fun TopBarTextButton(
     }
 }
 
+/** Symbolet i toppmenyen: alltid den fylte utgaven når symbolet har en. */
+internal fun WebDestination.shownIcon(): ImageVector = OrigoIcons.selected(icon)
+
 @Composable
 private fun AccountButton(onClick: () -> Unit) {
     IconButton(onClick = onClick, modifier = Modifier.testTag(WEB_ACCOUNT_TAG)) {
         Icon(
-            OrigoIcons.Account,
+            OrigoIcons.AccountFilled,
             contentDescription = stringResource(Res.string.web_account),
-            tint = MaterialTheme.colorScheme.onSurface,
+            tint = primaryColor(),
             modifier = Modifier.size(24.dp),
         )
     }
