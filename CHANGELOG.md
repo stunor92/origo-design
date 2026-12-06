@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/stunor92/origo-design/compare/0.3.0...0.4.0) (2026-12-06)
+
+
+### Features
+
+* **web:** add the shared web top bar, page header and privacy placeholder ([#8](https://github.com/stunor92/origo-design/issues/8)) ([aed2a17](https://github.com/stunor92/origo-design/commit/aed2a17d488578b71bfda776e64f64c5ae7a2b91))
+
 ## [0.3.0](https://github.com/stunor92/origo-design/compare/0.2.0...0.3.0) (2026-12-06)
 
 
