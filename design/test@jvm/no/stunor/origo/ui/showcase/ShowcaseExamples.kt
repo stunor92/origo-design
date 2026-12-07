@@ -44,6 +44,17 @@ import no.stunor.origo.ui.components.PlacementIcon
 import no.stunor.origo.ui.components.SectionHeader
 import no.stunor.origo.ui.components.SelectorOption
 import no.stunor.origo.ui.components.TextField
+import no.stunor.origo.ui.components.BackTextButton
+import no.stunor.origo.ui.components.ListPrimaryText
+import no.stunor.origo.ui.components.ListSecondaryText
+import no.stunor.origo.ui.components.MultiPickerList
+import no.stunor.origo.ui.components.form.FormChosenRow
+import no.stunor.origo.ui.components.form.FormRow
+import no.stunor.origo.ui.components.form.FormSearchField
+import no.stunor.origo.ui.components.form.FormSearchHitRow
+import no.stunor.origo.ui.components.form.FormSearchResults
+import no.stunor.origo.ui.components.form.FormSelectRow
+import no.stunor.origo.ui.components.form.SearchState
 import no.stunor.origo.ui.components.form.FormActionRow
 import no.stunor.origo.ui.components.form.FormDisclosureRow
 import no.stunor.origo.ui.components.form.FormSection
@@ -111,6 +122,102 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
                 FormActionRow(text = "Kopier fra et annet løp", divider = false, onClick = {})
             }
         }
+    },
+    ShowcaseExample("FormSearchField", "Søk og treff i samme kort", width = 420) {
+        var query by remember { mutableStateOf("nord") }
+        var role by remember { mutableStateOf("Karttegner") }
+        val people = listOf("Kari Nordmann" to "Ås IL", "Ola Nordmann" to "Ås IL", "Per Nordby" to "Fossum IF")
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = "Gi tilgang") {
+                FormSearchField(query = query, onQueryChange = { query = it }, placeholder = "Søk på navn")
+                FormSearchResults(SearchState.Found(people), dividerAfter = true) { (name, club), divider ->
+                    FormSearchHitRow(onClick = {}, divider = divider, leading = { InitialsAvatar(name, size = 32.dp) }) {
+                        Column {
+                            ListPrimaryText(name)
+                            ListSecondaryText(club)
+                        }
+                    }
+                }
+                FormSelectRow(
+                    label = "Rolle",
+                    options = listOf("Kartansvarlig", "Karttegner").map { SelectorOption(it, it) },
+                    selected = role,
+                    onSelect = { role = it },
+                )
+                FormActionRow(text = "Gi tilgang", divider = false, onClick = {})
+            }
+        }
+    },
+    ShowcaseExample("FormSearchResults", "Søker, ingen treff og kuttet liste", width = 420) {
+        val clubs = listOf("Ås IL", "Asker SK", "Aurskog OL")
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = "Søker") {
+                FormSearchResults<String>(SearchState.Searching) { _, _ -> }
+            }
+            FormSection(header = "Ingen treff") {
+                FormSearchResults<String>(SearchState.Found(emptyList())) { _, _ -> }
+            }
+            FormSection(header = "Kuttet liste") {
+                FormSearchResults(SearchState.Found(clubs, total = 41)) { club, divider ->
+                    FormRow(onClick = {}, showChevron = true, divider = divider) { ListPrimaryText(club) }
+                }
+            }
+        }
+    },
+    ShowcaseExample("FormSearchHitRow", "Valgbart og alt påmeldt", width = 420) {
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection {
+                FormSearchHitRow(onClick = {}, leading = { InitialsAvatar("Kari Nordmann", size = 32.dp) }) {
+                    ListPrimaryText("Kari Nordmann")
+                }
+                FormSearchHitRow(
+                    onClick = null,
+                    divider = false,
+                    leading = { InitialsAvatar("Ola Nordmann", size = 32.dp) },
+                    trailing = { ListSecondaryText("Allerede påmeldt") },
+                ) { ListPrimaryText("Ola Nordmann") }
+            }
+        }
+    },
+    ShowcaseExample("FormChosenRow", width = 420) {
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = "Klubb") {
+                FormChosenRow(onClear = {}, divider = false, leading = { InitialsAvatar("Ås IL", size = 28.dp) }) {
+                    ListPrimaryText("Ås IL")
+                }
+            }
+        }
+    },
+    ShowcaseExample("BackTextButton", width = 420) {
+        Box(Modifier.padding(8.dp)) { BackTextButton("Tilbake til personsøk", onClick = {}) }
+    },
+    ShowcaseExample("ListPrimaryText", width = 420) {
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection {
+                FormRow(trailing = { ListSecondaryText("H21") }) {
+                    Column {
+                        ListPrimaryText("Kari Nordmann")
+                        ListSecondaryText("Ås IL · #105")
+                    }
+                }
+                FormRow(divider = false, trailing = { ListSecondaryText("Mangler løype", color = MaterialTheme.colorScheme.error) }) {
+                    ListPrimaryText("D16")
+                }
+            }
+        }
+    },
+    ShowcaseExample("MultiPickerList", width = 420) {
+        val classes = listOf("D16", "D21", "H16", "H21", "H40")
+        var chosen by remember { mutableStateOf(setOf("D21", "H21")) }
+        MultiPickerList(
+            options = classes,
+            optionLabel = { it },
+            isSelected = { it in chosen },
+            onToggle = { chosen = if (it in chosen) chosen - it else chosen + it },
+            searchPlaceholder = "Klasser",
+            modifier = Modifier.padding(16.dp).height(300.dp),
+            optionMatchesQuery = { option, query -> option.contains(query, ignoreCase = true) },
+        )
     },
     ShowcaseExample("SectionedListItem", width = 420) {
         Column(Modifier.padding(16.dp)) {

@@ -33,4 +33,10 @@
     <string name="web_privacy_pending">The privacy policy for %1$s is being written.</string>
     <string name="web_privacy_account">You sign in with your OriGo account, and OriGo’s privacy policy applies to it.</string>
     <string name="web_privacy_origo">Read OriGo’s privacy policy</string>
+    <string name="search_no_hits">No matches</string>
+    <string name="search_more">Showing %1$d of %2$d. Type more in the search to find the rest.</string>
+    <string name="search_searching">Searching …</string>
+    <string name="search_failed">The search failed. Try again.</string>
+    <string name="search_choose_another">Choose another</string>
+    <string name="picker_clear_selection">Clear</string>
 </resources>

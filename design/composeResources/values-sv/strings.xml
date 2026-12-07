@@ -33,4 +33,10 @@
     <string name="web_privacy_pending">Integritetspolicyn för %1$s håller på att skrivas.</string>
     <string name="web_privacy_account">Du loggar in med ditt OriGo-konto, och OriGos integritetspolicy gäller för det.</string>
     <string name="web_privacy_origo">Läs OriGos integritetspolicy</string>
+    <string name="search_no_hits">Inga träffar</string>
+    <string name="search_more">Visar %1$d av %2$d. Skriv mer i sökningen för att hitta resten.</string>
+    <string name="search_searching">Söker …</string>
+    <string name="search_failed">Sökningen misslyckades. Försök igen.</string>
+    <string name="search_choose_another">Välj en annan</string>
+    <string name="picker_clear_selection">Rensa</string>
 </resources>

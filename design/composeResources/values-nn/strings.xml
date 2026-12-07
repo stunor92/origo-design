@@ -33,4 +33,10 @@
     <string name="web_privacy_pending">Personvernerklæringa for %1$s er under arbeid.</string>
     <string name="web_privacy_account">Du loggar inn med OriGo-kontoen din, og personvernerklæringa til OriGo gjeld for han.</string>
     <string name="web_privacy_origo">Les personvernerklæringa til OriGo</string>
+    <string name="search_no_hits">Ingen treff</string>
+    <string name="search_more">Viser %1$d av %2$d. Skriv meir i søket for å finne resten.</string>
+    <string name="search_searching">Søkjer …</string>
+    <string name="search_failed">Søket feila. Prøv igjen.</string>
+    <string name="search_choose_another">Vel ein annan</string>
+    <string name="picker_clear_selection">Nullstill</string>
 </resources>
