@@ -10,7 +10,15 @@ version, so every change here is a change to their look. Read this file before c
 - `design/src/no/stunor/origo/ui/icons/OrigoIcons.kt`: the whole icon set.
 - `design/src/no/stunor/origo/ui/components/**`: the generic components (`form/` for the inset grouped form rows,
   `image/` for photo and logo handling), and `BrandLogo`.
-- `design/composeResources`: the components' own strings and the brand logos.
+- `design/src/no/stunor/origo/ui/illustration`: the drawings. `OrigoIllustration` + `Illustration` are the animated
+  scenes (300 × 160, one five-second loop) drawn in code with `IllustrationScope`; `EquipmentScene` +
+  `EquipmentIllustration` are the equipment drawings. `ControlSymbol`/`drawControlSymbol` in `components/` draw an
+  orienteering post the same way everywhere.
+- `design/composeResources`: the components' own strings, the brand logos and the equipment drawings
+  (`equipment_*.xml`, one light and one `_dark`, generated).
+- `scripts/equipment-illustrations.py`: the one source of the equipment drawings. It writes the app drawables
+  without text and the SVGs with Norwegian labels in `brand/illustrasjoner/utstyr/`, which OriGo's help pages
+  fetch for the version OriGo pins. Change the drawing there and rerun it; never edit the generated files.
 - `brand/`: the profile outside code. `tokens.json` and `README.md` describe the same colours as `Brand.kt` and
   `Color.kt`: change one, change the other in the same commit.
 - `site/` and `scripts/build-site.py`: the web page on GitHub Pages. It holds no content of its own: colours, type,
@@ -23,7 +31,9 @@ version, so every change here is a change to their look. Read this file before c
   after a visual change.
 
 Nothing here may know about races, persons, clubs, Eventor, Supabase or any app's data. A component that needs a
-domain type belongs in the app. The Kotlin packages (`no.stunor.origo.ui.*`) are the ones OriGo already imports, so
+domain type belongs in the app. Drawings are the one kind of thing that may *show* the sport (a course, a chip, a
+start list, an eScan) whichever app uses them, like the icons do, but they still take no app type and no app
+data: an app maps its own types to an `OrigoIllustration`, an `EquipmentScene` or a `ControlMarkerShape`. The Kotlin packages (`no.stunor.origo.ui.*`) are the ones OriGo already imports, so
 keep them.
 
 ## Rules
@@ -45,6 +55,12 @@ keep them.
   symbol also gets a place in `ICON_GROUPS` in `scripts/build-site.py`; the site build stops until it has one. The iOS
   apps in OriGo turn `OrigoIcons.kt` into asset catalogues with OriGo's `scripts/origo-icons-ios.py`, from the
   version OriGo pins.
+- **Drawings are made here too,** in the style of the ones that exist: flat shapes in theme colours (the
+  `IllustrationPalette` for the animated ones), round strokes, no shadows and no text an app would have to
+  translate. An animated drawing keeps the timeline: everything has come in by the poster frame
+  (`IllustrationPoster`), which is what a still drawing, reduced motion and screenshots show. The ids of
+  `OrigoIllustration` are sent between apps and platforms, so never change one; add a new entry instead. A new
+  drawing gets a place in the `Illustration` or `EquipmentIllustration` example in `showcaseExamples`.
 - **Brand logos** are the PNGs in `design/composeResources/drawable/` (shown by `BrandLogo`) and the originals in
   `brand/logoer/`. Do not recolour or redraw them.
 - **Strings.** A component that shows text takes it as a parameter where the caller knows better, and otherwise

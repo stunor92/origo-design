@@ -63,6 +63,10 @@ import no.stunor.origo.ui.components.form.FormValueRow
 import no.stunor.origo.ui.components.form.SectionedListItem
 import no.stunor.origo.ui.components.rememberFilterCardState
 import no.stunor.origo.ui.icons.OrigoIcons
+import no.stunor.origo.ui.illustration.EquipmentIllustration
+import no.stunor.origo.ui.illustration.EquipmentScene
+import no.stunor.origo.ui.illustration.Illustration
+import no.stunor.origo.ui.illustration.OrigoIllustration
 import no.stunor.origo.ui.web.WebContextPill
 import no.stunor.origo.ui.web.WebDestination
 import no.stunor.origo.ui.web.WebLanguages
@@ -310,6 +314,16 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     },
     ShowcaseExample("TextField", width = 420) {
         Box(Modifier.padding(16.dp)) { TextField(text = "", label = "Søk etter løp", icon = OrigoIcons.Search) }
+    },
+    ShowcaseExample("Illustration", "Alle tegningene, på plakatbildet", width = 960) {
+        FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OrigoIllustration.entries.forEach { Illustration(it, animated = false, modifier = Modifier.width(300.dp)) }
+        }
+    },
+    ShowcaseExample("EquipmentIllustration", "Alle tegningene av utstyret", width = 960) {
+        FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            EquipmentScene.entries.forEach { EquipmentIllustration(it, contentDescription = null, modifier = Modifier.width(300.dp)) }
+        }
     },
     ShowcaseExample("ExpandableFab", width = 320) {
         Box(Modifier.fillMaxWidth().height(120.dp)) {

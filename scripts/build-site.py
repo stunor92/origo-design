@@ -34,7 +34,10 @@ COMPONENT_DIRS = [
     ("components/form", "Skjema (form/)"),
     ("components/image", "Bilde (image/)"),
     ("web", "Web (web/)"),
+    ("illustration", "Illustrasjoner (illustration/)"),
 ]
+# Tegningene av utstyret med forklarende tekst, som OriGos hjelpesider viser.
+EQUIPMENT_SVGS = BRAND / "illustrasjoner" / "utstyr"
 REPO_URL = "https://github.com/stunor92/origo-design"
 PAGES_URL = "https://stunor92.github.io/origo-design/"
 
@@ -490,6 +493,19 @@ def component_section(components: list[dict], examples: dict[str, list[dict]]) -
     return "\n".join(out)
 
 
+def equipment_section() -> str:
+    """Tegningene av utstyret slik hjelpesidene viser dem, med teksten. Appene viser dem uten tekst."""
+    figures = []
+    for svg in sorted(EQUIPMENT_SVGS.glob("*.svg")):
+        m = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg.read_text(encoding="utf-8"))
+        w, h = (int(m.group(1)), int(m.group(2))) if m else (320, 170)
+        figures.append(
+            f'<figure class="equipment"><img src="site/illustrasjoner/{svg.name}" width="{w}" height="{h}" alt="" loading="lazy">'
+            f'<figcaption>{esc(svg.name)}</figcaption></figure>'
+        )
+    return f'<div class="equipment-list">{"".join(figures)}</div>'
+
+
 def type_section(type_tokens: dict) -> str:
     out = []
     for group in type_tokens["groups"]:
@@ -575,6 +591,7 @@ def build(out: Path, examples_dir: Path | None = None) -> None:
         ("foto", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriDrive")
          + photo("kart.jpg", "Et oppdiktet orienteringskart med en løype", "OriMap")),
         ("komponenter", "Komponenter", readme("Komponenter") + component_section(components, examples)),
+        ("illustrasjoner", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()),
     ]
     # Det som står igjen i README-en får egne sider, så ingenting faller bort når teksten vokser.
     for title in list(sections):
@@ -631,6 +648,7 @@ def build(out: Path, examples_dir: Path | None = None) -> None:
     shutil.copytree(SITE, assets, ignore=shutil.ignore_patterns("index.html"))
     shutil.copytree(BRAND / "logoer", assets / "logoer", ignore=shutil.ignore_patterns("*.md"))
     shutil.copytree(BRAND / "bilder", assets / "bilder", ignore=shutil.ignore_patterns("*.md"))
+    shutil.copytree(EQUIPMENT_SVGS, assets / "illustrasjoner")
     shutil.copy2(BRAND / "tokens.json", assets / "tokens.json")
     (assets / "ikoner").mkdir()
     for icon in icons:
