@@ -97,8 +97,10 @@
 
   var search = document.getElementById("icon-search");
   var cells = Array.prototype.slice.call(document.querySelectorAll(".icon-cell"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".icon-group"));
   var count = document.getElementById("icon-count");
   var empty = document.getElementById("icon-empty");
+  var total = Object.keys(window.ORIGO_ICONS).length;
 
   function filter() {
     var words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -106,9 +108,10 @@
     cells.forEach(function (cell) {
       var hit = words.every(function (w) { return cell.dataset.search.indexOf(w) !== -1; });
       cell.hidden = !hit;
-      if (hit) shown++;
+      if (hit) shown += cell.querySelectorAll("[data-icon]").length || 1;
     });
-    count.textContent = words.length ? shown + " av " + cells.length : cells.length + " ikoner";
+    groups.forEach(function (g) { g.hidden = !g.querySelector(".icon-cell:not([hidden])"); });
+    count.textContent = words.length ? shown + " av " + total : total + " ikoner";
     empty.hidden = shown !== 0;
   }
   search.addEventListener("input", filter);
@@ -117,29 +120,53 @@
   var dialog = document.getElementById("icon-dialog");
   var currentIcon;
 
+  function svgOf(name) {
+    var el = document.querySelector('[data-icon="' + name + '"] svg');
+    return el ? el.outerHTML : "";
+  }
+  function sized(svg, px) { return svg.replace("<svg ", '<svg width="' + px + '" height="' + px + '" '); }
+  function escapeHtml(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
   function openIcon(name) {
-    var cell = document.querySelector('.icon-cell[data-icon="' + name + '"]');
     var data = window.ORIGO_ICONS[name];
-    if (!cell || !data) return;
+    if (!data || !svgOf(name)) return;
     currentIcon = name;
-    var svg = cell.querySelector("svg").outerHTML;
-    var sized = function (px) { return svg.replace("<svg ", '<svg width="' + px + '" height="' + px + '" '); };
+    var family = data.family || [[name, ""]];
+    var previews = family.map(function (m) { return sized(svgOf(m[0]), 72); }).join("") +
+      family.map(function (m) { return sized(svgOf(m[0]), 24); }).join("");
     document.getElementById("icon-previews").innerHTML =
-      '<div class="on-surface">' + sized(72) + sized(24) + "</div>" +
-      '<div class="on-brand">' + sized(72) + sized(24) + "</div>";
-    document.getElementById("icon-dialog-name").textContent = "OrigoIcons." + name;
-    document.getElementById("icon-dialog-doc").innerHTML = data.doc || '<p class="muted">Ingen beskrivelse i koden.</p>';
+      '<div class="on-surface">' + previews + "</div>" + '<div class="on-brand">' + previews + "</div>";
+    // En fane (OrigoIcons.selected): slik appene bruker de to utgavene, i en liste, som valgt fane og på knappen i toppmenyen.
+    var modes = document.getElementById("icon-modes");
+    var filled = family.filter(function (m) { return /Filled$/.test(m[0]); })[0];
+    if (filled && data.tab) {
+      var plain = svgOf(family[0][0]), full = svgOf(filled[0]), label = escapeHtml(family[0][0]);
+      modes.innerHTML =
+        '<div class="icon-mode"><div class="demo muted-row">' + sized(plain, 22) + label + "</div>I en liste og en fane som ikke er valgt</div>" +
+        '<div class="icon-mode"><div class="demo selected">' + sized(full, 22) + label + "</div>Valgt fane</div>" +
+        '<div class="icon-mode"><div class="demo button">' + sized(full, 18) + label + "</div>Knapp i toppmenyen på web</div>";
+      modes.hidden = false;
+    } else {
+      modes.innerHTML = "";
+      modes.hidden = true;
+    }
+    var names = family.map(function (m) { return "OrigoIcons." + m[0] + (m[1] ? " (" + m[1].toLowerCase() + ")" : ""); });
+    document.getElementById("icon-dialog-name").textContent = family.length > 1 ? names.join(" · ") : "OrigoIcons." + name;
+    var docs = family.map(function (m) { return window.ORIGO_ICONS[m[0]].doc; }).filter(Boolean);
+    document.getElementById("icon-dialog-doc").innerHTML = docs.join("") || '<p class="muted">Ingen beskrivelse i koden.</p>';
     var download = document.getElementById("icon-download");
     download.href = "site/ikoner/" + name + ".svg";
     download.setAttribute("download", name + ".svg");
+    download.textContent = family.length > 1 ? "Last ned " + name + ".svg" : "Last ned SVG";
+    document.getElementById("icon-copy").textContent = family.length > 1 ? "Kopier " + name : "Kopier navnet";
     document.getElementById("icon-source").href = window.ORIGO_ICONS_URL + "#L" + data.line;
     if (!dialog.open) dialog.showModal();
     history.replaceState(null, "", "#ikon-" + name);
   }
 
-  document.getElementById("icon-grid").addEventListener("click", function (e) {
-    var cell = e.target.closest(".icon-cell");
-    if (cell) openIcon(cell.dataset.icon);
+  document.getElementById("icon-groups").addEventListener("click", function (e) {
+    var target = e.target.closest("[data-icon]");
+    if (target) openIcon(target.dataset.icon);
   });
   document.getElementById("icon-copy").addEventListener("click", function () {
     copy("OrigoIcons." + currentIcon);

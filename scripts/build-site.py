@@ -8,11 +8,13 @@ Siden lages fra kildene som allerede står i repoet, så den aldri forteller noe
   - logoene fra brand/logoer/ og bildet fra brand/bilder/,
   - ikonene fra stiene og KDoc-en i OrigoIcons.kt,
   - komponentene fra de offentlige @Composable-funksjonene og KDoc-en deres,
+  - eksemplene på komponentene fra bildene ShowcaseTest tegner (valgfritt, med --examples),
   - versjonen fra design/module.yaml.
 
 Bare standardbiblioteket.
 
     scripts/build-site.py /tmp/origo-design-site
+    scripts/build-site.py /tmp/origo-design-site --examples /tmp/eksempler
 """
 import argparse
 import html
@@ -25,7 +27,14 @@ ROOT = Path(__file__).resolve().parent.parent
 BRAND = ROOT / "brand"
 SITE = ROOT / "site"
 ICONS_KT = ROOT / "design/src/no/stunor/origo/ui/icons/OrigoIcons.kt"
-COMPONENTS = ROOT / "design/src/no/stunor/origo/ui/components"
+UI = ROOT / "design/src/no/stunor/origo/ui"
+# Mappene under ui/ med komponenter, og overskriften de får på siden.
+COMPONENT_DIRS = [
+    ("components", "Generelle"),
+    ("components/form", "Skjema (form/)"),
+    ("components/image", "Bilde (image/)"),
+    ("web", "Web (web/)"),
+]
 REPO_URL = "https://github.com/stunor92/origo-design"
 PAGES_URL = "https://stunor92.github.io/origo-design/"
 
@@ -177,6 +186,11 @@ def parse_icons() -> list[dict]:
             raise SystemExit(f"Ikoner som ikke står i OrigoIcons.all: {', '.join(missing)}")
     if not icons:
         raise SystemExit(f"Fant ingen ikoner i {ICONS_KT}")
+    # Symbolene `OrigoIcons.selected` bytter til den fylte utgaven: fanene og knappene i toppmenyen.
+    selected = re.search(r"fun selected\(icon: ImageVector\): ImageVector = when \(icon\) \{(.*?)\n    \}", source, re.S)
+    tabs = set(re.findall(r"(\w+) -> \w+Filled", selected.group(1))) if selected else set()
+    for icon in icons:
+        icon["tab"] = icon["name"] in tabs
     return icons
 
 
@@ -190,26 +204,27 @@ def icon_svg(icon: dict, extra: str = "") -> str:
 
 
 def parse_components() -> list[dict]:
-    """De offentlige @Composable-funksjonene på toppnivå i components/, med KDoc-en foran."""
+    """De offentlige @Composable-funksjonene på toppnivå i COMPONENT_DIRS, med KDoc-en foran. Også de med
+    typeparameter (`fun <T> OptionSelector`) og de som utvider et scope (`fun BoxScope.ExpandableFab`)."""
     pattern = re.compile(
-        r"(?P<doc>/\*\*(?:(?!\*/).)*?\*/\s*)?(?P<ann>(?:@[\w.]+(?:\([^)]*\))?\s*)*)^fun (?P<name>[A-Z]\w*)\(",
+        r"(?P<doc>/\*\*(?:(?!\*/).)*?\*/\s*)?(?P<ann>(?:@[\w.]+(?:\([^)]*\))?\s*)*)"
+        r"^fun (?:<[^>]*>\s*)?(?:\w+\.)?(?P<name>[A-Z]\w*)\(",
         re.S | re.M,
     )
     found = []
-    for path in sorted(COMPONENTS.rglob("*.kt")):
-        source = path.read_text(encoding="utf-8")
-        for m in pattern.finditer(source):
-            if "@Composable" not in (m.group("ann") or ""):
-                continue
-            rel = path.relative_to(ROOT).as_posix()
-            folder = path.parent.relative_to(COMPONENTS).as_posix()
-            found.append({
-                "name": m.group("name"),
-                "doc": kdoc_text(m.group("doc")) if m.group("doc") else "",
-                "path": rel,
-                "line": source[: m.start("name")].count("\n") + 1,
-                "group": "" if folder == "." else folder,
-            })
+    for folder, _ in COMPONENT_DIRS:
+        for path in sorted((UI / folder).glob("*.kt")):
+            source = path.read_text(encoding="utf-8")
+            for m in pattern.finditer(source):
+                if "@Composable" not in (m.group("ann") or ""):
+                    continue
+                found.append({
+                    "name": m.group("name"),
+                    "doc": kdoc_text(m.group("doc")) if m.group("doc") else "",
+                    "path": path.relative_to(ROOT).as_posix(),
+                    "line": source[: m.start("name")].count("\n") + 1,
+                    "group": folder,
+                })
     return found
 
 
@@ -308,37 +323,165 @@ def logo_section() -> str:
     return f'<div class="logo-grid">{"".join(cards)}</div>'
 
 
+# Gruppene på ikonsiden, i rekkefølge. Hvert symbol står i én gruppe; en fylt utgave («…Filled») og
+# variantene i ICON_VARIANTS står sammen med grunnsymbolet og listes ikke her. Bygget stopper når et
+# symbol mangler, så et nytt symbol får en plass her i samme endring.
+ICON_GROUPS = [
+    ("Faner og sider", "Fanene i appene og sidene de åpner. De fleste har en fylt utgave for den valgte fanen.",
+     ["Overview", "Calendar", "Results", "Account", "Club", "NoClub", "Event", "Area"]),
+    ("Navigasjon", "", ["CaretLeft", "CaretRight", "CaretUp", "CaretDown", "ArrowRight", "ArrowUp", "ArrowDown",
+                        "Menu", "More", "Close", "Fullscreen", "DragHandle"]),
+    ("Handlinger", "", ["Plus", "Minus", "Check", "Edit", "Trash", "Search", "Filter", "Clear", "Refresh", "Copy",
+                        "Share", "Link", "Upload", "Printer", "Play", "Pause"]),
+    ("Status", "Fylte merker med tegnet som hull, like store, så de kan stå i samme kolonne.",
+     ["StatusNotStarted", "StatusIncluded", "StatusDone", "StatusMinus", "StatusError", "StatusWarning",
+      "StatusInfo", "Help", "Dot", "Cancelled"]),
+    ("Konto og innstillinger", "", ["Envelope", "Lock", "Shield", "SignOut", "AccessControl", "Sun", "Moon",
+                                    "ThemeSystem", "Globe"]),
+    ("Løp og disipliner", "", ["Training", "QuickTraining", "Flask", "Championship", "Level", "FootO", "SkiO", "MtbO",
+                               "PreO", "Sprint", "MiddleDistance", "LongDistance", "UltraLongDistance"]),
+    ("Kart og løype", "", ["Start", "Finish", "Control", "Courses", "Classes", "CourseAssignment", "RedZone",
+                           "Parking"]),
+    ("Deltakere og resultater", "", ["Runner", "Team", "Participants", "Registration", "SwapRunner", "RemoveRunner",
+                                     "Bib", "Hash", "Place1", "Place2", "Place3", "OverallResults", "Clock",
+                                     "StartTimes", "Stopwatch", "BulletList", "NumberedList", "Table", "Chart"]),
+    ("Arrangøren", "", ["SetupWizard", "Preparation", "RaceDay", "AfterRace", "RaceData", "Fees", "Settlement",
+                        "Publish", "CallUp", "Speaker", "Display", "ArenaDisplay", "Podium", "Notice", "CloseRace",
+                        "ChangeLog", "Guide", "Feedback"]),
+    ("Brikke og utstyr", "", ["Chip", "RentedOut", "ChipCheck", "ChipReader", "LiveStation", "TimingStation",
+                              "Devices", "Usb", "Bluetooth", "Numpad", "QrCode", "Camera", "Torch"]),
+    ("Filer", "", ["File", "Document", "ImageFile", "CourseFile", "Image"]),
+    ("Reise", "Symbolene på Entur-kortet.", ["Bus", "Tram", "Boat"]),
+]
+
+# Varianter som ikke heter «…Filled», men er samme symbol i en annen tilstand: grunnsymbolet med
+# navnet på tilstanden, og variantene med sine.
+ICON_VARIANTS = {
+    "Torch": ("Av", [("TorchOn", "På")]),
+}
+
+
+def icon_families(icons: list[dict]) -> list[tuple[str, str, list[list[tuple[dict, str]]]]]:
+    """Gruppene med symbolene i: hvert symbol som en liste av (ikon, tilstand), grunnsymbolet først."""
+    by_name = {i["name"]: i for i in icons}
+    placed: set[str] = set()
+    groups = []
+    for title, note, names in ICON_GROUPS:
+        families = []
+        for name in names:
+            if name not in by_name:
+                raise SystemExit(f"ICON_GROUPS nevner {name}, som ikke finnes i OrigoIcons.kt")
+            if name in placed:
+                raise SystemExit(f"{name} står i to grupper i ICON_GROUPS")
+            if name + "Filled" in by_name:
+                family = [(by_name[name], "Vanlig"), (by_name[name + "Filled"], "Fylt")]
+            elif name in ICON_VARIANTS:
+                base_label, variants = ICON_VARIANTS[name]
+                family = [(by_name[name], base_label)] + [(by_name[v], label) for v, label in variants]
+            else:
+                family = [(by_name[name], "")]
+            placed.update(i["name"] for i, _ in family)
+            families.append(family)
+        groups.append((title, note, families))
+    missing = [i["name"] for i in icons if i["name"] not in placed]
+    if missing:
+        raise SystemExit(
+            f"Ikoner uten gruppe på nettsiden: {', '.join(missing)}. Legg dem i ICON_GROUPS i scripts/build-site.py."
+        )
+    return groups
+
+
 def icon_section(icons: list[dict]) -> str:
-    cells = []
-    for icon in icons:
-        search = (icon["name"] + " " + icon["doc"]).lower()
-        cells.append(
-            f'<button class="icon-cell" data-icon="{esc(icon["name"])}" data-search="{esc(search)}" title="{esc(icon["name"])}">'
-            f'{icon_svg(icon, " aria-hidden=\"true\"")}<span>{esc(icon["name"])}</span></button>'
+    out = []
+    for title, note, families in icon_families(icons):
+        cells = []
+        for family in families:
+            base = family[0][0]
+            search = " ".join((i["name"] + " " + i["doc"]).lower() for i, _ in family) + " " + title.lower()
+            if len(family) == 1:
+                cells.append(
+                    f'<button class="icon-cell" data-icon="{esc(base["name"])}" data-search="{esc(search)}" title="{esc(base["name"])}">'
+                    f'{icon_svg(base, " aria-hidden=\"true\"")}<span>{esc(base["name"])}</span></button>'
+                )
+                continue
+            variants = "".join(
+                f'<button class="icon-variant{" filled" if i["name"].endswith("Filled") else ""}" data-icon="{esc(i["name"])}" '
+                f'title="{esc(i["name"])}">{icon_svg(i, " aria-hidden=\"true\"")}<small>{esc(label)}</small></button>'
+                for i, label in family
+            )
+            cells.append(
+                f'<div class="icon-cell icon-family" data-search="{esc(search)}">'
+                f'<div class="icon-variants">{variants}</div><span>{esc(base["name"])}</span></div>'
+            )
+        note_html = f'<p class="muted">{esc(note)}</p>' if note else ""
+        out.append(
+            f'<div class="icon-group"><h3>{esc(title)}</h3>{note_html}<div class="icon-grid">{"".join(cells)}</div></div>'
         )
     return (
         f'<div class="icon-tools"><input type="search" id="icon-search" placeholder="Søk i {len(icons)} ikoner" '
         f'aria-label="Søk i ikonene"><span id="icon-count"></span></div>'
-        f'<div class="icon-grid" id="icon-grid">{"".join(cells)}</div>'
+        f'<div id="icon-groups">{"".join(out)}</div>'
         f'<p class="empty" id="icon-empty" hidden>Ingen ikoner passer søket.</p>'
     )
 
 
-def component_section(components: list[dict]) -> str:
+# Merkevarenes navn i filnavnene ShowcaseTest skriver, mot id-en siden bruker.
+EXAMPLE_BRANDS = {"origo": "origo", "orimap": "orimap", "drive": "oridrive"}
+
+
+def load_examples(folder: Path | None, components: list[dict]) -> dict[str, list[dict]]:
+    """Eksemplene fra examples.json i [folder], per komponent. Tomt uten --examples."""
+    if folder is None:
+        return {}
+    manifest = folder / "examples.json"
+    if not manifest.exists():
+        raise SystemExit(f"Fant ikke {manifest}. Tegn eksemplene med ShowcaseTest først (se README.md).")
+    names = {c["name"] for c in components}
+    by_component: dict[str, list[dict]] = {}
+    for example in json.loads(manifest.read_text(encoding="utf-8")):
+        if example["component"] not in names:
+            raise SystemExit(f"Eksemplet {example['file']} hører til {example['component']}, som ikke er en komponent på siden")
+        for brand in EXAMPLE_BRANDS.values():
+            for theme in ("light", "dark"):
+                if not (folder / f"{example['file']}-{brand}-{theme}.png").exists():
+                    raise SystemExit(f"Mangler bildet {example['file']}-{brand}-{theme}.png i {folder}")
+        by_component.setdefault(example["component"], []).append(example)
+    return by_component
+
+
+def example_figure(example: dict) -> str:
+    """Bildene av ett eksempel i alle merkevarene og temaene; CSS viser det som passer bryterne øverst."""
+    imgs = "".join(
+        f'<img data-example="{site_brand}-{theme}" src="site/eksempler/{example["file"]}-{file_brand}-{theme}.png" '
+        f'width="{example["width"]}" alt="" loading="lazy">'
+        for site_brand, file_brand in EXAMPLE_BRANDS.items() for theme in ("light", "dark")
+    )
+    caption = f'<figcaption>{esc(example["title"])}</figcaption>' if example.get("title") else ""
+    return f'<figure class="example" style="--example-width:{example["width"]}px">{imgs}{caption}</figure>'
+
+
+def component_section(components: list[dict], examples: dict[str, list[dict]]) -> str:
     groups: dict[str, list[dict]] = {}
     for c in components:
         groups.setdefault(c["group"], []).append(c)
-    titles = {"": "Generelle", "form": "Skjema (form/)", "image": "Bilde (image/)"}
+    titles = dict(COMPONENT_DIRS)
     out = []
-    for group in sorted(groups, key=lambda g: (g != "", g)):
+    for folder, _ in COMPONENT_DIRS:
+        if folder not in groups:
+            continue
         rows = []
-        for c in sorted(groups[group], key=lambda c: c["name"].lower()):
+        # Komponentene med eksempel først, så det man kan se står øverst.
+        for c in sorted(groups[folder], key=lambda c: (c["name"] not in examples, c["name"].lower())):
             doc = kdoc_html(c["doc"]) if c["doc"] else '<p class="muted">Ingen beskrivelse i koden.</p>'
+            shown = examples.get(c["name"], [])
+            figures = "".join(example_figure(e) for e in shown)
+            wide = " wide" if any(e["width"] > 560 for e in shown) else ""
             rows.append(
-                f'<article class="component" id="komponent-{esc(c["name"])}"><h4><code>{esc(c["name"])}</code>'
-                f'<a class="source" href="{REPO_URL}/blob/main/{c["path"]}#L{c["line"]}">{esc(Path(c["path"]).name)}</a></h4>{doc}</article>'
+                f'<article class="component{wide}" id="komponent-{esc(c["name"])}"><h4><code>{esc(c["name"])}</code>'
+                f'<a class="source" href="{REPO_URL}/blob/main/{c["path"]}#L{c["line"]}">{esc(Path(c["path"]).name)}</a></h4>'
+                f'{figures}{doc}</article>'
             )
-        out.append(f'<h3>{esc(titles.get(group, group))}</h3><div class="component-list">{"".join(rows)}</div>')
+        out.append(f'<h3>{esc(titles[folder])}</h3><div class="component-list">{"".join(rows)}</div>')
     return "\n".join(out)
 
 
@@ -394,7 +537,7 @@ def brand_cards(descriptions: dict) -> str:
 BRAND_LINK = REPO_URL + "/blob/main/brand/"
 
 
-def build(out: Path) -> None:
+def build(out: Path, examples_dir: Path | None = None) -> None:
     tokens = json.loads((BRAND / "tokens.json").read_text(encoding="utf-8"))
     color_tokens = tokens["color"]["tokens"]
     intro, sections = readme_sections(BRAND / "README.md")
@@ -404,6 +547,7 @@ def build(out: Path) -> None:
             raise SystemExit(f"brand/README.md beskriver ikke {name} i lista øverst")
     icons = parse_icons()
     components = parse_components()
+    examples = load_examples(examples_dir, components)
     version = library_version()
 
     def readme(title: str) -> str:
@@ -425,7 +569,7 @@ def build(out: Path) -> None:
         ("oppsett", "Oppsett", readme("Oppsett") + space_section(tokens)),
         ("foto", "Foto", readme("Foto") + '<figure class="photo"><img src="site/bilder/skog.jpg" alt="Høstskog med en orienteringspost" loading="lazy">'
          '<figcaption><a href="site/bilder/skog.jpg" download>skog.jpg</a> · 1600 × 678</figcaption></figure>'),
-        ("komponenter", "Komponenter", readme("Komponenter") + component_section(components)),
+        ("komponenter", "Komponenter", readme("Komponenter") + component_section(components, examples)),
     ]
     # Det som står igjen i README-en får egne sider, så ingenting faller bort når teksten vokser.
     for title in list(sections):
@@ -441,8 +585,20 @@ def build(out: Path) -> None:
         for token_id, file_id, name, _ in BRANDS for variant in ("lys", "mork")
     )
     brand_options = "".join(f'<button data-set-brand="{t}">{n}</button>' for t, _, n, _ in BRANDS)
+    # Hvert symbol med familien sin (grunnsymbolet og variantene, med tilstanden), så dialogen viser dem sammen.
+    family_of = {}
+    for _, _, families in icon_families(icons):
+        for family in families:
+            members = [[i["name"], label] for i, label in family]
+            for i, _ in family:
+                family_of[i["name"]] = members
+    is_tab = {i["name"]: i["tab"] for i in icons}
     icon_data = json.dumps(
-        {i["name"]: {"doc": kdoc_html(i["doc"]) if i["doc"] else "", "line": i["line"]} for i in icons},
+        {
+            i["name"]: {"doc": kdoc_html(i["doc"]) if i["doc"] else "", "line": i["line"], "family": family_of[i["name"]],
+                        "tab": any(is_tab[m[0]] for m in family_of[i["name"]])}
+            for i in icons
+        },
         ensure_ascii=False,
     ).replace("</", "<\\/")
 
@@ -474,14 +630,26 @@ def build(out: Path) -> None:
     (assets / "ikoner").mkdir()
     for icon in icons:
         (assets / "ikoner" / f"{icon['name']}.svg").write_text(icon_svg(icon) + "\n", encoding="utf-8")
+    if examples:
+        (assets / "eksempler").mkdir()
+        for shown in examples.values():
+            for e in shown:
+                for png in examples_dir.glob(f"{e['file']}-*.png"):
+                    shutil.copy2(png, assets / "eksempler" / png.name)
     (out / "index.html").write_text(page, encoding="utf-8")
-    print(f"Skrev siden til {out}: {len(icons)} ikoner, {len(color_tokens)} farger, {len(components)} komponenter.")
+    count = sum(len(v) for v in examples.values())
+    print(
+        f"Skrev siden til {out}: {len(icons)} ikoner, {len(color_tokens)} farger, {len(components)} komponenter, "
+        f"{count} eksempler."
+    )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("out", type=Path, help="mappa siden skrives til, gjerne den Pages serverer")
-    build(parser.parse_args().out)
+    parser.add_argument("--examples", type=Path, help="mappa ShowcaseTest skrev eksemplene til (origo.showcase.dir)")
+    args = parser.parse_args()
+    build(args.out, args.examples)
 
 
 if __name__ == "__main__":

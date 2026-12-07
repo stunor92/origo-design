@@ -9,6 +9,7 @@
     <string name="cancelled">Cancelled</string>
     <string name="circle">Circle</string>
     <string name="confirm">Confirm</string>
+    <string name="environment_banner_text">Test system – connected to %1$s</string>
     <string name="form_clear_field">Clear field</string>
     <string name="form_date_clear">No date</string>
     <string name="person">Person</string>

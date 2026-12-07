@@ -173,6 +173,20 @@ main { padding: 24px 48px 48px; min-width: 0; }
 .icon-cell span { font-size: 12px; line-height: 16px; color: var(--ink-muted); overflow-wrap: anywhere; text-align: center; }
 .icon-cell:hover, .icon-cell:focus-visible { background: var(--surface-brand); color: var(--deep); }
 .icon-cell:hover span { color: var(--deep); }
+.icon-group h3 { margin-top: 28px; }
+.icon-group > p { margin: -6px 0 12px; font-size: 14px; }
+/* Et symbol med en fylt utgave eller en annen tilstand: variantene side om side i samme rute. */
+.icon-family { cursor: default; grid-column: span 2; }
+.icon-variants { display: flex; gap: 6px; justify-content: center; }
+.icon-variant {
+  border: 0; background: none; border-radius: var(--radius-sm); padding: 2px 10px 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink);
+}
+.icon-variant.filled { color: var(--primary); }
+.icon-variant small { font-size: 11px; line-height: 14px; color: var(--ink-muted); }
+.icon-variant:hover, .icon-variant:focus-visible { background: var(--surface-100); }
+.icon-family:hover { background: var(--surface-200); color: inherit; }
+.icon-family:hover span { color: var(--ink-muted); }
 .empty { color: var(--ink-muted); }
 
 dialog {
@@ -188,6 +202,13 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
 .icon-previews .on-surface { background: var(--surface-200); color: var(--ink); }
 .icon-previews .on-brand { background: var(--surface-brand); color: var(--primary); }
 .icon-previews svg { flex: none; }
+/* Bruken: et symbol med fylt utgave vist slik appene viser det, i liste, som valgt fane og på en knapp i toppmenyen. */
+.icon-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.icon-mode { background: var(--surface-200); border-radius: var(--radius-md); padding: 14px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-muted); text-align: center; }
+.icon-mode .demo { display: flex; align-items: center; gap: 6px; height: 36px; color: var(--ink); font-size: 14px; }
+.icon-mode .demo.muted-row { color: var(--ink-muted); }
+.icon-mode .demo.selected { color: var(--primary); font-weight: 600; }
+.icon-mode .demo.button { background: var(--primary); color: var(--on-primary); border-radius: 999px; padding: 0 14px 0 12px; font-weight: 600; }
 #icon-dialog-name { margin: 0 0 8px; }
 .dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 
@@ -201,6 +222,17 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
 .component p, .component ul { margin: 0 0 6px; }
 .component ul { padding-left: 18px; }
 .component code { background: var(--surface-100); }
+.component.wide { grid-column: 1 / -1; }
+/* Et eksempel tegnet av ShowcaseTest: ett bilde per merkevare og tema, og bare det som passer bryterne vises. */
+.example { margin: 4px 0 12px; }
+.example img { display: none; width: min(100%, var(--example-width)); height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+:root[data-brand=origo][data-theme=light] .example [data-example=origo-light],
+:root[data-brand=origo][data-theme=dark] .example [data-example=origo-dark],
+:root[data-brand=orimap][data-theme=light] .example [data-example=orimap-light],
+:root[data-brand=orimap][data-theme=dark] .example [data-example=orimap-dark],
+:root[data-brand=drive][data-theme=light] .example [data-example=drive-light],
+:root[data-brand=drive][data-theme=dark] .example [data-example=drive-dark] { display: block; }
+.example figcaption { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
 
 .footer { color: var(--ink-muted); font-size: 14px; padding-top: 24px; border-top: 1px solid var(--border); max-width: 1100px; }
 

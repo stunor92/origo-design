@@ -49,6 +49,12 @@ jobs:
       - name: Test (JVM)
         run: ./kotlin test -p jvm
 
+      # Som Pages-jobben: eksemplene i alle merkevarene og temaene, og siden bygd med dem.
+      - name: Build site with component examples
+        run: |
+          ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
+          python3 scripts/build-site.py "$RUNNER_TEMP/site" --examples "$RUNNER_TEMP/eksempler"
+
       - name: Test (Android)
         run: ./kotlin test -p android
 

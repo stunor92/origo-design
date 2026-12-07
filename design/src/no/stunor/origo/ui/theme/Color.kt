@@ -122,6 +122,13 @@ fun foregroundColor(
 fun alertColor(darkTheme: Boolean = LocalOriGoDarkTheme.current): Color = if (darkTheme) lightAlertYellow else darkAlertYellow
 
 /**
+ * Tekst og ikoner oppå [alertColor]: svart i begge temaene, for begge de gule tonene er lyse
+ * (over 10:1 mot svart). Hvitt på gult leses ikke.
+ */
+@Composable
+fun onAlertColor(): Color = Color.Black
+
+/**
  * Varselfargen brukt som TEKST. [alertColor] er laget for ikoner og flater; som tekst på hvitt har
  * den gule tonen omtrent 1,6:1 i kontrast og er vanskelig å lese. I lyst tema er dette en mørk rav
  * (om lag 6:1 på hvitt), i mørkt tema den samme lyse gule som [alertColor].
