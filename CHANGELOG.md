@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/stunor92/origo-design/compare/0.9.0...0.10.0) (2026-12-07)
+
+
+### Features
+
+* **form:** add search-and-pick components for forms ([#21](https://github.com/stunor92/origo-design/issues/21)) ([750c168](https://github.com/stunor92/origo-design/commit/750c168d0991b77df249a852f40e4147099a1495))
+
 ## [0.9.0](https://github.com/stunor92/origo-design/compare/0.8.0...0.9.0) (2026-12-07)
 
 
