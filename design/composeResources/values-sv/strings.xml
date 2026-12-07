@@ -9,6 +9,7 @@
     <string name="cancelled">Inställd</string>
     <string name="circle">Cirkel</string>
     <string name="confirm">Bekräfta</string>
+    <string name="environment_banner_text">Testsystem – ansluter till %1$s</string>
     <string name="form_clear_field">Rensa fältet</string>
     <string name="form_date_clear">Inget datum</string>
     <string name="person">Person</string>
