@@ -82,6 +82,9 @@ main { padding: 24px 48px 48px; min-width: 0; }
   border-radius: var(--radius-lg); overflow: hidden; color: #fff; max-width: 1100px;
   background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/skog.jpg) center right / cover;
 }
+:root[data-brand=orimap] .hero {
+  background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/kart.jpg) center right / cover;
+}
 .hero-text { padding: 48px; max-width: 560px; }
 .hero h1 { font-size: 44px; line-height: 46px; margin-bottom: 16px; }
 .hero p { margin: 0 0 24px; }

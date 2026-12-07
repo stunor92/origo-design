@@ -5,7 +5,7 @@ Siden lages fra kildene som allerede står i repoet, så den aldri forteller noe
 
   - fargene, typografien, avstandene og hjørnene fra brand/tokens.json,
   - teksten fra brand/README.md (hver «## »-seksjon havner på sin side),
-  - logoene fra brand/logoer/ og bildet fra brand/bilder/,
+  - logoene fra brand/logoer/ og bildene fra brand/bilder/,
   - ikonene fra stiene og KDoc-en i OrigoIcons.kt,
   - komponentene fra de offentlige @Composable-funksjonene og KDoc-en deres,
   - eksemplene på komponentene fra bildene ShowcaseTest tegner (valgfritt, med --examples),
@@ -308,6 +308,11 @@ def css_variables(tokens: list[dict]) -> str:
 
 # ---------------------------------------------------------------- sider
 
+def photo(name, alt, brands):
+    return (f'<figure class="photo"><img src="site/bilder/{name}" alt="{esc(alt)}" loading="lazy">'
+            f'<figcaption>{esc(brands)} · <a href="site/bilder/{name}" download>{name}</a> · 1600 × 678</figcaption></figure>')
+
+
 def logo_section() -> str:
     cards = []
     for _, file_id, name, _ in BRANDS:
@@ -567,8 +572,8 @@ def build(out: Path, examples_dir: Path | None = None) -> None:
         ("logoer", "Logoer", readme("Logo") + logo_section()),
         ("ikoner", "Ikoner", readme("Ikoner") + icon_section(icons)),
         ("oppsett", "Oppsett", readme("Oppsett") + space_section(tokens)),
-        ("foto", "Foto", readme("Foto") + '<figure class="photo"><img src="site/bilder/skog.jpg" alt="Høstskog med en orienteringspost" loading="lazy">'
-         '<figcaption><a href="site/bilder/skog.jpg" download>skog.jpg</a> · 1600 × 678</figcaption></figure>'),
+        ("foto", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriDrive")
+         + photo("kart.jpg", "Et oppdiktet orienteringskart med en løype", "OriMap")),
         ("komponenter", "Komponenter", readme("Komponenter") + component_section(components, examples)),
     ]
     # Det som står igjen i README-en får egne sider, så ingenting faller bort når teksten vokser.
