@@ -66,7 +66,7 @@ Komponentene i `design/.../ui/components/` og `design/.../ui/web/` er de delte b
 
 ## Foto
 
-Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er systemets hovedbilde: høstskog med en orienteringspost. Det brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
+Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er hovedbildet i OriGo og OriDrive: høstskog med en orienteringspost. OriMap har kartet ([`bilder/kart.jpg`](bilder/kart.jpg)): et oppdiktet orienteringskart med løypa i merkefargen. Begge brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
 
 ## Oppsett
 
