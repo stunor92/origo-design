@@ -108,5 +108,16 @@ workflow by hand (`workflow_dispatch`). No binaries live in git. To look at the 
 python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/origo-site
 ```
 
+The component pictures are rendered by `ShowcaseTest` in every brand and theme. Without them the page shows the
+components without pictures; with them:
+
+```bash
+./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' --jvm-args=-Dorigo.showcase.dir=/tmp/origo-examples
+```
+
+```bash
+python3 scripts/build-site.py /tmp/origo-site --examples /tmp/origo-examples && python3 -m http.server -d /tmp/origo-site
+```
+
 Repository settings this needs: **Pages → Source: GitHub Actions**, and **Actions → General → Allow GitHub Actions
 to create and approve pull requests** for release-please.

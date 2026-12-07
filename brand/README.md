@@ -27,7 +27,7 @@ Tokenene ligger i [`tokens.json`](tokens.json) med bruksnotat på hver enkelt. I
 - `origo-primary` / `orimap-primary` / `drive-primary` er grensesnittfargen: knapper, lenker, tall, aktiv tilstand. Den er mørkere i lyst tema og lysere i mørkt, slik at kontrasten holder begge veier.
 - `origo-brand` (#C55C14), `orimap-brand` (#CC0000) og `drive-brand` (#048DA4) er *logofargene*. De skifter ikke mellom temaene og brukes bare i logo og ikon.
 - Kart- og løypefargene (`start-red`, `result-blue`, `entry-green`) er funksjonelle og hører til kartgrafikken. De er ikke merkefarger og skal ikke brukes dekorativt. Merk at OriMap-rødt ligger nær ISOM-rødt i kartet — legg aldri merkefargen oppå et kartutsnitt der den kan forveksles med løypepåtegning.
-- `alert` er en flatefarge. Gul tekst leses ikke.
+- `alert` er en flatefarge. Gul tekst leses ikke. Tekst og ikoner oppå `alert` er svarte i begge temaene (`onAlertColor()`).
 
 Kontrast: `ink-muted` på `surface-100` er ~5:1, `origo-primary` og `drive-primary` på hvit er ~4.8:1. `alert` og `success` er under kravet som tekstfarger og er derfor definert som flate- og ikonfarger.
 
@@ -58,11 +58,11 @@ Regler:
 
 ## Ikoner
 
-Alle ikoner i appene er OrigoIcons, Origos eget sett (`design/.../ui/icons/OrigoIcons.kt`). Et nytt symbol tegnes på et rutenett på 256 med strek 16 og runde ender, i stedet for å lånes fra et ikonbibliotek som bare ligner, og det velges sammen med eieren før det tegnes. Ikonene er svarte i filen og får fargen fra flaten de står på: `ink-muted` i lister, merkefargen når de er valgt.
+Alle ikoner i appene er OrigoIcons, Origos eget sett (`design/.../ui/icons/OrigoIcons.kt`). Et nytt symbol tegnes på et rutenett på 256 med strek 16 og runde ender, i stedet for å lånes fra et ikonbibliotek som bare ligner, og det velges sammen med eieren før det tegnes. Ikonene er svarte i filen og får fargen fra flaten de står på: `ink-muted` i lister, merkefargen når de er valgt. Noen symboler har en fylt utgave (`…Filled`) for den valgte fanen og knappene i toppmenyen på web; den står ved siden av symbolet, og et trykk på den viser hvordan de to brukes.
 
 ## Komponenter
 
-Komponentene i `design/.../ui/components/` er de delte byggeklossene i appene: `FormSection` med skjemaradene, `OptionSelector`, bannerne, listene og resten. Finnes det en komponent for jobben, brukes den. Er den nesten riktig, får den en ny parameter.
+Komponentene i `design/.../ui/components/` og `design/.../ui/web/` er de delte byggeklossene i appene: `FormSection` med skjemaradene, `OptionSelector`, bannerne, listene, toppmenyen på web og resten. Finnes det en komponent for jobben, brukes den. Er den nesten riktig, får den en ny parameter. Bildene viser komponentene i merkevaren og temaet du har valgt øverst.
 
 ## Foto
 

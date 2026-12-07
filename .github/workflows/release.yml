@@ -84,11 +84,30 @@ jobs:
     needs: release-please
     if: ${{ always() && (github.event_name == 'workflow_dispatch' || needs.release-please.result == 'success') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
 
+      # Eksemplene på komponentsiden tegnes av ShowcaseTest, i alle merkevarene og begge temaene.
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/JetBrains/Kotlin
+          key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', 'design/module.yaml') }}
+          restore-keys: ${{ runner.os }}-toolchain-
+
+      - name: Prefetch toolchain JDK
+        run: scripts/prefetch-toolchain-jdk.sh
+
+      - name: Render component examples
+        run: ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
+
       - name: Build site
-        run: python3 scripts/build-site.py "$PAGES_DIR"
+        run: python3 scripts/build-site.py "$PAGES_DIR" --examples "$RUNNER_TEMP/eksempler"
 
       - uses: actions/upload-pages-artifact@v4
         with:

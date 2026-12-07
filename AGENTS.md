@@ -15,9 +15,12 @@ version, so every change here is a change to their look. Read this file before c
   `Color.kt`: change one, change the other in the same commit.
 - `site/` and `scripts/build-site.py`: the web page on GitHub Pages. It holds no content of its own: colours, type,
   spacing and radii come from `tokens.json`, the text from `brand/README.md` (each `## ` section on its page), the
-  logos and photo from `brand/`, the icons from the paths and KDoc in `OrigoIcons.kt`, the components from the KDoc
-  of the public `@Composable` functions. So a change there shows on the page after the next push to `main`, and the
-  page is fixed in those sources, not in `site/`. CI builds it; render it (see `README.md`) after a visual change.
+  logos and photo from `brand/`, the icons from the paths and KDoc in `OrigoIcons.kt` (grouped by `ICON_GROUPS` in
+  `build-site.py`, with each `…Filled` beside its symbol), the components from the KDoc of the public `@Composable`
+  functions in `components/` and `web/`, and their pictures from `ShowcaseTest`, which renders `showcaseExamples`
+  (`design/test@jvm/.../ui/showcase/`) in every brand and theme. So a change there shows on the page after the next
+  push to `main`, and the page is fixed in those sources, not in `site/`. CI builds it; render it (see `README.md`)
+  after a visual change.
 
 Nothing here may know about races, persons, clubs, Eventor, Supabase or any app's data. A component that needs a
 domain type belongs in the app. The Kotlin packages (`no.stunor.origo.ui.*`) are the ones OriGo already imports, so
@@ -28,8 +31,9 @@ keep them.
 - **Reuse first.** Before writing a component, look for one here and extend it with a parameter if it is close.
   The pieces apps share are the `FormSection`/`FormRow` family and `SectionedListItem`, `FilterCard`,
   `ActionBanner`/`ErrorActionBanner`/`EmptyListMessage`, `OptionSelector`, `ExpandableFab`, `ListDetailLayout`,
-  `AdaptiveFormContainer` and the breakpoints `TwoPaneMinWidth` (600 dp) and `SideBySideFiltersMinWidth` (900 dp).
-  Do not hand-roll a segmented button row or tab row; `OptionSelector` is the one.
+  `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`), `EnvironmentBanner` and the breakpoints
+  `TwoPaneMinWidth` (600 dp) and `SideBySideFiltersMinWidth` (900 dp). Do not hand-roll a segmented button row or
+  tab row; `OptionSelector` is the one. A component apps share gets an example in `showcaseExamples`.
 - **Theme colours, never literals.** Use `MaterialTheme.colorScheme.*` and the helpers in `Color.kt`
   (`primaryColor()`, `backgroundOrange()`, `errorRed()`, `successColor()`, …). They follow `LocalOriGoDarkTheme` and
   `LocalOriBrand`, so a component never branches on the theme or the brand itself.
@@ -37,7 +41,8 @@ keep them.
   `BrandTest` pins it. A deliberate change to OriGo's colours is a `feat` with a note in the commit body.
 - **Icons are drawn here, in `OrigoIcons`,** on a 256-unit grid with stroke 16 and round caps, never borrowed from
   a font or an icon library. A new symbol is chosen with the owner: render three to six alternatives side by side
-  at 72 and 24 pt, say which you recommend and why, then draw the chosen one. One concept has one symbol. The iOS
+  at 72 and 24 pt, say which you recommend and why, then draw the chosen one. One concept has one symbol. A new
+  symbol also gets a place in `ICON_GROUPS` in `scripts/build-site.py`; the site build stops until it has one. The iOS
   apps in OriGo turn `OrigoIcons.kt` into asset catalogues with OriGo's `scripts/origo-icons-ios.py`, from the
   version OriGo pins.
 - **Brand logos** are the PNGs in `design/composeResources/drawable/` (shown by `BrandLogo`) and the originals in
