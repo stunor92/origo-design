@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.0](https://github.com/stunor92/origo-design/compare/0.10.0...0.11.0) (2026-12-07)
+
+
+### Features
+
+* **brand:** give OriMap an orienteering map as its main image ([#23](https://github.com/stunor92/origo-design/issues/23)) ([06a336c](https://github.com/stunor92/origo-design/commit/06a336c16a12e3af437a82ff1537a6fe1157a080))
+* **illustration:** add the drawings, the equipment drawings and the post symbol ([#25](https://github.com/stunor92/origo-design/issues/25)) ([8a58ff3](https://github.com/stunor92/origo-design/commit/8a58ff3588bc82172b369c33aad434a5d632f957))
+
 ## [0.10.0](https://github.com/stunor92/origo-design/compare/0.9.0...0.10.0) (2026-12-07)
 
 
