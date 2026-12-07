@@ -64,6 +64,15 @@ Alle ikoner i appene er OrigoIcons, Origos eget sett (`design/.../ui/icons/Origo
 
 Komponentene i `design/.../ui/components/` og `design/.../ui/web/` er de delte byggeklossene i appene: `FormSection` med skjemaradene, `OptionSelector`, bannerne, listene, toppmenyen på web og resten. Finnes det en komponent for jobben, brukes den. Er den nesten riktig, får den en ny parameter. Bildene viser komponentene i merkevaren og temaet du har valgt øverst.
 
+## Illustrasjoner
+
+Tegningene er små scener i appenes farger. De følger merkevaren og temaet, og de har ingen tekst som må oversettes: teksten ved siden av sier hva de viser. Det er to slags.
+
+- **Animerte tegninger** (`OrigoIllustration`, vist med `Illustration`): tolv scener på en flate på 300 × 160, som veiviseren i OriGo bruker til hvert steg. De går i løkke på fem sekunder når skjermen tillater det, og står ellers på plakatbildet, der alt er kommet inn. Redusert bevegelse i systemet stopper dem.
+- **Utstyret** (`EquipmentScene`, vist med `EquipmentIllustration`): eScan2, skriveren, ETS mini og maskinene de kobles til, tegnet av `scripts/equipment-illustrations.py`. Samme tegning blir en vektortegning uten tekst til appene og en SVG med forklarende tekst til OriGos hjelpesider, i [`illustrasjoner/utstyr/`](illustrasjoner/utstyr/). Under ser du SVG-ene.
+
+En ny tegning lages her, i samme stil: flate former i fargene fra temaet, runde streker, ingen skygger og ingen tekst i appene. Endre en tegning i kilden og kjør skriptet på nytt; de genererte filene endres aldri for hånd.
+
 ## Foto
 
 Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er systemets hovedbilde: høstskog med en orienteringspost. Det brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
