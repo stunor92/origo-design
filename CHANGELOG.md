@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/stunor92/origo-design/compare/0.8.0...0.9.0) (2026-12-07)
+
+
+### Features
+
+* shared environment banner, component examples and grouped icons on the site ([#19](https://github.com/stunor92/origo-design/issues/19)) ([4375187](https://github.com/stunor92/origo-design/commit/437518708d57a9af1131e2fa1b4e4a5c4e0f67fe))
+
 ## [0.8.0](https://github.com/stunor92/origo-design/compare/0.7.0...0.8.0) (2026-12-06)
 
 
