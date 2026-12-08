@@ -1,21 +1,28 @@
 name: Pages preview cleanup
 
-# Når en pull request lukkes eller merges, fjernes forhåndsvisningen dens fra gh-pages; GitHub Pages
-# bygger branchen på nytt av seg selv. pull_request_target kjører fra main og sjekker ut main, ikke PR-en.
+# Når en pull request lukkes eller merges, fjernes forhåndsvisningene av alle pull requests som ikke
+# lenger er åpne fra gh-pages, også de en tidligere kjøring ikke fikk fjernet; GitHub Pages bygger
+# branchen på nytt av seg selv. Kan også kjøres for hånd.
+#
+# pull_request, ikke pull_request_target: GitHub blokkerer pull_request_target i offentlige repoer
+# som standard. Forhåndsvisninger lages bare for pull requests fra dette repoet, og de får et token
+# som kan skrive; en fra en fork har ingen forhåndsvisning å fjerne.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  remove:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+  prune:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: read
     concurrency:
       group: gh-pages
       cancel-in-progress: false
@@ -23,6 +30,8 @@ jobs:
       - uses: actions/checkout@v6
 
       - env:
-          PR: ${{ github.event.pull_request.number }}
-        run: scripts/pages-branch.sh remove "pr-preview/pr-$PR"
-
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].number')
+          # shellcheck disable=SC2086
+          scripts/pages-branch.sh prune $open

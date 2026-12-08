@@ -10,6 +10,7 @@
 #
 #   scripts/pages-branch.sh put <mappe> <undermappe>    mappa blir undermappa (next, pr-preview/pr-<n>)
 #   scripts/pages-branch.sh remove <undermappe>
+#   scripts/pages-branch.sh prune [<nummer> …]          fjerner forhåndsvisningene av alle andre PR-er
 #   scripts/pages-branch.sh release <mappe> <versjon>   mappa blir roten; er versjonen en ny major,
 #                                                       flyttes den forrige roten til v/<versjon>/
 #
@@ -57,6 +58,16 @@ case "$cmd" in
     ;;
   remove)
     rm -rf "${work:?}/${2:?undermappe}"
+    ;;
+  prune)
+    shift
+    for dir in "$work"/pr-preview/pr-*; do
+      [ -d "$dir" ] || continue
+      n=${dir##*/pr-}
+      case " $* " in *" $n "*) ;; *) rm -rf "$dir" ;; esac
+    done
+    rmdir "$work/pr-preview" 2>/dev/null || true
+    set -- prune
     ;;
   release)
     src=$(cd "${2:?mappe}" && pwd)
