@@ -74,7 +74,7 @@ settings:
     enabled: true
     group: no.stunor.origo
     name: origo-design
-    version: 0.15.0 # x-release-please-version
+    version: 0.16.0 # x-release-please-version
     # Kildene publiseres med, så OriGo kan lage iOS-ikonene fra `OrigoIcons.kt` i versjonen den bruker.
     publishSources: true
     pom:

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0](https://github.com/stunor92/origo-design/compare/0.15.0...0.16.0) (2026-12-08)
+
+
+### Features
+
+* **form:** add TwoStepSearch and SearchResults for search inside a sheet ([#34](https://github.com/stunor92/origo-design/issues/34)) ([fe3ac7d](https://github.com/stunor92/origo-design/commit/fe3ac7df9e6fc40ca80787a8dfe5dce53bc5be91))
+
 ## [0.15.0](https://github.com/stunor92/origo-design/compare/0.14.0...0.15.0) (2026-12-08)
 
 
