@@ -131,7 +131,7 @@ internal fun <G, I> TwoStepSearchContent(
     autoFocus: Boolean = true,
 ) {
     // Boksen rundt gruppen skiller «ingen valgt» fra en gruppe som selv er null.
-    var chosen by remember { mutableStateOf(initialGroup?.let { Chosen(it) }) }
+    var chosen by remember { mutableStateOf<Chosen<G>?>(initialGroup?.let { Chosen(it) }) }
     var groupQuery by remember { mutableStateOf("") }
     var itemQuery by remember { mutableStateOf(initialQuery) }
     val focus = remember { FocusRequester() }
