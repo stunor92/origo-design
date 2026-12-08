@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Skriver til gh-pages-branchen, som er det GitHub Pages deployer: nettsiden fra main i roten og en
-# forhåndsvisning per pull request under pr-preview/pr-<nummer>/. Brukes av workflowene; deployen
-# selv er .github/workflows/pages-deploy.yml.
+# Skriver til gh-pages-branchen, som GitHub Pages serverer («Deploy from a branch»): nettsiden fra
+# main i roten og en forhåndsvisning per pull request under pr-preview/pr-<nummer>/. Brukes av
+# workflowene; hver push hit får GitHub til å bygge og publisere siden på nytt.
 #
 #   scripts/pages-branch.sh put <mappe>                 mappa blir roten; forhåndsvisningene står
 #   scripts/pages-branch.sh put <mappe> <undermappe>    mappa blir undermappa

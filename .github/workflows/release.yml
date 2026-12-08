@@ -5,11 +5,12 @@ name: Release
 # https://github.com/stunor92/origo-design/packages
 #
 # Hver push til main (og kjøring for hånd) bygger nettsiden om designsystemet fra main, legger den i
-# roten av gh-pages-branchen og deployer branchen til GitHub Pages:
+# roten av gh-pages-branchen, som GitHub Pages serverer:
 # https://stunor92.github.io/origo-design/ — forhåndsvisningene av pull requests ligger på samme
 # branch (pages-preview.yml) og blir stående.
 #
-# Repoets Pages-kilde må stå på «GitHub Actions».
+# Repoets Pages-kilde må stå på «Deploy from a branch», gh-pages, / (root). En push dit starter
+# GitHubs egen pages-build-deployment; ingen workflow her deployer.
 
 on:
   push:
@@ -119,11 +120,3 @@ jobs:
       - name: Put the site on gh-pages
         run: scripts/pages-branch.sh put "$PAGES_DIR"
 
-  deploy-pages:
-    needs: pages
-    if: ${{ always() && needs.pages.result == 'success' }}
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages-deploy.yml

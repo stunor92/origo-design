@@ -1,7 +1,7 @@
 name: Pages preview cleanup
 
-# Når en pull request lukkes eller merges, fjernes forhåndsvisningen dens fra gh-pages og Pages
-# deployes på nytt. pull_request_target kjører fra main og sjekker ut main, ikke PR-en.
+# Når en pull request lukkes eller merges, fjernes forhåndsvisningen dens fra gh-pages; GitHub Pages
+# bygger branchen på nytt av seg selv. pull_request_target kjører fra main og sjekker ut main, ikke PR-en.
 
 on:
   pull_request_target:
@@ -19,21 +19,10 @@ jobs:
     concurrency:
       group: gh-pages
       cancel-in-progress: false
-    outputs:
-      changed: ${{ steps.remove.outputs.changed }}
     steps:
       - uses: actions/checkout@v6
 
-      - id: remove
-        env:
+      - env:
           PR: ${{ github.event.pull_request.number }}
         run: scripts/pages-branch.sh remove "pr-preview/pr-$PR"
 
-  deploy:
-    needs: remove
-    if: needs.remove.outputs.changed == 'true'
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages-deploy.yml
