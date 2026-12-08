@@ -60,7 +60,8 @@ import no.stunor.origo.ui.components.form.SearchPickerOverlay
 import no.stunor.origo.ui.components.form.FormSearchPicker
 import no.stunor.origo.ui.components.form.searchState
 import no.stunor.origo.ui.components.form.SearchSection
-import no.stunor.origo.ui.components.form.TwoStepSearchContent
+import no.stunor.origo.ui.components.form.SearchResults
+import no.stunor.origo.ui.components.form.TwoStepSearch
 import no.stunor.origo.ui.components.form.FormRow
 import no.stunor.origo.ui.components.form.FormSelectRow
 import no.stunor.origo.ui.components.form.SearchState
@@ -168,6 +169,30 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     },
     ShowcaseExample("TwoStepSearchSheet", "Andre steg: personen i klubben", width = 420) {
         ExampleTwoStepSearch(start = "Ås IL")
+    },
+    ShowcaseExample("TwoStepSearch", "I et ark som står fra før: klubben, «Klubbløs» og så personen", width = 420) {
+        ExampleTwoStepSearch(start = null, noClub = true)
+    },
+    ShowcaseExample("SearchResults", "Under søkefeltet, kuttet", width = 420) {
+        val people = listOf("Kari Nordmann" to "1984", "Ola Nordmann" to "1979", "Per Nordby" to "2011")
+        Column(Modifier.padding(vertical = 16.dp)) {
+            PlatformSearchBar(
+                query = "nord",
+                onQueryChange = {},
+                placeholder = "Søk etter person",
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            SearchResults(
+                state = SearchState.Found(people, total = 12),
+                onPick = {},
+                selectable = { it.first != "Per Nordby" },
+            ) { (name, born) ->
+                Column {
+                    ListPrimaryText(name)
+                    ListSecondaryText(if (name == "Per Nordby") "$born · Allerede påmeldt" else born)
+                }
+            }
+        }
     },
     ShowcaseExample("PlatformSearchBar", "Alene over en liste", width = 420) {
         val clubs = listOf("Ås IL", "Asker SK", "Aurskog OL")
@@ -406,18 +431,22 @@ private fun ExamplePill() {
     }
 }
 
-/** Innholdet i [TwoStepSearchSheet] uten arket, som det står i arket: klubben først, så personen. */
+/**
+ * [TwoStepSearch], som det står i [TwoStepSearchSheet]: klubben først, så personen. Med [noClub] står
+ * «Klubbløs» som egen seksjon mellom regionen og resten.
+ */
 @Composable
-private fun ExampleTwoStepSearch(start: String?) {
+private fun ExampleTwoStepSearch(start: String?, noClub: Boolean = false) {
     val region = listOf("Ås IL", "Asker SK", "Aurskog OL")
     val all = listOf("Bergens TF", "Fana IL", "Gneist, IL")
     val members = mapOf("Ås IL" to listOf("Kari Nordmann" to "1984", "Ola Nordmann" to "1979", "Per Nordby" to "2011"))
     Column(Modifier.padding(top = 8.dp)) {
-        TwoStepSearchContent<String, Pair<String, String>>(
+        TwoStepSearch<String, Pair<String, String>>(
             groupPlaceholder = "Hvilken klubb?",
             groupSections = { query ->
-                listOf(
+                listOfNotNull(
                     SearchSection("Samme region", searchState(query, region.filter { it.contains(query, ignoreCase = true) }, minLength = 0)),
+                    if (noClub) SearchSection(null, SearchState.Found(listOf("Klubbløs"))) else null,
                     SearchSection("Alle klubber", searchState(query, all.filter { it.contains(query, ignoreCase = true) }, minLength = 0)),
                 )
             },
@@ -434,15 +463,8 @@ private fun ExampleTwoStepSearch(start: String?) {
             },
             onSelect = { _, _ -> },
             groupLeading = { club -> InitialsAvatar(club, size = 28.dp, maxInitials = 1) },
-            itemLeading = null,
-            itemTrailing = null,
-            itemSelectable = { true },
-            groupTag = null,
-            itemTag = null,
             clearGroupLabel = "Velg en annen klubb",
             initialGroup = start,
-            initialQuery = "",
-            groupExtra = null,
             itemExtra = {
                 Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                     AppOutlinedButton(onClick = {}) { Text("Ikke i lista? Registrer manuelt") }

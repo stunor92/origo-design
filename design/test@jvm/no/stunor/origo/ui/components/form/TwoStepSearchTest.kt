@@ -1,5 +1,9 @@
 package no.stunor.origo.ui.components.form
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -23,6 +27,7 @@ class TwoStepSearchTest {
         setContent {
             OriGoTheme {
                 TwoStepSearchContent<String, String>(
+                    scrollHits = true,
                     groupPlaceholder = "Klubb",
                     groupSections = { query ->
                         listOf(SearchSection(null, searchState(query, clubs.filter { it.contains(query) }, minLength = 0)))
@@ -70,5 +75,35 @@ class TwoStepSearchTest {
         onNodeWithTag(FORM_CHOSEN_CLEAR_TAG).performClick()
         onAllNodesWithTag(TWO_STEP_CHOSEN_GROUP_TAG).assertCountEquals(0)
         onNodeWithTag(TWO_STEP_GROUP_SEARCH_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun theInlineSearchLiesInAColumnThatScrolls() = runComposeUiTest {
+        var picked: Pair<String, String>? = null
+        setContent {
+            OriGoTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    TwoStepSearch<String, String>(
+                        groupPlaceholder = "Klubb",
+                        groupSections = { query ->
+                            listOf(SearchSection(null, searchState(query, clubs.filter { it.contains(query) }, minLength = 0)))
+                        },
+                        groupContent = { club -> ListPrimaryText(club) },
+                        itemPlaceholder = { "Medlem" },
+                        itemState = { club, query -> searchState(query, members[club].orEmpty().filter { it.contains(query) }) },
+                        itemContent = { name -> ListPrimaryText(name) },
+                        onSelect = { club, member -> picked = club to member },
+                        groupTag = { "club-$it" },
+                        itemTag = { "member-$it" },
+                        initialQuery = "Pe",
+                        autoFocus = false,
+                    )
+                }
+            }
+        }
+        onNodeWithTag("club-Asker SK").performClick()
+        // Søket i andre steg starter på [initialQuery], så treffene står klare.
+        onNodeWithTag("member-Per").performClick()
+        assertEquals("Asker SK" to "Per", picked)
     }
 }

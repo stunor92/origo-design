@@ -51,8 +51,8 @@ data class SearchSection<out T>(val header: String?, val state: SearchState<T>)
  *
  * Arket er en dialog på bred skjerm og et ark nederfra ellers ([AdaptiveFormContainer] med [wide]).
  * Første steg er søket alene øverst ([PlatformSearchBar]) og [groupSections] under, med [groupExtra]
- * nederst (for eksempel «Klubbløs»). I andre steg står den valgte gruppen der søket sto, med søket
- * blant radene i samme kort, og
+ * nederst (for eksempel «Klubbløs»). I andre steg står den valgte gruppen i et eget kort der søket sto,
+ * med søket blant radene i et kort under, og
  * [itemExtra] under kortet (for eksempel «Ikke i lista?»). ✕ på gruppen, eller tilbake, gir første
  * steg igjen. Søkefeltet får fokus når et steg åpnes, så man kan skrive med en gang.
  *
@@ -62,7 +62,8 @@ data class SearchSection<out T>(val header: String?, val state: SearchState<T>)
  * gruppen) i raden med den valgte; [groupLeading] og [itemLeading] det som står foran (logo, bilde),
  * og [itemTrailing] det som står bak (et merke). En rad [itemSelectable] sier nei til, står i lista
  * uten å kunne velges (alt påmeldt). [groupTag] og [itemTag] gir treffene testtagger. [onSelect] får gruppen og raden som ble valgt; arket lukker seg ikke selv.
- * [initialGroup] og [initialQuery] åpner rett på andre steg, for den som kommer tilbake.
+ * [initialGroup] og [initialQuery] åpner rett på andre steg, for den som kommer tilbake. Står søket i et
+ * ark eller en side fra før, er det [TwoStepSearch].
  */
 @Composable
 fun <G, I> TwoStepSearchSheet(
@@ -96,6 +97,7 @@ fun <G, I> TwoStepSearchSheet(
         title = { Text(title, style = MaterialTheme.typography.titleMedium) },
     ) {
         TwoStepSearchContent(
+            scrollHits = true,
             groupPlaceholder = groupPlaceholder,
             groupSections = groupSections,
             groupContent = groupContent,
@@ -119,9 +121,67 @@ fun <G, I> TwoStepSearchSheet(
     }
 }
 
-/** Innholdet i [TwoStepSearchSheet], uten arket rundt. Egen funksjon så eksemplene kan tegne det. */
+/**
+ * Det samme søket som [TwoStepSearchSheet], uten arket rundt: for et søk som står i et ark eller en
+ * side fra før, som stegene i en påmelding. Søket ruller med det som står rundt det, så det kan ligge i
+ * en kolonne som ruller. Parameterne er de samme som i [TwoStepSearchSheet]; [autoFocus] gir søkefeltet
+ * fokus når et steg åpnes.
+ */
+@Composable
+fun <G, I> TwoStepSearch(
+    groupPlaceholder: String,
+    groupSections: @Composable (query: String) -> List<SearchSection<G>>,
+    groupContent: @Composable RowScope.(group: G) -> Unit,
+    itemPlaceholder: (group: G) -> String,
+    itemState: @Composable (group: G, query: String) -> SearchState<I>,
+    itemContent: @Composable RowScope.(item: I) -> Unit,
+    onSelect: (group: G, item: I) -> Unit,
+    modifier: Modifier = Modifier,
+    groupLeading: (@Composable (group: G) -> Unit)? = null,
+    itemLeading: (@Composable (item: I) -> Unit)? = null,
+    itemTrailing: (@Composable (item: I) -> Unit)? = null,
+    itemSelectable: (item: I) -> Boolean = { true },
+    groupTag: ((group: G) -> String)? = null,
+    itemTag: ((item: I) -> String)? = null,
+    clearGroupLabel: String = stringResource(Res.string.search_choose_another),
+    initialGroup: G? = null,
+    initialQuery: String = "",
+    groupExtra: (@Composable ColumnScope.() -> Unit)? = null,
+    itemExtra: (@Composable ColumnScope.(group: G) -> Unit)? = null,
+    autoFocus: Boolean = true,
+) {
+    TwoStepSearchContent(
+        scrollHits = false,
+        groupPlaceholder = groupPlaceholder,
+        groupSections = groupSections,
+        groupContent = groupContent,
+        itemPlaceholder = itemPlaceholder,
+        itemState = itemState,
+        itemContent = itemContent,
+        onSelect = onSelect,
+        groupLeading = groupLeading,
+        itemLeading = itemLeading,
+        itemTrailing = itemTrailing,
+        itemSelectable = itemSelectable,
+        groupTag = groupTag,
+        itemTag = itemTag,
+        clearGroupLabel = clearGroupLabel,
+        initialGroup = initialGroup,
+        initialQuery = initialQuery,
+        groupExtra = groupExtra,
+        itemExtra = itemExtra,
+        modifier = modifier,
+        autoFocus = autoFocus,
+    )
+}
+
+/**
+ * Innholdet i [TwoStepSearchSheet] og [TwoStepSearch]. Med [scrollHits] står søket i første steg fast og
+ * treffene ruller under det (i arket); uten ruller alt med det som står rundt.
+ */
 @Composable
 internal fun <G, I> TwoStepSearchContent(
+    scrollHits: Boolean,
     groupPlaceholder: String,
     groupSections: @Composable (query: String) -> List<SearchSection<G>>,
     groupContent: @Composable RowScope.(group: G) -> Unit,
@@ -159,6 +219,11 @@ internal fun <G, I> TwoStepSearchContent(
 
     val group = chosen
     Column(modifier = modifier.fillMaxWidth()) {
+        val hitsModifier = if (scrollHits) {
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = 24.dp)
+        } else {
+            Modifier.padding(bottom = 8.dp)
+        }
         if (group == null) {
             PlatformSearchBar(
                 query = groupQuery,
@@ -169,7 +234,7 @@ internal fun <G, I> TwoStepSearchContent(
                     .focusRequester(focus)
                     .testTag(TWO_STEP_GROUP_SEARCH_TAG),
             )
-            Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+            Column(modifier = hitsModifier) {
                 val sections = groupSections(groupQuery)
                 val anyHits = sections.any { (it.state as? SearchState.Found)?.hits?.isNotEmpty() == true }
                 sections.forEach { section ->
@@ -177,21 +242,19 @@ internal fun <G, I> TwoStepSearchContent(
                     val empty = state is SearchState.Found && state.hits.isEmpty()
                     // «Ingen treff» én gang, ikke under hver overskrift, og bare når ingen seksjon har noe.
                     if (state == SearchState.Idle || (empty && anyHits)) return@forEach
-                    FormSection(header = section.header) {
-                        FormSearchResults(state) { hit, divider ->
-                            FormSearchHitRow(
-                                onClick = { chosen = Chosen(hit) },
-                                divider = divider,
-                                leading = if (groupLeading != null) ({ groupLeading(hit) }) else null,
-                                modifier = groupTag?.let { Modifier.testTag(it(hit)) } ?: Modifier,
-                            ) { groupContent(hit) }
-                        }
-                    }
+                    SearchResults(
+                        state = state,
+                        onPick = { chosen = Chosen(it) },
+                        header = section.header,
+                        leading = groupLeading,
+                        hitTag = groupTag,
+                        content = groupContent,
+                    )
                 }
                 groupExtra?.invoke(this)
             }
         } else {
-            Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+            Column(modifier = hitsModifier) {
                 val state = itemState(group.value, itemQuery)
                 FormSection {
                     FormChosenRow(
@@ -202,7 +265,11 @@ internal fun <G, I> TwoStepSearchContent(
                         clearLabel = clearGroupLabel,
                         leading = if (groupLeading != null) ({ groupLeading(group.value) }) else null,
                         modifier = Modifier.testTag(TWO_STEP_CHOSEN_GROUP_TAG),
+                        divider = false,
                     ) { groupContent(group.value) }
+                }
+                // Gruppen fra første steg i sitt eget kort, og søket blant radene i et eget under det.
+                FormSection {
                     FormSearchField(
                         query = itemQuery,
                         onQueryChange = { itemQuery = it },
@@ -210,15 +277,15 @@ internal fun <G, I> TwoStepSearchContent(
                         divider = state != SearchState.Idle,
                         modifier = Modifier.focusRequester(focus).testTag(TWO_STEP_ITEM_SEARCH_TAG),
                     )
-                    FormSearchResults(state) { item, divider ->
-                        FormSearchHitRow(
-                            onClick = if (itemSelectable(item)) ({ onSelect(group.value, item) }) else null,
-                            divider = divider,
-                            leading = if (itemLeading != null) ({ itemLeading(item) }) else null,
-                            trailing = if (itemTrailing != null) ({ itemTrailing(item) }) else null,
-                            modifier = itemTag?.let { Modifier.testTag(it(item)) } ?: Modifier,
-                        ) { itemContent(item) }
-                    }
+                    SearchHits(
+                        state = state,
+                        onPick = { onSelect(group.value, it) },
+                        leading = itemLeading,
+                        trailing = itemTrailing,
+                        selectable = itemSelectable,
+                        hitTag = itemTag,
+                        content = itemContent,
+                    )
                 }
                 itemExtra?.invoke(this, group.value)
             }

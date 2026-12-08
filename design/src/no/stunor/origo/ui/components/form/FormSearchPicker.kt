@@ -206,15 +206,7 @@ internal fun <T> SearchPickerOverlay(
                 modifier = Modifier.focusRequester(focus).testTag(FORM_SEARCH_PICKER_INPUT_TAG),
             )
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                FormSearchResults(state, noHitsText = noHitsText, failedText = failedText) { hit, rowDivider ->
-                    FormSearchHitRow(
-                        onClick = if (selectable(hit)) ({ onPick(hit) }) else null,
-                        divider = rowDivider,
-                        leading = if (leading != null) ({ leading(hit) }) else null,
-                        trailing = if (trailing != null) ({ trailing(hit) }) else null,
-                        modifier = hitTag?.let { Modifier.testTag(it(hit)) } ?: Modifier,
-                    ) { content(hit) }
-                }
+                SearchHits(state, onPick, leading, trailing, selectable, noHitsText, failedText, hitTag, content)
             }
         }
     }
