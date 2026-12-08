@@ -2,6 +2,7 @@ package no.stunor.origo.ui.components.form
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -192,8 +194,9 @@ internal fun <T> SearchPickerOverlay(
                 .heightIn(max = room)
                 .clip(RoundedCornerShape(SectionCornerRadius))
                 .background(MaterialTheme.colorScheme.surface)
-                // Et trykk i kortet er ikke et trykk på det dempede.
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
+                // Et trykk i kortet er ikke et trykk på det dempede. Uten semantikk: en clickable her ville
+                // slått sammen radene som ikke kan velges, med kortet, og skjermleseren ville lest det som én knapp.
+                .pointerInput(Unit) { detectTapGestures { } },
         ) {
             SearchFieldRow(
                 query = query,
