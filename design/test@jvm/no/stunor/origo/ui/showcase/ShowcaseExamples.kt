@@ -24,6 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import no.stunor.origo.ui.components.AccentCard
 import no.stunor.origo.ui.components.AccentCardAction
+import no.stunor.origo.ui.components.AccentCardIcon
+import no.stunor.origo.ui.components.AccentCardStyle
 import no.stunor.origo.ui.components.ActionBanner
 import no.stunor.origo.ui.components.AppButton
 import no.stunor.origo.ui.components.AppOutlinedButton
@@ -69,6 +71,8 @@ import no.stunor.origo.ui.illustration.EquipmentIllustration
 import no.stunor.origo.ui.illustration.EquipmentScene
 import no.stunor.origo.ui.illustration.Illustration
 import no.stunor.origo.ui.illustration.OrigoIllustration
+import no.stunor.origo.ui.theme.enturBackgroundColor
+import no.stunor.origo.ui.theme.enturForegroundColor
 import no.stunor.origo.ui.theme.entryColor
 import no.stunor.origo.ui.theme.resultColor
 import no.stunor.origo.ui.theme.startColor
@@ -255,18 +259,18 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
-    ShowcaseExample("AccentCard", "Samme kort, ulik farge og ikon", width = 420) {
+    ShowcaseExample("AccentCard", "Stripe og full farge, ett eller flere ikoner", width = 420) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             AccentCard(
                 color = startColor(),
                 title = "Start",
-                icon = OrigoIcons.Clock,
+                icons = listOf(AccentCardIcon.Symbol(OrigoIcons.Clock)),
                 actions = listOf(AccentCardAction("Startliste", OrigoIcons.BulletList, onClick = {})),
             )
             AccentCard(
                 color = entryColor(),
                 title = "Påmelding",
-                icon = OrigoIcons.Check,
+                icons = listOf(AccentCardIcon.Symbol(OrigoIcons.Check)),
                 subtitle = "Stenger 6. des. kl. 23:59",
                 actions = listOf(
                     AccentCardAction("Meld deg på", OrigoIcons.Registration, onClick = {}, prominent = true),
@@ -276,11 +280,21 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             AccentCard(
                 color = resultColor(),
                 title = "Resultater",
-                icon = OrigoIcons.Results,
+                icons = listOf(AccentCardIcon.Symbol(OrigoIcons.Results)),
+                style = AccentCardStyle.Filled,
                 actions = listOf(AccentCardAction("Resultatliste", OrigoIcons.NumberedList, onClick = {})),
             ) {
-                Text("Kari Nordmann – 3. plass", color = MaterialTheme.colorScheme.onSurface)
+                Text("Kari Nordmann – 3. plass")
             }
+            AccentCard(
+                color = enturBackgroundColor(),
+                title = "Reis kollektivt",
+                icons = listOf(OrigoIcons.Bus, OrigoIcons.Tram, OrigoIcons.Boat).map { AccentCardIcon.Symbol(it) },
+                style = AccentCardStyle.Filled,
+                onColor = enturForegroundColor(),
+                iconHalo = false,
+                actions = listOf(AccentCardAction("Finn reise", OrigoIcons.Bus, onClick = {}, prominent = true)),
+            )
         }
     },
     ShowcaseExample("ActionBanner", width = 420) {

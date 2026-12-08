@@ -40,9 +40,9 @@ keep them.
 
 - **Reuse first.** Before writing a component, look for one here and extend it with a parameter if it is close.
   The pieces apps share are the `FormSection`/`FormRow` family and `SectionedListItem`, `FilterCard`,
-  `ActionBanner`/`ErrorActionBanner`/`EmptyListMessage`, `AccentCard` (the one coloured card: colour, icon,
-  subtitle and `AccentCardAction`s are parameters), `OptionSelector`, `ExpandableFab`, `ListDetailLayout`,
-  `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`), `EnvironmentBanner` and the breakpoints
+  `ActionBanner`/`ErrorActionBanner`/`EmptyListMessage`, `AccentCard` (the one coloured card: colour, stripe
+  or filled, icons and pictures, subtitle and `AccentCardAction`s are parameters), `OptionSelector`,
+  `ExpandableFab`, `ListDetailLayout`, `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`), `EnvironmentBanner` and the breakpoints
   `TwoPaneMinWidth` (600 dp) and `SideBySideFiltersMinWidth` (900 dp). Do not hand-roll a segmented button row or
   tab row; `OptionSelector` is the one. A component apps share gets an example in `showcaseExamples`.
 - **Theme colours, never literals.** Use `MaterialTheme.colorScheme.*` and the helpers in `Color.kt`
