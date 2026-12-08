@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/stunor92/origo-design/compare/0.13.0...0.14.0) (2026-12-08)
+
+
+### Features
+
+* **form:** make search a row of the form, and add TwoStepSearchSheet ([#30](https://github.com/stunor92/origo-design/issues/30)) ([c1462c1](https://github.com/stunor92/origo-design/commit/c1462c190a63e1573daaf8877631e46ac56589b3))
+
 ## [0.13.0](https://github.com/stunor92/origo-design/compare/0.12.0...0.13.0) (2026-12-08)
 
 
