@@ -56,7 +56,6 @@ import no.stunor.origo.ui.components.ListPrimaryText
 import no.stunor.origo.ui.components.ListSecondaryText
 import no.stunor.origo.ui.components.MultiPickerList
 import no.stunor.origo.ui.components.PlatformSearchBar
-import no.stunor.origo.ui.components.form.SearchPickerOverlay
 import no.stunor.origo.ui.components.form.FormSearchPicker
 import no.stunor.origo.ui.components.form.searchState
 import no.stunor.origo.ui.components.form.SearchSection
@@ -90,23 +89,26 @@ import no.stunor.origo.ui.web.WebPageHeader
 import no.stunor.origo.ui.web.WebTopBar
 
 /**
- * Ett eksempel på nettsiden: [component] er navnet på den offentlige funksjonen kortet på siden står
- * under, [title] skiller flere eksempler på samme komponent. [width] er bredden i dp eksemplet tegnes i.
+ * Ett eksempel på nettsiden og i playgrounden: [component] er navnet på den offentlige funksjonen kortet
+ * på siden står under, [title] skiller flere eksempler på samme komponent. [width] er bredden i dp
+ * eksemplet tegnes i. Det [content] leser fra [ShowcaseScope], kan endres i playgrounden; bildene tegnes
+ * med standardverdiene.
  */
 class ShowcaseExample(
     val component: String,
     val title: String? = null,
     val width: Int = 420,
-    val content: @Composable () -> Unit,
+    val content: @Composable ShowcaseScope.() -> Unit,
 )
 
 /**
- * Eksemplene på komponentsiden, tegnet i alle merkevarene og begge temaene av [ShowcaseTest]. Teksten er
- * bare eksempeltekst. En ny komponent som apper deler, får et eksempel her.
+ * Eksemplene på komponentsiden, tegnet i alle merkevarene og begge temaene av `ShowcaseTest` og vist live
+ * i playgrounden. Teksten er bare eksempeltekst. En ny komponent som apper deler, får et eksempel her, med
+ * det som er verdt å prøve som parametere ([ShowcaseScope]).
  */
 val showcaseExamples: List<ShowcaseExample> = listOf(
     ShowcaseExample("EnvironmentBanner", width = 480) {
-        EnvironmentBanner("staging")
+        EnvironmentBanner(text("Miljø", "staging"))
     },
     ShowcaseExample("WebTopBar", "Bred skjerm", width = 1180) {
         ExampleTopBar(context = false)
@@ -118,25 +120,33 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
         Box(Modifier.padding(16.dp)) { ExamplePill() }
     },
     ShowcaseExample("WebPageHeader", width = 520) {
-        WebPageHeader(title = "Kartarkiv", parent = "Klubbene dine")
+        WebPageHeader(
+            title = text("Tittel", "Kartarkiv"),
+            parent = text("Forelder", "Klubbene dine").ifBlank { null },
+        )
     },
     ShowcaseExample("OptionSelector", "Segmentert", width = 420) {
         var selected by remember { mutableStateOf("Kart") }
         Box(Modifier.padding(16.dp)) {
             OptionSelector(
-                options = listOf("Liste", "Kart", "Tabell").map { SelectorOption(it, it) },
+                options = text("Valg (kommaseparert)", "Liste, Kart, Tabell")
+                    .split(",").map { it.trim() }.filter { it.isNotEmpty() }.map { SelectorOption(it, it) },
                 selected = selected,
                 onSelect = { selected = it },
-                style = OptionSelectorStyle.Segmented,
+                style = choice("Stil", OptionSelectorStyle.entries, OptionSelectorStyle.Segmented) { it.name },
             )
         }
     },
     ShowcaseExample("FormSection", width = 420) {
         Column(Modifier.padding(bottom = 16.dp)) {
-            FormSection(header = "Løpet", footer = "Påmeldingen stenger dagen før løpet.") {
-                FormValueRow(label = "Dato", value = "12. juni 2027")
+            FormSection(
+                header = text("Overskrift", "Løpet").ifBlank { null },
+                footer = text("Fotnote", "Påmeldingen stenger dagen før løpet.").ifBlank { null },
+            ) {
+                var open by remember { mutableStateOf(true) }
+                FormValueRow(label = "Dato", value = text("Dato", "12. juni 2027"))
                 FormDisclosureRow(label = "Klasser", value = "14", onClick = {})
-                FormToggleRow(label = "Påmelding åpen", checked = true, onCheckedChange = {}, divider = false)
+                FormToggleRow(label = "Påmelding åpen", checked = open, onCheckedChange = { open = it }, divider = false)
             }
             FormSection {
                 FormActionRow(text = "Kopier fra et annet løp", divider = false, onClick = {})
@@ -263,6 +273,30 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
+    ShowcaseExample("AccentCard", "Ett kort", width = 420) {
+        val colors = listOf("Start", "Påmelding", "Resultater", "Været")
+        val color = when (choice("Farge", colors, "Påmelding")) {
+            "Start" -> startColor()
+            "Resultater" -> resultColor()
+            "Været" -> weatherColor()
+            else -> entryColor()
+        }
+        val action = text("Handling", "Meld deg på")
+        Box(Modifier.padding(16.dp)) {
+            AccentCard(
+                color = color,
+                title = text("Tittel", "Påmelding"),
+                icons = listOf(AccentCardIcon.Symbol(OrigoIcons.Check)),
+                subtitle = text("Undertittel", "Stenger 6. des. kl. 23:59").ifBlank { null },
+                style = choice("Stil", AccentCardStyle.entries, AccentCardStyle.Stripe) { it.name },
+                actions = listOfNotNull(
+                    action.ifBlank { null }?.let {
+                        AccentCardAction(it, OrigoIcons.Registration, onClick = {}, prominent = toggle("Fremhevet handling", true))
+                    },
+                ),
+            )
+        }
+    },
     ShowcaseExample("AccentCard", "Stripe og full farge, ett eller flere ikoner", width = 420) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             AccentCard(
@@ -311,29 +345,34 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     },
     ShowcaseExample("ActionBanner", width = 420) {
         Column(Modifier.padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            ActionBanner(message = "2 brikker er ikke lest", actionLabel = "Vis", onAction = {})
+            val action = text("Handling", "Vis")
+            ActionBanner(
+                message = text("Melding", "2 brikker er ikke lest"),
+                actionLabel = action.ifBlank { null },
+                onAction = if (action.isBlank()) null else ({}),
+            )
             ActionBanner(message = "Lista er oppdatert")
         }
     },
     ShowcaseExample("ErrorActionBanner", width = 420) {
         Box(Modifier.padding(vertical = 16.dp)) {
-            ErrorActionBanner(message = "Fikk ikke lagret endringen", actionLabel = "Prøv igjen", onAction = {})
+            ErrorActionBanner(message = text("Melding", "Fikk ikke lagret endringen"), actionLabel = text("Handling", "Prøv igjen"), onAction = {})
         }
     },
     ShowcaseExample("NoteCard", width = 420) {
         Box(Modifier.padding(16.dp)) {
             NoteCard(
-                title = "Lisensen går ut",
-                text = "Klubben mister tilgangen til kartarkivet 1. januar.",
-                actions = listOf(NoteAction("Forny", onClick = {})),
+                title = text("Tittel", "Lisensen går ut"),
+                text = text("Tekst", "Klubben mister tilgangen til kartarkivet 1. januar."),
+                actions = text("Handling", "Forny").ifBlank { null }?.let { listOf(NoteAction(it, onClick = {})) }.orEmpty(),
             )
         }
     },
     ShowcaseExample("EmptyListMessage", width = 420) {
-        EmptyListMessage("Ingen løp denne uka")
+        EmptyListMessage(text("Tekst", "Ingen løp denne uka"))
     },
     ShowcaseExample("SectionHeader", width = 420) {
-        Box(Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp)) { SectionHeader("Påmeldte", badge = "12") }
+        Box(Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp)) { SectionHeader(text("Tittel", "Påmeldte"), badge = text("Merke", "12").ifBlank { null }) }
     },
     ShowcaseExample("LabelBadge", width = 420) {
         FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -346,7 +385,7 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     },
     ShowcaseExample("BibBadge", width = 260) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            BibBadge("7")
+            BibBadge(text("Startnummer", "7"))
             BibBadge("142")
             BibBadge("1203", scale = 1.5f)
         }
@@ -358,21 +397,38 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     },
     ShowcaseExample("InitialsAvatar", width = 260) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            listOf("Ola Nordmann", "Kari Nordmann", "Bjørn Dæhlie", "Ås IL").forEach { InitialsAvatar(it) }
+            listOf(text("Navn", "Ola Nordmann"), "Kari Nordmann", "Bjørn Dæhlie", "Ås IL").forEach { InitialsAvatar(it) }
         }
     },
     ShowcaseExample("AppButton", width = 420) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AppButton(onClick = {}) { Text("Lagre") }
+            AppButton(onClick = {}, enabled = toggle("Aktiv", true)) { Text(text("Tekst", "Lagre")) }
         }
     },
     ShowcaseExample("AppOutlinedButton", width = 420) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AppOutlinedButton(onClick = {}) { Text("Avbryt") }
+            AppOutlinedButton(onClick = {}) { Text(text("Tekst", "Avbryt")) }
         }
     },
     ShowcaseExample("TextField", width = 420) {
-        Box(Modifier.padding(16.dp)) { TextField(text = "", label = "Søk etter løp", icon = OrigoIcons.Search) }
+        var value by remember { mutableStateOf("") }
+        Box(Modifier.padding(16.dp)) {
+            TextField(
+                text = value,
+                onTextChange = { value = it },
+                label = text("Etikett", "Søk etter løp"),
+                icon = if (toggle("Ikon", true)) OrigoIcons.Search else null,
+            )
+        }
+    },
+    ShowcaseExample("Illustration", "Én tegning", width = 340) {
+        Box(Modifier.padding(20.dp)) {
+            Illustration(
+                choice("Tegning", OrigoIllustration.entries, OrigoIllustration.entries.first()) { it.name },
+                animated = toggle("Animert", false),
+                modifier = Modifier.width(300.dp),
+            )
+        }
     },
     ShowcaseExample("Illustration", "Alle tegningene, på plakatbildet", width = 960) {
         FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -490,37 +546,30 @@ private fun ExamplePickerForm(open: Boolean) {
                     chosen = null,
                     onChosenChange = {},
                     placeholder = "Søk på navn",
-                    search = { SearchState.Idle },
+                    // Søket virker, så playgrounden kan åpne det ekte laget.
+                    search = { query -> searchState(query, people.filter { it.first.contains(query, ignoreCase = true) }) },
+                    leading = { (name, _) -> InitialsAvatar(name, size = 32.dp) },
                     modifier = Modifier.onGloballyPositioned { anchor = it.boundsInWindow() },
-                ) { ListPrimaryText(it.first) }
+                ) { (name, club) ->
+                    Column {
+                        ListPrimaryText(name)
+                        ListSecondaryText(club)
+                    }
+                }
                 FormValueRow(label = "Rolle", value = "Karttegner")
                 FormActionRow(text = "Gi tilgang", divider = false, onClick = {})
             }
         }
         if (open && anchor != Rect.Zero) {
-            SearchPickerOverlay(
-                anchor = anchor,
-                query = "nord",
-                onQueryChange = {},
-                placeholder = "Søk på navn",
-                state = SearchState.Found(people),
-                onClose = {},
-                onPick = {},
-                leading = { (name, _) -> InitialsAvatar(name, size = 32.dp) },
-                trailing = null,
-                selectable = { true },
-                noHitsText = "Ingen treff",
-                failedText = "Søket feilet",
-                hitTag = null,
-                content = { (name, club) ->
-                    Column {
-                        ListPrimaryText(name)
-                        ListSecondaryText(club)
-                    }
-                },
-                modifier = Modifier.matchParentSize(),
-                autoFocus = false,
-            )
+            ExamplePickerOverlay(anchor, people, Modifier.matchParentSize())
         }
     }
 }
+
+/**
+ * Laget [FormSearchPicker] legger over skjemaet mens det søker, tegnet uten det egne vinduet appen får,
+ * over [anchor]. På JVM, der bildene tegnes, er det det ekte laget; i playgrounden tegnes ingenting, for
+ * der kan man trykke på søkeraden og få det ekte.
+ */
+@Composable
+internal expect fun ExamplePickerOverlay(anchor: Rect, people: List<Pair<String, String>>, modifier: Modifier)

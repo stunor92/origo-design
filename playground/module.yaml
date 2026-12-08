@@ -1,0 +1,21 @@
+# Playgrounden på nettsiden: hvert eksempel i `showcaseExamples`, tegnet live med biblioteket i
+# nettleseren, med merkevare, tema, bredde og eksemplets egne parametere. Bygges med
+# `./kotlin build -m playground -v release`; `scripts/build-site.py --playground` legger den under
+# lekeplass/ på nettsiden.
+product: wasm-js/app
+
+dependencies:
+  - ../showcase
+  - $compose.runtime
+  - $compose.foundation
+  - $compose.ui
+  - org.jetbrains.compose.material3:material3:1.13.0
+
+settings:
+  kotlin:
+    # renovate: datasource=maven depName=org.jetbrains.kotlin:kotlin-stdlib
+    version: 2.5.0
+  compose:
+    enabled: true
+    # renovate: datasource=maven depName=org.jetbrains.compose.ui:ui
+    version: 1.13.0

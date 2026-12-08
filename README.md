@@ -120,16 +120,28 @@ The web page lives on the `gh-pages` branch, which GitHub Pages serves (Settings
 python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/origo-site
 ```
 
-The component pictures are rendered by `ShowcaseTest` in every brand and theme. Without them the page shows the
-components without pictures; with them:
+The component pictures are rendered by `ShowcaseTest` in every brand and theme, from `showcaseExamples` in the
+`showcase` module. Without them the page shows the components without pictures; with them:
 
 ```bash
-./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' --jvm-args=-Dorigo.showcase.dir=/tmp/origo-examples
+./kotlin test -m showcase -p jvm --jvm-args=-Dorigo.showcase.dir=/tmp/origo-examples
 ```
 
 ```bash
 python3 scripts/build-site.py /tmp/origo-site --examples /tmp/origo-examples && python3 -m http.server -d /tmp/origo-site
 ```
 
-Repository settings this needs: **Pages → Source: GitHub Actions**, and **Actions → General → Allow GitHub Actions
+The same examples run live in the browser in the playground (`playground`, a Compose wasm app), with brand, theme,
+width and each example's own parameters (`ShowcaseScope`) as controls. The page puts it under `lekeplass/`, and each
+example links to it («Prøv live»). It needs a browser with WasmGC (Chrome, Firefox, Safari 18.2 or newer). With it:
+
+```bash
+./kotlin build -m playground -v release
+```
+
+```bash
+python3 scripts/build-site.py /tmp/origo-site --examples /tmp/origo-examples --playground build/tasks/_playground_buildWasmJsAppWasmJsRelease && python3 -m http.server -d /tmp/origo-site
+```
+
+Repository settings this needs: **Pages → Source: Deploy from a branch, `gh-pages`, `/ (root)`**, and **Actions → General → Allow GitHub Actions
 to create and approve pull requests** for release-please.

@@ -19,17 +19,21 @@ version, so every change here is a change to their look. Read this file before c
 - `scripts/equipment-illustrations.py`: the one source of the equipment drawings. It writes the app drawables
   without text and the SVGs with Norwegian labels in `brand/illustrasjoner/utstyr/`, which OriGo's help pages
   fetch for the version OriGo pins. Change the drawing there and rerun it; never edit the generated files.
+- `showcase/`: `showcaseExamples`, the examples of the components, with the parameters worth trying read from
+  `ShowcaseScope` (`text`, `toggle`, `choice`). `ShowcaseTest` in `showcase/test@jvm` renders them with the
+  defaults for the page. Not published.
+- `playground/`: a Compose wasm app that shows each example live, with brand, theme, width and its parameters as
+  controls. The page puts it under `lekeplass/`. Not published.
 - `brand/`: the profile outside code. `tokens.json` and `README.md` describe the same colours as `Brand.kt` and
   `Color.kt`: change one, change the other in the same commit.
 - `site/` and `scripts/build-site.py`: the web page on GitHub Pages. It holds no content of its own: colours, type,
   spacing and radii come from `tokens.json`, the text from `brand/README.md` (each `## ` section on its page), the
   logos and photo from `brand/`, the icons from the paths and KDoc in `OrigoIcons.kt` (grouped by `ICON_GROUPS` in
   `build-site.py`, with each `…Filled` beside its symbol), the components from the KDoc of the public `@Composable`
-  functions in `components/` and `web/`, and their pictures from `ShowcaseTest`, which renders `showcaseExamples`
-  (`design/test@jvm/.../ui/showcase/`) in every brand and theme. So a change there shows on the page under `next/` after
-  the next push to `main` and in its root with the next release, and the page is fixed in those sources, not in
-  `site/`. CI builds it; render it (see `README.md`)
-  after a visual change.
+  functions in `components/` and `web/`, their pictures from `ShowcaseTest`, which renders `showcaseExamples` in
+  every brand and theme, and the playground from `playground/`. So a change there shows on the page under `next/`
+  after the next push to `main` and in its root with the next release, and the page is fixed in those sources, not
+  in `site/`. CI builds it; render it (see `README.md`) after a visual change.
 
 Nothing here may know about races, persons, clubs, Eventor, Supabase or any app's data. A component that needs a
 domain type belongs in the app. Drawings are the one kind of thing that may *show* the sport (a course, a chip, a
@@ -45,7 +49,8 @@ keep them.
   or filled, icons and pictures, subtitle and `AccentCardAction`s are parameters), `OptionSelector`,
   `ExpandableFab`, `ListDetailLayout`, `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`), `EnvironmentBanner` and the breakpoints
   `TwoPaneMinWidth` (600 dp) and `SideBySideFiltersMinWidth` (900 dp). Do not hand-roll a segmented button row or
-  tab row; `OptionSelector` is the one. A component apps share gets an example in `showcaseExamples`.
+  tab row; `OptionSelector` is the one. A component apps share gets an example in `showcaseExamples`, with
+  what is worth trying (texts, switches, styles) read from `ShowcaseScope` so the playground can change it.
 - **Theme colours, never literals.** Use `MaterialTheme.colorScheme.*` and the helpers in `Color.kt`
   (`primaryColor()`, `backgroundOrange()`, `errorRed()`, `successColor()`, …). They follow `LocalOriGoDarkTheme` and
   `LocalOriBrand`, so a component never branches on the theme or the brand itself.
@@ -93,7 +98,13 @@ LANG=C.UTF-8 ./kotlin test -p jvm
 ./kotlin task :design:compileIosSimulatorArm64Debug
 ```
 
-CI also runs the Android tests. A green compile does not verify a visual change: render it and show it.
+```bash
+./kotlin build -m playground
+```
+
+CI also runs the Android tests. A green compile does not verify a visual change: render it and show it. Nor does it
+show that the playground loads: wasm that compiles can still be refused by the browser (a generic `@Composable`
+function on an interface did that), so open it after changing `showcase/` or `playground/`.
 
 ## Versions and commits
 

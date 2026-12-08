@@ -63,7 +63,7 @@ jobs:
       - uses: actions/cache/restore@v5
         with:
           path: ~/.cache/JetBrains/Kotlin
-          key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', 'design/module.yaml') }}
+          key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', '*/module.yaml') }}
           restore-keys: ${{ runner.os }}-toolchain-
 
       - name: Prefetch toolchain JDK
@@ -107,7 +107,7 @@ jobs:
       - uses: actions/cache/restore@v5
         with:
           path: ~/.cache/JetBrains/Kotlin
-          key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', 'design/module.yaml') }}
+          key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', '*/module.yaml') }}
           restore-keys: ${{ runner.os }}-toolchain-
 
       - name: Prefetch toolchain JDK
@@ -115,8 +115,10 @@ jobs:
 
       - name: Build the site from main
         run: |
-          ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
-          python3 scripts/build-site.py "$RUNNER_TEMP/next" --examples "$RUNNER_TEMP/eksempler"
+          ./kotlin test -m showcase -p jvm "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
+          ./kotlin build -m playground -v release
+          cp -R build/tasks/_playground_buildWasmJsAppWasmJsRelease "$RUNNER_TEMP/playground"
+          python3 scripts/build-site.py "$RUNNER_TEMP/next" --examples "$RUNNER_TEMP/eksempler" --playground "$RUNNER_TEMP/playground"
 
       - name: Put main on gh-pages under next/
         run: scripts/pages-branch.sh put "$RUNNER_TEMP/next" next
@@ -135,17 +137,25 @@ jobs:
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
+          extra=(--ref "$TAG")
           if [ "$(git rev-parse "$TAG^{commit}")" = "$(git rev-parse HEAD)" ]; then
             src=$PWD examples=$RUNNER_TEMP/eksempler
+            extra+=(--playground "$RUNNER_TEMP/playground")
           else
             src=$RUNNER_TEMP/release-src examples=$RUNNER_TEMP/eksempler-release
             git worktree add --detach "$src" "$TAG"
-            (cd "$src" && ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$examples")
+            cd "$src"
+            # Tagger fra før playgrounden fantes, har eksemplene i design og ingen playground.
+            if [ -d playground ]; then
+              ./kotlin test -m showcase -p jvm "--jvm-args=-Dorigo.showcase.dir=$examples"
+              ./kotlin build -m playground -v release
+              extra+=(--playground "$src/build/tasks/_playground_buildWasmJsAppWasmJsRelease")
+            else
+              ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$examples"
+            fi
+            cd - > /dev/null
           fi
-          # Tagger fra før --ref fantes, lenker til main.
-          ref=()
-          if grep -q -- '"--ref"' "$src/scripts/build-site.py"; then ref=(--ref "$TAG"); fi
-          python3 "$src/scripts/build-site.py" "$RUNNER_TEMP/release" --examples "$examples" "${ref[@]}"
+          python3 "$src/scripts/build-site.py" "$RUNNER_TEMP/release" --examples "$examples" "${extra[@]}"
 
       - name: Put the release on gh-pages
         if: steps.release.outputs.tag != ''

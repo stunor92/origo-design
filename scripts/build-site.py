@@ -9,6 +9,8 @@ Siden lages fra kildene som allerede står i repoet, så den aldri forteller noe
   - ikonene fra stiene og KDoc-en i OrigoIcons.kt,
   - komponentene fra de offentlige @Composable-funksjonene og KDoc-en deres,
   - eksemplene på komponentene fra bildene ShowcaseTest tegner (valgfritt, med --examples),
+  - playgrounden, der eksemplene kan prøves live (valgfritt, med --playground: mappa
+    `./kotlin build -m playground -v release` bygger, som legges under lekeplass/),
   - versjonen fra design/module.yaml.
 
 Lenkene til kilden peker på --ref (main som standard; en release bygges med taggen sin).
@@ -18,6 +20,8 @@ Bare standardbiblioteket.
     scripts/build-site.py /tmp/origo-design-site
     scripts/build-site.py /tmp/origo-design-site --examples /tmp/eksempler
     scripts/build-site.py /tmp/origo-design-site --examples /tmp/eksempler --ref 0.15.0
+    scripts/build-site.py /tmp/origo-design-site --examples /tmp/eksempler \
+        --playground build/tasks/_playground_buildWasmJsAppWasmJsRelease
 """
 import argparse
 import html
@@ -45,6 +49,8 @@ REPO_URL = "https://github.com/stunor92/origo-design"
 PAGES_URL = "https://stunor92.github.io/origo-design/"
 # Git-refen lenkene til kilden peker på; settes med --ref.
 REF = "main"
+# Om siden har playgrounden (--playground), så eksemplene lenker dit.
+PLAYGROUND = False
 
 
 def blob_url(path: str = "") -> str:
@@ -473,7 +479,10 @@ def example_figure(example: dict) -> str:
         f'width="{example["width"]}" alt="" loading="lazy">'
         for site_brand, file_brand in EXAMPLE_BRANDS.items() for theme in ("light", "dark")
     )
-    caption = f'<figcaption>{esc(example["title"])}</figcaption>' if example.get("title") else ""
+    title = esc(example["title"]) if example.get("title") else ""
+    # Id-en er den samme i playgrounden: komponenten og nummeret blant eksemplene på den.
+    live = f'<a class="try" href="lekeplass/#{esc(example["file"])}">Prøv live</a>' if PLAYGROUND else ""
+    caption = f"<figcaption>{title}{live}</figcaption>" if title or live else ""
     return f'<figure class="example" style="--example-width:{example["width"]}px">{imgs}{caption}</figure>'
 
 
@@ -564,7 +573,7 @@ def brand_cards(descriptions: dict) -> str:
     return f'<div class="brand-grid">{"".join(cards)}</div>'
 
 
-def build(out: Path, examples_dir: Path | None = None) -> None:
+def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | None = None) -> None:
     tokens = json.loads((BRAND / "tokens.json").read_text(encoding="utf-8"))
     color_tokens = tokens["color"]["tokens"]
     intro, sections = readme_sections(BRAND / "README.md")
@@ -641,6 +650,7 @@ def build(out: Path, examples_dir: Path | None = None) -> None:
         .replace("{{ICON_DATA}}", icon_data)
         .replace("{{REPO_URL}}", REPO_URL)
         .replace("{{PAGES_URL}}", PAGES_URL)
+        .replace("{{PLAYGROUND_LINK}}", '<a href="lekeplass/">Playground</a>' if PLAYGROUND else "")
         .replace("{{ICONS_URL}}", blob_url(ICONS_KT.relative_to(ROOT).as_posix()))
     )
     leftover = re.findall(r"\{\{\w+\}\}", page)
@@ -665,6 +675,11 @@ def build(out: Path, examples_dir: Path | None = None) -> None:
             for e in shown:
                 for png in examples_dir.glob(f"{e['file']}-*.png"):
                     shutil.copy2(png, assets / "eksempler" / png.name)
+    playground = out / "lekeplass"
+    if playground.exists():
+        shutil.rmtree(playground)
+    if playground_dir is not None:
+        shutil.copytree(playground_dir, playground)
     (out / "index.html").write_text(page, encoding="utf-8")
     count = sum(len(v) for v in examples.values())
     print(
@@ -678,10 +693,15 @@ def main() -> None:
     parser.add_argument("out", type=Path, help="mappa siden skrives til, gjerne den Pages serverer")
     parser.add_argument("--examples", type=Path, help="mappa ShowcaseTest skrev eksemplene til (origo.showcase.dir)")
     parser.add_argument("--ref", default="main", help="git-refen lenkene til kilden peker på, f.eks. taggen til en release")
+    parser.add_argument("--playground", type=Path, help="mappa `./kotlin build -m playground -v release` bygde playgrounden til")
     args = parser.parse_args()
-    global REF
+    global REF, PLAYGROUND
     REF = args.ref
-    build(args.out, args.examples)
+    if args.playground is not None:
+        if not (args.playground / "index.html").exists():
+            raise SystemExit(f"Fant ingen playground i {args.playground}. Bygg den med ./kotlin build -m playground -v release.")
+        PLAYGROUND = True
+    build(args.out, args.examples, args.playground)
 
 
 if __name__ == "__main__":
