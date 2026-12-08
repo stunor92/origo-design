@@ -1,0 +1,205 @@
+package no.stunor.origo.ui.components.form
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import no.stunor.origo.ui.components.AdaptiveFormContainer
+import no.stunor.origo.ui.components.PlatformBackHandler
+import no.stunor.origo.ui.components.PlatformSearchBar
+import org.jetbrains.compose.resources.stringResource
+import origo.design.generated.resources.Res
+import origo.design.generated.resources.search_choose_another
+
+/** Testtag på søkefeltet i første steg av [TwoStepSearchSheet], der gruppen søkes opp. */
+const val TWO_STEP_GROUP_SEARCH_TAG = "two-step-group-search"
+
+/** Testtag på søkefeltet i andre steg av [TwoStepSearchSheet], blant radene i den valgte gruppen. */
+const val TWO_STEP_ITEM_SEARCH_TAG = "two-step-item-search"
+
+/** Testtag på den valgte gruppen i andre steg av [TwoStepSearchSheet]. */
+const val TWO_STEP_CHOSEN_GROUP_TAG = "two-step-chosen-group"
+
+/**
+ * Én seksjon med treff i første steg av [TwoStepSearchSheet]: en overskrift (eller ingen) over et søk.
+ * Flere seksjoner gir for eksempel «Samme region» over «Alle klubber». En seksjon med
+ * [SearchState.Idle], eller som svarte tomt mens en annen seksjon har treff, tegnes ikke.
+ */
+data class SearchSection<out T>(val header: String?, val state: SearchState<T>)
+
+/**
+ * Velg noe i to steg i et ark: først gruppen, så det som skal velges blant gruppens rader. Klubben
+ * først og så personen blant medlemmene, når en løper meldes på eller en person får tilgang.
+ * Komponenten vet ikke hva gruppene og radene er: appen gir treffene for hvert søk og tegner radene.
+ * Hvor treffene kommer fra (ett løp, alle Eventor-ene), avgjør appen i [groupSections] og [itemState].
+ *
+ * Arket er en dialog på bred skjerm og et ark nederfra ellers ([AdaptiveFormContainer] med [wide]).
+ * Første steg er søket alene øverst ([PlatformSearchBar]) og [groupSections] under, med [groupExtra]
+ * nederst (for eksempel «Klubbløs»). I andre steg står den valgte gruppen der søket sto, med søket
+ * blant radene i samme kort ([FormChosenRow], [FormSearchField], [FormSearchResults]), og
+ * [itemExtra] under kortet (for eksempel «Ikke i lista?»). ✕ på gruppen, eller tilbake, gir første
+ * steg igjen. Søkefeltet får fokus når et steg åpnes, så man kan skrive med en gang.
+ *
+ * [groupSections] og [itemState] kalles i komposisjonen med det som står i søket, så de kan hente
+ * asynkront (`LaunchedEffect`, `collectAsState`) og si [SearchState.Searching] mens svaret står igjen.
+ * [groupRow] og [itemRow] tegner ett treff, typisk en [FormSearchHitRow] med `onClick = select`;
+ * en rad som ikke kan velges (alt påmeldt) sender `null`. [chosenGroup] er innholdet i raden med den
+ * valgte gruppen. [onSelect] får gruppen og raden som ble valgt; arket lukker seg ikke selv.
+ * [initialGroup] og [initialQuery] åpner rett på andre steg, for den som kommer tilbake.
+ */
+@Composable
+fun <G, I> TwoStepSearchSheet(
+    title: String,
+    wide: Boolean,
+    onDismiss: () -> Unit,
+    groupPlaceholder: String,
+    groupSections: @Composable (query: String) -> List<SearchSection<G>>,
+    groupRow: @Composable (group: G, divider: Boolean, select: () -> Unit) -> Unit,
+    chosenGroup: @Composable RowScope.(group: G) -> Unit,
+    itemPlaceholder: (group: G) -> String,
+    itemState: @Composable (group: G, query: String) -> SearchState<I>,
+    itemRow: @Composable (item: I, divider: Boolean, select: () -> Unit) -> Unit,
+    onSelect: (group: G, item: I) -> Unit,
+    chosenGroupLeading: (@Composable (group: G) -> Unit)? = null,
+    clearGroupLabel: String = stringResource(Res.string.search_choose_another),
+    initialGroup: G? = null,
+    initialQuery: String = "",
+    groupExtra: (@Composable ColumnScope.() -> Unit)? = null,
+    itemExtra: (@Composable ColumnScope.(group: G) -> Unit)? = null,
+) {
+    AdaptiveFormContainer(
+        wide = wide,
+        onDismiss = onDismiss,
+        // Søket står fast øverst; treffene ruller under det.
+        scrollContent = false,
+        title = { Text(title, style = MaterialTheme.typography.titleMedium) },
+    ) {
+        TwoStepSearchContent(
+            groupPlaceholder = groupPlaceholder,
+            groupSections = groupSections,
+            groupRow = groupRow,
+            chosenGroup = chosenGroup,
+            itemPlaceholder = itemPlaceholder,
+            itemState = itemState,
+            itemRow = itemRow,
+            onSelect = onSelect,
+            chosenGroupLeading = chosenGroupLeading,
+            clearGroupLabel = clearGroupLabel,
+            initialGroup = initialGroup,
+            initialQuery = initialQuery,
+            groupExtra = groupExtra,
+            itemExtra = itemExtra,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+/** Innholdet i [TwoStepSearchSheet], uten arket rundt. Egen funksjon så eksemplene kan tegne det. */
+@Composable
+internal fun <G, I> TwoStepSearchContent(
+    groupPlaceholder: String,
+    groupSections: @Composable (query: String) -> List<SearchSection<G>>,
+    groupRow: @Composable (group: G, divider: Boolean, select: () -> Unit) -> Unit,
+    chosenGroup: @Composable RowScope.(group: G) -> Unit,
+    itemPlaceholder: (group: G) -> String,
+    itemState: @Composable (group: G, query: String) -> SearchState<I>,
+    itemRow: @Composable (item: I, divider: Boolean, select: () -> Unit) -> Unit,
+    onSelect: (group: G, item: I) -> Unit,
+    chosenGroupLeading: (@Composable (group: G) -> Unit)?,
+    clearGroupLabel: String,
+    initialGroup: G?,
+    initialQuery: String,
+    groupExtra: (@Composable ColumnScope.() -> Unit)?,
+    itemExtra: (@Composable ColumnScope.(group: G) -> Unit)?,
+    modifier: Modifier = Modifier,
+    autoFocus: Boolean = true,
+) {
+    // Boksen rundt gruppen skiller «ingen valgt» fra en gruppe som selv er null.
+    var chosen by remember { mutableStateOf<Chosen<G>?>(initialGroup?.let { Chosen(it) }) }
+    var groupQuery by remember { mutableStateOf("") }
+    var itemQuery by remember { mutableStateOf(initialQuery) }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(chosen != null) {
+        // Feltet er nettopp komponert; et felt som ikke kan få fokus (ingen vindu ennå) er ikke en feil.
+        if (autoFocus) runCatching { focus.requestFocus() }
+    }
+    PlatformBackHandler(enabled = chosen != null) {
+        chosen = null
+        itemQuery = ""
+    }
+
+    val group = chosen
+    Column(modifier = modifier.fillMaxWidth()) {
+        if (group == null) {
+            PlatformSearchBar(
+                query = groupQuery,
+                onQueryChange = { groupQuery = it },
+                placeholder = groupPlaceholder,
+                modifier = Modifier
+                    .padding(horizontal = 16.dp, vertical = 4.dp)
+                    .focusRequester(focus)
+                    .testTag(TWO_STEP_GROUP_SEARCH_TAG),
+            )
+            Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+                val sections = groupSections(groupQuery)
+                val anyHits = sections.any { (it.state as? SearchState.Found)?.hits?.isNotEmpty() == true }
+                sections.forEach { section ->
+                    val state = section.state
+                    val empty = state is SearchState.Found && state.hits.isEmpty()
+                    // «Ingen treff» én gang, ikke under hver overskrift, og bare når ingen seksjon har noe.
+                    if (state == SearchState.Idle || (empty && anyHits)) return@forEach
+                    FormSection(header = section.header) {
+                        FormSearchResults(state) { hit, divider -> groupRow(hit, divider) { chosen = Chosen(hit) } }
+                    }
+                }
+                groupExtra?.invoke(this)
+            }
+        } else {
+            Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+                val state = itemState(group.value, itemQuery)
+                FormSection {
+                    FormChosenRow(
+                        onClear = {
+                            chosen = null
+                            itemQuery = ""
+                        },
+                        clearLabel = clearGroupLabel,
+                        leading = if (chosenGroupLeading != null) {
+                            { chosenGroupLeading(group.value) }
+                        } else {
+                            null
+                        },
+                        modifier = Modifier.testTag(TWO_STEP_CHOSEN_GROUP_TAG),
+                    ) { chosenGroup(group.value) }
+                    FormSearchField(
+                        query = itemQuery,
+                        onQueryChange = { itemQuery = it },
+                        placeholder = itemPlaceholder(group.value),
+                        divider = state != SearchState.Idle,
+                        modifier = Modifier.focusRequester(focus).testTag(TWO_STEP_ITEM_SEARCH_TAG),
+                    )
+                    FormSearchResults(state) { item, divider -> itemRow(item, divider) { onSelect(group.value, item) } }
+                }
+                itemExtra?.invoke(this, group.value)
+            }
+        }
+    }
+}
+
+private class Chosen<G>(val value: G)

@@ -52,6 +52,10 @@ import no.stunor.origo.ui.components.BackTextButton
 import no.stunor.origo.ui.components.ListPrimaryText
 import no.stunor.origo.ui.components.ListSecondaryText
 import no.stunor.origo.ui.components.MultiPickerList
+import no.stunor.origo.ui.components.PlatformSearchBar
+import no.stunor.origo.ui.components.form.searchState
+import no.stunor.origo.ui.components.form.SearchSection
+import no.stunor.origo.ui.components.form.TwoStepSearchContent
 import no.stunor.origo.ui.components.form.FormChosenRow
 import no.stunor.origo.ui.components.form.FormRow
 import no.stunor.origo.ui.components.form.FormSearchField
@@ -162,6 +166,15 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
+    ShowcaseExample("FormSearchField", "Tomt søk", width = 420) {
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = "Gi tilgang", footer = "Bare medlemmer i klubben kan få en rolle for hele klubben.") {
+                FormSearchField(query = "", onQueryChange = {}, placeholder = "Søk på navn", divider = true)
+                FormValueRow(label = "Rolle", value = "Karttegner")
+                FormActionRow(text = "Gi tilgang", divider = false, onClick = {})
+            }
+        }
+    },
     ShowcaseExample("FormSearchResults", "Søker, ingen treff og kuttet liste", width = 420) {
         val clubs = listOf("Ås IL", "Asker SK", "Aurskog OL")
         Column(Modifier.padding(bottom = 16.dp)) {
@@ -193,11 +206,38 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
-    ShowcaseExample("FormChosenRow", width = 420) {
+    ShowcaseExample("FormChosenRow", "Valgt klubb, søk blant medlemmene", width = 420) {
+        val members = listOf("Kari Nordmann" to "1984", "Ola Nordmann" to "1979")
         Column(Modifier.padding(bottom = 16.dp)) {
-            FormSection(header = "Klubb") {
-                FormChosenRow(onClear = {}, divider = false, leading = { InitialsAvatar("Ås IL", size = 28.dp) }) {
+            FormSection(header = "Ny løper") {
+                FormChosenRow(onClear = {}, leading = { InitialsAvatar("Ås IL", size = 28.dp) }) {
                     ListPrimaryText("Ås IL")
+                }
+                FormSearchField(query = "nord", onQueryChange = {}, placeholder = "Søk blant medlemmene")
+                FormSearchResults(SearchState.Found(members)) { (name, born), divider ->
+                    FormSearchHitRow(onClick = {}, divider = divider) {
+                        Column {
+                            ListPrimaryText(name)
+                            ListSecondaryText(born)
+                        }
+                    }
+                }
+            }
+        }
+    },
+    ShowcaseExample("TwoStepSearchSheet", "Første steg: klubben", width = 420) {
+        ExampleTwoStepSearch(start = null)
+    },
+    ShowcaseExample("TwoStepSearchSheet", "Andre steg: personen i klubben", width = 420) {
+        ExampleTwoStepSearch(start = "Ås IL")
+    },
+    ShowcaseExample("PlatformSearchBar", "Alene over en liste", width = 420) {
+        val clubs = listOf("Ås IL", "Asker SK", "Aurskog OL")
+        Column(Modifier.padding(16.dp)) {
+            PlatformSearchBar(query = "", onQueryChange = {}, placeholder = "Hvilken klubb?")
+            FormSection(header = "Samme region", horizontalPadding = 0.dp) {
+                clubs.forEachIndexed { index, club ->
+                    FormRow(onClick = {}, showChevron = true, divider = index < clubs.lastIndex) { ListPrimaryText(club) }
                 }
             }
         }
@@ -425,5 +465,54 @@ private fun ExamplePill() {
             Text("Ås IL", style = MaterialTheme.typography.labelLarge)
             Text("Kari Nordmann", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+    }
+}
+
+/** Innholdet i [TwoStepSearchSheet] uten arket, som det står i arket: klubben først, så personen. */
+@Composable
+private fun ExampleTwoStepSearch(start: String?) {
+    val region = listOf("Ås IL", "Asker SK", "Aurskog OL")
+    val all = listOf("Bergens TF", "Fana IL", "Gneist, IL")
+    val members = mapOf("Ås IL" to listOf("Kari Nordmann" to "1984", "Ola Nordmann" to "1979", "Per Nordby" to "2011"))
+    Column(Modifier.padding(top = 8.dp)) {
+        TwoStepSearchContent<String, Pair<String, String>>(
+            groupPlaceholder = "Hvilken klubb?",
+            groupSections = { query ->
+                listOf(
+                    SearchSection("Samme region", searchState(query, region.filter { it.contains(query, ignoreCase = true) }, minLength = 0)),
+                    SearchSection("Alle klubber", searchState(query, all.filter { it.contains(query, ignoreCase = true) }, minLength = 0)),
+                )
+            },
+            groupRow = { club, divider, select ->
+                FormSearchHitRow(onClick = select, divider = divider, leading = { InitialsAvatar(club, size = 28.dp, maxInitials = 1) }) {
+                    ListPrimaryText(club)
+                }
+            },
+            chosenGroup = { club -> ListPrimaryText(club) },
+            chosenGroupLeading = { club -> InitialsAvatar(club, size = 28.dp, maxInitials = 1) },
+            itemPlaceholder = { club -> "Søk blant medlemmene i $club" },
+            itemState = { club, query ->
+                searchState(query, members[club].orEmpty().filter { it.first.contains(query, ignoreCase = true) }, minLength = 0)
+            },
+            itemRow = { (name, born), divider, select ->
+                FormSearchHitRow(onClick = select, divider = divider) {
+                    Column {
+                        ListPrimaryText(name)
+                        ListSecondaryText(born)
+                    }
+                }
+            },
+            onSelect = { _, _ -> },
+            clearGroupLabel = "Velg en annen klubb",
+            initialGroup = start,
+            initialQuery = "",
+            groupExtra = null,
+            itemExtra = {
+                Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    AppOutlinedButton(onClick = {}) { Text("Ikke i lista? Registrer manuelt") }
+                }
+            },
+            autoFocus = false,
+        )
     }
 }
