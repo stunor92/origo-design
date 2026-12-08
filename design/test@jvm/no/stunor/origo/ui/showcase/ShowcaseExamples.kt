@@ -288,12 +288,12 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
             AccentCard(
                 color = enturBackgroundColor(),
-                title = "Reis kollektivt",
+                title = "Reis kollektivt til løpet",
                 icons = listOf(OrigoIcons.Bus, OrigoIcons.Tram, OrigoIcons.Boat).map { AccentCardIcon.Symbol(it) },
                 style = AccentCardStyle.Filled,
                 onColor = enturForegroundColor(),
                 iconHalo = false,
-                actions = listOf(AccentCardAction("Finn reise", OrigoIcons.Bus, onClick = {}, prominent = true)),
+                actions = listOf(AccentCardAction("Finn reise i Entur", OrigoIcons.Bus, onClick = {}, prominent = true)),
             )
         }
     },
