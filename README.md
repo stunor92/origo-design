@@ -105,7 +105,7 @@ Every push to `main` also builds the web page from `main` and deploys it to GitH
 workflow by hand (`workflow_dispatch`). Each pull request from this repository gets a preview of the page, component
 pictures included, at `https://stunor92.github.io/origo-design/pr-preview/pr-<number>/`: when CI has built it,
 [`pages-preview.yml`](.github/workflows/pages-preview.yml) puts it there and comments the link on the pull request,
-and it is removed when the pull request closes. Both live on the `gh-pages` branch, which
+and `release.yml` removes it the next time it builds `main` after the pull request closes. Both live on the `gh-pages` branch, which
 [`scripts/pages-branch.sh`](scripts/pages-branch.sh) keeps to one commit and
 [`pages-deploy.yml`](.github/workflows/pages-deploy.yml) deploys. No binaries live in the history of `main`. To look at the page locally:
 

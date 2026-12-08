@@ -7,6 +7,9 @@
 #   scripts/pages-branch.sh put <mappe> <undermappe>    mappa blir undermappa
 #   scripts/pages-branch.sh remove <undermappe>
 #
+# Med OPEN_PRS satt (numrene til de åpne pull requestene, skilt med mellomrom) fjernes også
+# forhåndsvisningene til pull requester som er lukket. release.yml gjør det hver gang main bygges.
+#
 # Branchen holdes på én commit, som byttes ut hver gang: bildene i hver forhåndsvisning ville ellers
 # blitt liggende i historikken for alltid. Workflowene som skriver, står i samme concurrency-gruppe
 # (gh-pages), så to skrivinger aldri overkjører hverandre. Skriver changed=true|false til
@@ -48,6 +51,16 @@ case "$cmd" in
     exit 2
     ;;
 esac
+if [ -n "${OPEN_PRS+set}" ]; then
+  for dir in "$work"/pr-preview/pr-*; do
+    [ -d "$dir" ] || continue
+    number=${dir##*/pr-}
+    case " $OPEN_PRS " in
+      *" $number "*) ;;
+      *) rm -rf "$dir" ;;
+    esac
+  done
+fi
 touch "$work/.nojekyll"
 
 git -C "$work" add -A

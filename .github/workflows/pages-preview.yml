@@ -72,7 +72,7 @@ jobs:
           owner=${GITHUB_REPOSITORY_OWNER,,}
           url="https://$owner.github.io/${GITHUB_REPOSITORY#*/}/pr-preview/pr-$PR/"
           marker='<!-- pages-preview -->'
-          body=$(printf '%s\n**Forhåndsvisning av nettsiden:** %s\n\nBygd fra %s, med bildene av komponentene. Fjernes når PR-en lukkes.\n' \
+          body=$(printf '%s\n**Forhåndsvisning av nettsiden:** %s\n\nBygd fra %s, med bildene av komponentene. Fjernes når main bygges etter at PR-en er lukket.\n' \
             "$marker" "$url" "${SHA:0:7}")
           id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
             --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")

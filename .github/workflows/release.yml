@@ -7,7 +7,7 @@ name: Release
 # Hver push til main (og kjøring for hånd) bygger nettsiden om designsystemet fra main, legger den i
 # roten av gh-pages-branchen og deployer branchen til GitHub Pages:
 # https://stunor92.github.io/origo-design/ — forhåndsvisningene av pull requests ligger på samme
-# branch (pages-preview.yml) og blir stående.
+# branch (pages-preview.yml), og de til pull requester som er lukket, fjernes samtidig.
 #
 # Repoets Pages-kilde må stå på «GitHub Actions».
 
@@ -89,6 +89,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      pull-requests: read
     concurrency:
       group: gh-pages
       cancel-in-progress: false
@@ -116,8 +117,14 @@ jobs:
       - name: Build site
         run: python3 scripts/build-site.py "$PAGES_DIR" --examples "$RUNNER_TEMP/eksempler"
 
+      # Forhåndsvisningene til pull requester som ikke lenger er åpne, fjernes i samme skriving.
       - name: Put the site on gh-pages
-        run: scripts/pages-branch.sh put "$PAGES_DIR"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OPEN_PRS=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '[.[].number] | join(" ")')
+          export OPEN_PRS
+          scripts/pages-branch.sh put "$PAGES_DIR"
 
   deploy-pages:
     needs: pages

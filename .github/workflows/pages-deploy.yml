@@ -1,8 +1,8 @@
 name: Pages deploy
 
 # Deployer det gh-pages-branchen har til GitHub Pages: nettsiden fra main i roten og
-# forhåndsvisningene av pull requests under pr-preview/. Kalles av release.yml, pages-preview.yml og
-# pages-preview-cleanup.yml når de har skrevet til branchen (scripts/pages-branch.sh). De kjører alle
+# forhåndsvisningene av pull requests under pr-preview/. Kalles av release.yml og pages-preview.yml
+# når de har skrevet til branchen (scripts/pages-branch.sh). De kjører begge
 # med main som ref, som er det miljøet github-pages tillater å deploye fra.
 
 on:
