@@ -261,14 +261,22 @@ fun FormTextRow(
     }
 }
 
-/** The clear affordance inside a focused [FormTextRow] — 32 x [FormRowMinHeight] of touch. */
+/**
+ * The clear affordance inside a field — 32 x [FormRowMinHeight] of touch. The same ✕ empties a focused
+ * [FormTextRow], a search ([FormSearchField], [no.stunor.origo.ui.components.PlatformSearchBar]) and a
+ * choice ([FormChosenRow]), so «empty this» looks the same wherever it is.
+ */
 @Composable
-private fun ClearFieldButton(onClick: () -> Unit) {
+internal fun ClearFieldButton(
+    onClick: () -> Unit,
+    contentDescription: String = stringResource(Res.string.form_clear_field),
+    testTag: String = FORM_CLEAR_FIELD_TAG,
+) {
     Box(
         modifier = Modifier
             .height(FormRowMinHeight)
             .width(32.dp)
-            .testTag(FORM_CLEAR_FIELD_TAG)
+            .testTag(testTag)
             // clickable gjør boksen fokuserbar. Uten dette tar et trykk fokus fra tekstfeltet
             // allerede på trykk-ned, knappen vises bare mens feltet har fokus, og den forsvinner
             // dermed ut av komposisjonen før trykket slippes: gestusen avbrytes og onClick skjer
@@ -279,7 +287,7 @@ private fun ClearFieldButton(onClick: () -> Unit) {
     ) {
         Icon(
             imageVector = OrigoIcons.Clear,
-            contentDescription = stringResource(Res.string.form_clear_field),
+            contentDescription = contentDescription,
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
             modifier = Modifier.size(18.dp),
         )

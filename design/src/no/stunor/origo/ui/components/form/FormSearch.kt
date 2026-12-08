@@ -1,20 +1,34 @@
 package no.stunor.origo.ui.components.form
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import no.stunor.origo.ui.components.AppBasicTextField
 import no.stunor.origo.ui.components.CompassSpinner
 import no.stunor.origo.ui.components.PlatformSearchBar
 import no.stunor.origo.ui.icons.OrigoIcons
@@ -31,6 +45,11 @@ import origo.design.generated.resources.search_searching
  * Delene er skilt fra hverandre fordi appene setter dem sammen ulikt — feltet og treffene i samme kort
  * når treffene står midt i et skjema, eller treffene i en egen seksjon under feltet — men tilstandene
  * (søker, feilet, ingen treff, for mange treff) tegnes alltid av [FormSearchResults], etter én regel.
+ *
+ * Søket er en rad, ikke en boks: forstørrelsesglasset står der en rad har bildet sitt, teksten der
+ * raden har sin, og ✕ er den samme som tømmer et skjemafelt. Treffene er vanlige rader under, og et
+ * valg står i søkets plass med samme ✕. Står søket alene over en liste, er det [PlatformSearchBar]:
+ * den samme raden i sitt eget kort.
  */
 
 /** Testtag på raden som sier at søket pågår. */
@@ -96,8 +115,11 @@ fun <T> searchState(
 }
 
 /**
- * Søkefeltet når det står inne i en [FormSection], over treffene i samme kort. Står feltet alene over
- * kortet, er det [PlatformSearchBar].
+ * Søkefeltet som en rad i en [FormSection], over treffene i samme kort. Står feltet alene over en
+ * liste, er det [PlatformSearchBar], som er den samme raden i sitt eget kort.
+ *
+ * [divider] er linja under feltet. Den står så snart det er skrevet noe, for da står treffene under
+ * i samme kort; står treffene i et eget kort, eller ingenting under feltet, sendes `false`.
  */
 @Composable
 fun FormSearchField(
@@ -105,14 +127,97 @@ fun FormSearchField(
     onQueryChange: (String) -> Unit,
     placeholder: String,
     modifier: Modifier = Modifier,
+    divider: Boolean = query.isNotEmpty(),
 ) {
-    PlatformSearchBar(
+    SearchFieldRow(
         query = query,
         onQueryChange = onQueryChange,
         placeholder = placeholder,
-        modifier = modifier.fillMaxWidth().padding(8.dp),
+        divider = divider,
+        modifier = modifier,
     )
 }
+
+/**
+ * Raden både [FormSearchField] og [PlatformSearchBar] tegner: glasset i rad-bildets plass, teksten
+ * venstrestilt der radteksten står, og [ClearFieldButton] når det står noe i feltet. Målene er
+ * [FormRow]s, men raden er tegnet av feltet selv: [modifier] havner på tekstfeltet, så en testtag
+ * kallstedet setter er feltet man skriver i, og et trykk hvor som helst på raden gir feltet fokus.
+ */
+@Composable
+internal fun SearchFieldRow(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    placeholder: String,
+    divider: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val focusManager = LocalFocusManager.current
+    val focusRequester = remember { FocusRequester() }
+    AppBasicTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        // Treffene kommer mens man skriver; søketasten legger bare bort tastaturet, så de synes.
+        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+        modifier = modifier
+            .fillMaxWidth()
+            .focusRequester(focusRequester),
+        decorationBox = { inner ->
+            Column {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = FormRowMinHeight)
+                        .padding(start = FormRowHorizontalPadding, end = FormRowHorizontalPadding - 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(FormRowSlotSpacing),
+                ) {
+                    Icon(
+                        imageVector = OrigoIcons.Search,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(SearchIconSize),
+                    )
+                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                        if (query.isEmpty()) {
+                            Text(
+                                text = placeholder,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        inner()
+                    }
+                    if (query.isNotEmpty()) {
+                        ClearFieldButton(
+                            onClick = {
+                                onQueryChange("")
+                                // Som iOS: et tømt søk er et nytt søk, så feltet beholder (eller får) fokus.
+                                focusRequester.requestFocus()
+                            },
+                        )
+                    }
+                }
+                if (divider) {
+                    // Rykket inn til teksten, som i [FormRow] med et bilde foran.
+                    HorizontalDivider(
+                        modifier = Modifier.padding(start = FormRowHorizontalPadding + SearchIconSize + FormRowSlotSpacing),
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                    )
+                }
+            }
+        },
+    )
+}
+
+/** Glasset i søkeraden, og snurren som står i samme plass mens svaret står igjen. */
+private val SearchIconSize = 20.dp
 
 /**
  * Treffene i et søk, som rader i den [FormSection] de står i: en snurr mens svaret står igjen, en
@@ -132,7 +237,9 @@ fun <T> FormSearchResults(
         SearchState.Idle -> Unit
         SearchState.Searching -> FormRow(
             divider = dividerAfter,
-            leading = { CompassSpinner(size = 16.dp) },
+            leading = {
+                Box(Modifier.size(SearchIconSize), contentAlignment = Alignment.Center) { CompassSpinner(size = 16.dp) }
+            },
             modifier = Modifier.testTag(FORM_SEARCH_SEARCHING_TAG),
         ) { SearchNote(stringResource(Res.string.search_searching)) }
         SearchState.Failed -> FormRow(
@@ -160,9 +267,9 @@ fun <T> FormSearchResults(
 }
 
 /**
- * Ett treff som kan velges. Bakgrunnen er tonet, så treffene skiller seg fra skjemaradene rundt dem
- * når de står i samme kort. Uten [onClick] er treffet med i lista uten å kunne velges (alt påmeldt,
- * alt lagt til), og raden mister chevronen.
+ * Ett treff som kan velges: en vanlig [FormRow] med chevron, så treffene ser ut som resten av kortet
+ * de står i. Uten [onClick] er treffet med i lista uten å kunne velges (alt påmeldt, alt lagt til),
+ * og raden mister chevronen.
  */
 @Composable
 fun FormSearchHitRow(
@@ -174,25 +281,23 @@ fun FormSearchHitRow(
     trailing: (@Composable () -> Unit)? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
-    // Tonen ligger rundt raden og skillelinja sammen: linja er rykket inn, og med tonen bare på raden
-    // skinte det hvite kortet gjennom under bildet foran.
-    Column(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
-        FormRow(
-            modifier = modifier,
-            onClick = onClick,
-            onClickLabel = onClickLabel,
-            showChevron = onClick != null,
-            divider = divider,
-            leading = leading,
-            trailing = trailing,
-            content = content,
-        )
-    }
+    FormRow(
+        modifier = modifier,
+        onClick = onClick,
+        onClickLabel = onClickLabel,
+        showChevron = onClick != null,
+        divider = divider,
+        leading = leading,
+        trailing = trailing,
+        content = content,
+    )
 }
 
 /**
  * Det som er valgt, i søkets plass: et trykk på raden eller på ✕ tar valget bort og gir søket tilbake.
- * [clearLabel] er hva skjermleseren sier at det gjør.
+ * ✕ er den samme som tømmer søkefeltet, for det er det den gjør. [clearLabel] er hva skjermleseren
+ * sier at det gjør. Står søket etter noe innenfor valget (medlemmene i den valgte klubben), hører
+ * [FormSearchField] hjemme i samme kort, rett under.
  */
 @Composable
 fun FormChosenRow(
@@ -209,15 +314,7 @@ fun FormChosenRow(
         onClickLabel = clearLabel,
         divider = divider,
         leading = leading,
-        trailing = {
-            IconButton(onClick = onClear, modifier = Modifier.size(32.dp).testTag(FORM_CHOSEN_CLEAR_TAG)) {
-                Icon(
-                    imageVector = OrigoIcons.Close,
-                    contentDescription = clearLabel,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-        },
+        trailing = { ClearFieldButton(onClick = onClear, contentDescription = clearLabel, testTag = FORM_CHOSEN_CLEAR_TAG) },
         content = content,
     )
 }

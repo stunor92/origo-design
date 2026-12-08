@@ -1,56 +1,44 @@
 package no.stunor.origo.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import no.stunor.origo.ui.icons.OrigoIcons
+import no.stunor.origo.ui.components.form.FormSearchField
+import no.stunor.origo.ui.components.form.FormSection
+import no.stunor.origo.ui.components.form.SearchFieldRow
+import no.stunor.origo.ui.components.form.SectionCornerRadius
 import org.jetbrains.compose.resources.stringResource
 import origo.design.generated.resources.Res
 import origo.design.generated.resources.search_name_or_club
 
+/**
+ * Et søk som står for seg selv over en liste eller seksjonene sine: den samme raden som
+ * [FormSearchField], i et eget kort med hjørnene og fargen til en [FormSection]. Så ser søket likt ut
+ * enten det står alene eller sammen med andre rader. Står søket på noe som allerede har kortfargen,
+ * gir [containerColor] det en annen.
+ */
 @Composable
 fun PlatformSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     placeholder: String = stringResource(Res.string.search_name_or_club),
+    containerColor: Color = MaterialTheme.colorScheme.surface,
 ) {
-    // Samme markørregel som skjemafeltene — se [AppBasicTextField].
-    val field = rememberEndCaretField(query, onQueryChange)
-    TextField(
-        value = field.value,
-        onValueChange = field::onValueChange,
-        placeholder = { Text(placeholder) },
-        leadingIcon = {
-            Icon(OrigoIcons.Search, contentDescription = null)
-        },
-        trailingIcon = if (query.isNotEmpty()) {
-            {
-                IconButton(onClick = { onQueryChange("") }) {
-                    Icon(OrigoIcons.Close, contentDescription = "Clear")
-                }
-            }
-        } else null,
-        singleLine = true,
-        keyboardOptions = KeyboardOptions.Default.withNativeTextInput(),
-        shape = RoundedCornerShape(10.dp),
-        colors = TextFieldDefaults.colors(
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-            disabledIndicatorColor = Color.Transparent,
-            focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-        ),
-        modifier = modifier.fillMaxWidth().then(field.modifier),
+    SearchFieldRow(
+        query = query,
+        onQueryChange = onQueryChange,
+        placeholder = placeholder,
+        divider = false,
+        // Kallstedets modifier først: marg og testtag hører til feltet, kortet ligger innenfor margen.
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(SectionCornerRadius))
+            .background(containerColor),
     )
 }

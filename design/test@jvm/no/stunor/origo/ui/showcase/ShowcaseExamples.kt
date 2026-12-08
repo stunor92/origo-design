@@ -52,6 +52,7 @@ import no.stunor.origo.ui.components.BackTextButton
 import no.stunor.origo.ui.components.ListPrimaryText
 import no.stunor.origo.ui.components.ListSecondaryText
 import no.stunor.origo.ui.components.MultiPickerList
+import no.stunor.origo.ui.components.PlatformSearchBar
 import no.stunor.origo.ui.components.form.FormChosenRow
 import no.stunor.origo.ui.components.form.FormRow
 import no.stunor.origo.ui.components.form.FormSearchField
@@ -162,6 +163,15 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
+    ShowcaseExample("FormSearchField", "Tomt søk", width = 420) {
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = "Gi tilgang", footer = "Bare medlemmer i klubben kan få en rolle for hele klubben.") {
+                FormSearchField(query = "", onQueryChange = {}, placeholder = "Søk på navn", divider = true)
+                FormValueRow(label = "Rolle", value = "Karttegner")
+                FormActionRow(text = "Gi tilgang", divider = false, onClick = {})
+            }
+        }
+    },
     ShowcaseExample("FormSearchResults", "Søker, ingen treff og kuttet liste", width = 420) {
         val clubs = listOf("Ås IL", "Asker SK", "Aurskog OL")
         Column(Modifier.padding(bottom = 16.dp)) {
@@ -193,11 +203,32 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
-    ShowcaseExample("FormChosenRow", width = 420) {
+    ShowcaseExample("FormChosenRow", "Valgt klubb, søk blant medlemmene", width = 420) {
+        val members = listOf("Kari Nordmann" to "1984", "Ola Nordmann" to "1979")
         Column(Modifier.padding(bottom = 16.dp)) {
-            FormSection(header = "Klubb") {
-                FormChosenRow(onClear = {}, divider = false, leading = { InitialsAvatar("Ås IL", size = 28.dp) }) {
+            FormSection(header = "Ny løper") {
+                FormChosenRow(onClear = {}, leading = { InitialsAvatar("Ås IL", size = 28.dp) }) {
                     ListPrimaryText("Ås IL")
+                }
+                FormSearchField(query = "nord", onQueryChange = {}, placeholder = "Søk blant medlemmene")
+                FormSearchResults(SearchState.Found(members)) { (name, born), divider ->
+                    FormSearchHitRow(onClick = {}, divider = divider) {
+                        Column {
+                            ListPrimaryText(name)
+                            ListSecondaryText(born)
+                        }
+                    }
+                }
+            }
+        }
+    },
+    ShowcaseExample("PlatformSearchBar", "Alene over en liste", width = 420) {
+        val clubs = listOf("Ås IL", "Asker SK", "Aurskog OL")
+        Column(Modifier.padding(16.dp)) {
+            PlatformSearchBar(query = "", onQueryChange = {}, placeholder = "Hvilken klubb?")
+            FormSection(header = "Samme region", horizontalPadding = 0.dp) {
+                clubs.forEachIndexed { index, club ->
+                    FormRow(onClick = {}, showChevron = true, divider = index < clubs.lastIndex) { ListPrimaryText(club) }
                 }
             }
         }
