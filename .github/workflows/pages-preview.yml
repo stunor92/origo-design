@@ -1,8 +1,8 @@
 name: Pages preview
 
 # Når CI er ferdig med en pull request, legges nettsiden den bygde (artefaktet «nettside», med bildene
-# av komponentene) på gh-pages under pr-preview/pr-<nummer>/, Pages deployes, og PR-en får en
-# kommentar med lenken. Kjører fra main (workflow_run), så den kjører ingen kode fra PR-en: den
+# av komponentene) på gh-pages under pr-preview/pr-<nummer>/, og PR-en får en kommentar med lenken.
+# GitHub Pages bygger branchen av seg selv etter pushen, så siden er ute et minutt eller to senere. Kjører fra main (workflow_run), så den kjører ingen kode fra PR-en: den
 # kopierer bare de ferdige filene. Pull requests fra en fork får ingen forhåndsvisning.
 
 on:
@@ -48,17 +48,9 @@ jobs:
         if: steps.download.outcome == 'success'
         run: scripts/pages-branch.sh put "$RUNNER_TEMP/nettside" "pr-preview/pr-$PR"
 
-  deploy:
+  comment:
     needs: publish
     if: needs.publish.outputs.changed == 'true'
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages-deploy.yml
-
-  comment:
-    needs: deploy
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write

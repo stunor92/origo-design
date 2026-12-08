@@ -1,4 +1,4 @@
-// Merkevare- og temabryteren, menyen på smal skjerm, aktiv lenke i menyen, kopiering og ikonsøket.
+// Merkevare- og temabryteren, versjonsvelgeren, menyen på smal skjerm, aktiv lenke i menyen, kopiering og ikonsøket.
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -92,6 +92,37 @@
     if (!ticking) { ticking = true; requestAnimationFrame(markActive); }
   }, { passive: true });
   markActive();
+
+  // ---------------------------------------------------------------- versjon
+
+  // På GitHub Pages ligger siste release i roten, main under next/, forrige major under v/<versjon>/
+  // og forhåndsvisningene under pr-preview/pr-<nummer>/; versions.json i roten sier hvilke som finnes
+  // (scripts/pages-branch.sh). Uten den, som når siden vises lokalt, står bare versjonsnummeret.
+  (function () {
+    var m = location.pathname.match(/^(.*?\/)(next\/|v\/[^\/]+\/|pr-preview\/[^\/]+\/)?[^\/]*$/);
+    var label = document.querySelector(".version");
+    if (!m || !label || !window.fetch) return;
+    var base = m[1], here = m[2] || "";
+    fetch(base + "versions.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) {
+        if (!v || !v.release) return;
+        var options = [["", "v" + v.release], ["next/", "Neste (main)"]];
+        if (v.previous) options.push(["v/" + v.previous + "/", "v" + v.previous]);
+        var preview = here.match(/^pr-preview\/pr-(\d+)\/$/);
+        if (preview) options.push([here, "PR " + preview[1]]);
+        var select = document.createElement("select");
+        select.className = "version";
+        select.setAttribute("aria-label", "Versjon av biblioteket");
+        options.forEach(function (o) {
+          var option = new Option(o[1], o[0], false, o[0] === here);
+          select.add(option);
+        });
+        select.addEventListener("change", function () { location.href = base + select.value + location.hash; });
+        label.replaceWith(select);
+      })
+      .catch(function () {});
+  })();
 
   // ---------------------------------------------------------------- ikoner
 

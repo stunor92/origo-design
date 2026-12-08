@@ -26,8 +26,9 @@ version, so every change here is a change to their look. Read this file before c
   logos and photo from `brand/`, the icons from the paths and KDoc in `OrigoIcons.kt` (grouped by `ICON_GROUPS` in
   `build-site.py`, with each `…Filled` beside its symbol), the components from the KDoc of the public `@Composable`
   functions in `components/` and `web/`, and their pictures from `ShowcaseTest`, which renders `showcaseExamples`
-  (`design/test@jvm/.../ui/showcase/`) in every brand and theme. So a change there shows on the page after the next
-  push to `main`, and the page is fixed in those sources, not in `site/`. CI builds it; render it (see `README.md`)
+  (`design/test@jvm/.../ui/showcase/`) in every brand and theme. So a change there shows on the page under `next/` after
+  the next push to `main` and in its root with the next release, and the page is fixed in those sources, not in
+  `site/`. CI builds it; render it (see `README.md`)
   after a visual change.
 
 Nothing here may know about races, persons, clubs, Eventor, Supabase or any app's data. A component that needs a

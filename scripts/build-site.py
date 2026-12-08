@@ -11,10 +11,13 @@ Siden lages fra kildene som allerede står i repoet, så den aldri forteller noe
   - eksemplene på komponentene fra bildene ShowcaseTest tegner (valgfritt, med --examples),
   - versjonen fra design/module.yaml.
 
+Lenkene til kilden peker på --ref (main som standard; en release bygges med taggen sin).
+
 Bare standardbiblioteket.
 
     scripts/build-site.py /tmp/origo-design-site
     scripts/build-site.py /tmp/origo-design-site --examples /tmp/eksempler
+    scripts/build-site.py /tmp/origo-design-site --examples /tmp/eksempler --ref 0.15.0
 """
 import argparse
 import html
@@ -40,6 +43,12 @@ COMPONENT_DIRS = [
 EQUIPMENT_SVGS = BRAND / "illustrasjoner" / "utstyr"
 REPO_URL = "https://github.com/stunor92/origo-design"
 PAGES_URL = "https://stunor92.github.io/origo-design/"
+# Git-refen lenkene til kilden peker på; settes med --ref.
+REF = "main"
+
+
+def blob_url(path: str = "") -> str:
+    return f"{REPO_URL}/blob/{REF}/{path}"
 
 BRANDS = [
     # id i tokens.json, id i filnavn, navn, aksent
@@ -158,7 +167,7 @@ def kdoc_text(raw: str) -> str:
 def kdoc_html(text: str) -> str:
     """KDoc til HTML: [Referanser] og `kode` som kode, tomme linjer som avsnitt, «- » som liste."""
     text = re.sub(r"\[([\w.]+)\]", r"`\1`", text)
-    return markdown(text, REPO_URL + "/blob/main/")
+    return markdown(text, blob_url())
 
 
 def parse_icons() -> list[dict]:
@@ -486,7 +495,7 @@ def component_section(components: list[dict], examples: dict[str, list[dict]]) -
             wide = " wide" if any(e["width"] > 560 for e in shown) else ""
             rows.append(
                 f'<article class="component{wide}" id="komponent-{esc(c["name"])}"><h4><code>{esc(c["name"])}</code>'
-                f'<a class="source" href="{REPO_URL}/blob/main/{c["path"]}#L{c["line"]}">{esc(Path(c["path"]).name)}</a></h4>'
+                f'<a class="source" href="{blob_url(c["path"])}#L{c["line"]}">{esc(Path(c["path"]).name)}</a></h4>'
                 f'{figures}{doc}</article>'
             )
         out.append(f'<h3>{esc(titles[folder])}</h3><div class="component-list">{"".join(rows)}</div>')
@@ -548,14 +557,11 @@ def brand_cards(descriptions: dict) -> str:
             f'--card-primary:var(--{token_id}-primary)">'
             f'<img class="only-light" src="site/logoer/{file_id}-ordmerke-lys.png" alt="{name}">'
             f'<img class="only-dark" src="site/logoer/{file_id}-ordmerke-mork.png" alt="{name}">'
-            f'<p><strong>{name}</strong> {inline(desc, BRAND_LINK)}</p>'
+            f'<p><strong>{name}</strong> {inline(desc, blob_url("brand/"))}</p>'
             f'<p class="accent"><span class="dot"></span>Aksent: {accent}</p>'
             f'<button class="ghost" data-set-brand="{token_id}">Vis siden i {name}</button></article>'
         )
     return f'<div class="brand-grid">{"".join(cards)}</div>'
-
-
-BRAND_LINK = REPO_URL + "/blob/main/brand/"
 
 
 def build(out: Path, examples_dir: Path | None = None) -> None:
@@ -573,7 +579,7 @@ def build(out: Path, examples_dir: Path | None = None) -> None:
 
     def readme(title: str) -> str:
         text = sections.pop(title, "")
-        return f'<div class="prose">{markdown(text, BRAND_LINK)}</div>' if text else ""
+        return f'<div class="prose">{markdown(text, blob_url("brand/"))}</div>' if text else ""
 
     intro_rest = "\n".join(
         line for line in intro.splitlines() if not line.strip().startswith("- **") and line.strip() != "Tre merkevarer, én profil."
@@ -581,7 +587,7 @@ def build(out: Path, examples_dir: Path | None = None) -> None:
 
     pages = [
         ("merkevarene", "Merkevarene", brand_cards(descriptions)
-         + f'<div class="prose">{markdown(intro_rest, BRAND_LINK)}</div>'
+         + f'<div class="prose">{markdown(intro_rest, blob_url("brand/"))}</div>'
          + (f'<h3>Prinsipper</h3>{readme("Prinsipper")}' if "Prinsipper" in sections else "")),
         ("farger", "Farger", readme("Farger") + color_section(color_tokens)),
         ("typografi", "Typografi", readme("Typografi") + type_section(tokens["type"])),
@@ -635,7 +641,7 @@ def build(out: Path, examples_dir: Path | None = None) -> None:
         .replace("{{ICON_DATA}}", icon_data)
         .replace("{{REPO_URL}}", REPO_URL)
         .replace("{{PAGES_URL}}", PAGES_URL)
-        .replace("{{ICONS_URL}}", f"{REPO_URL}/blob/main/{ICONS_KT.relative_to(ROOT).as_posix()}")
+        .replace("{{ICONS_URL}}", blob_url(ICONS_KT.relative_to(ROOT).as_posix()))
     )
     leftover = re.findall(r"\{\{\w+\}\}", page)
     if leftover:
@@ -671,7 +677,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("out", type=Path, help="mappa siden skrives til, gjerne den Pages serverer")
     parser.add_argument("--examples", type=Path, help="mappa ShowcaseTest skrev eksemplene til (origo.showcase.dir)")
+    parser.add_argument("--ref", default="main", help="git-refen lenkene til kilden peker på, f.eks. taggen til en release")
     args = parser.parse_args()
+    global REF
+    REF = args.ref
     build(args.out, args.examples)
 
 

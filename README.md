@@ -101,13 +101,20 @@ request open against `main`; merging it tags the version and creates the GitHub 
 [`release.yml`](.github/workflows/release.yml) publishes the library to GitHub Packages with
 `./kotlin publish githubPackages -m design`, using the workflow's own `GITHUB_TOKEN`.
 
-Every push to `main` also builds the web page from `main` and deploys it to GitHub Pages; so does running the
-workflow by hand (`workflow_dispatch`). Each pull request from this repository gets a preview of the page, component
-pictures included, at `https://stunor92.github.io/origo-design/pr-preview/pr-<number>/`: when CI has built it,
-[`pages-preview.yml`](.github/workflows/pages-preview.yml) puts it there and comments the link on the pull request,
-and it is removed when the pull request closes. Both live on the `gh-pages` branch, which
-[`scripts/pages-branch.sh`](scripts/pages-branch.sh) keeps to one commit and
-[`pages-deploy.yml`](.github/workflows/pages-deploy.yml) deploys. No binaries live in the history of `main`. To look at the page locally:
+The web page lives on the `gh-pages` branch, which GitHub Pages serves (Settings → Pages → *Deploy from a branch*,
+`gh-pages`, `/ (root)`), and has a menu to switch between versions of the library:
+
+- `https://stunor92.github.io/origo-design/`: the latest release, built from its tag when
+  [`release.yml`](.github/workflows/release.yml) makes it (or when the workflow is run by hand).
+- `…/next/`: `main`, rebuilt on every push, as the next release will look.
+- `…/v/<version>/`: the latest release of the previous major (before 1.0, the previous minor), kept when a release
+  starts a new one.
+- `…/pr-preview/pr-<number>/`: each pull request from this repository, component pictures included. When CI has built
+  it, [`pages-preview.yml`](.github/workflows/pages-preview.yml) puts it there and comments the link on the pull
+  request; it is removed when the pull request closes.
+
+[`scripts/pages-branch.sh`](scripts/pages-branch.sh) writes the branch, keeps it to one commit and keeps
+`versions.json`, which the menu reads. No binaries live in the history of `main`. To look at the page locally:
 
 ```bash
 python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/origo-site

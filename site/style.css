@@ -47,6 +47,10 @@ button { font: inherit; color: inherit; }
 :root[data-brand=drive][data-theme=light] [data-logo=drive-lys],
 :root[data-brand=drive][data-theme=dark] [data-logo=drive-mork] { display: block; }
 .version { color: var(--ink-muted); font-size: 14px; }
+select.version {
+  border: 0; border-radius: 999px; padding: 4px 8px; cursor: pointer; font: inherit; font-size: 14px;
+  background: var(--surface-200); color: var(--ink-muted);
+}
 .controls { margin-left: auto; display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
 .segmented { display: inline-flex; background: var(--surface-200); border-radius: 999px; padding: 3px; }
 .segmented button {
@@ -261,7 +265,7 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
   }
   .nav.open { transform: none; }
   main { padding: 16px 20px 48px; }
-  .version { display: none; }
+  span.version { display: none; }
   .topbar { padding: 0 12px; gap: 8px; }
 }
 @media (max-width: 640px) {

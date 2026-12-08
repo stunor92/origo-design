@@ -4,17 +4,19 @@ name: Release
 # GitHub-releasen, og `publish` publiserer biblioteket til GitHub Packages:
 # https://github.com/stunor92/origo-design/packages
 #
-# Hver push til main (og kjøring for hånd) bygger nettsiden om designsystemet fra main, legger den i
-# roten av gh-pages-branchen og deployer branchen til GitHub Pages:
+# Nettsiden om designsystemet ligger på gh-pages-branchen, som GitHub Pages serverer
+# (scripts/pages-branch.sh viser hva som ligger hvor). Hver push til main bygger den fra main under
+# next/; en ny release, eller en kjøring for hånd, bygger den fra siste tag i roten:
 # https://stunor92.github.io/origo-design/ — forhåndsvisningene av pull requests ligger på samme
-# branch (pages-preview.yml) og blir stående.
+# branch (pages-preview.yml).
 #
-# Repoets Pages-kilde må stå på «GitHub Actions».
+# Repoets Pages-kilde må stå på «Deploy from a branch», gh-pages, / (root). En push dit starter
+# GitHubs egen pages-build-deployment; ingen workflow her deployer.
 
 on:
   push:
     branches: [main]
-  # Deployer nettsiden fra main på nytt, uten ny versjon.
+  # Bygger nettsiden fra main og fra siste tag på nytt, uten ny versjon.
   workflow_dispatch:
 
 permissions:
@@ -22,8 +24,6 @@ permissions:
 
 env:
   LANG: C.UTF-8
-  # Mappa Pages serverer.
-  PAGES_DIR: /tmp/origo-design-site
 
 jobs:
   release-please:
@@ -81,19 +81,22 @@ jobs:
       - name: Publish
         run: ./kotlin publish githubPackages -m design
 
-  # Nettsiden fra main.
+  # Nettsiden: main under next/, og siste release i roten.
   pages:
     needs: release-please
     if: ${{ always() && (github.event_name == 'workflow_dispatch' || needs.release-please.result == 'success') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: write
     concurrency:
       group: gh-pages
       cancel-in-progress: false
     steps:
+      # Med hele historikken og taggene, så releasen kan bygges fra taggen sin.
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       # Eksemplene på komponentsiden tegnes av ShowcaseTest, i alle merkevarene og begge temaene.
       - uses: actions/setup-java@v5
@@ -110,20 +113,42 @@ jobs:
       - name: Prefetch toolchain JDK
         run: scripts/prefetch-toolchain-jdk.sh
 
-      - name: Render component examples
-        run: ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
+      - name: Build the site from main
+        run: |
+          ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
+          python3 scripts/build-site.py "$RUNNER_TEMP/next" --examples "$RUNNER_TEMP/eksempler"
 
-      - name: Build site
-        run: python3 scripts/build-site.py "$PAGES_DIR" --examples "$RUNNER_TEMP/eksempler"
+      - name: Put main on gh-pages under next/
+        run: scripts/pages-branch.sh put "$RUNNER_TEMP/next" next
 
-      - name: Put the site on gh-pages
-        run: scripts/pages-branch.sh put "$PAGES_DIR"
+      # Taggen release-please nettopp laget, eller ved kjøring for hånd den høyeste som finnes.
+      - id: release
+        name: Find the release
+        if: github.event_name == 'workflow_dispatch' || needs.release-please.outputs.release_created == 'true'
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: echo "tag=${TAG:-$(git tag --list '[0-9]*' --sort=-v:refname | head -n 1)}" >> "$GITHUB_OUTPUT"
 
-  deploy-pages:
-    needs: pages
-    if: ${{ always() && needs.pages.result == 'success' }}
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages-deploy.yml
+      # Fra taggens egne kilder og skript. Står taggen på main-commiten, er eksemplene alt tegnet.
+      - name: Build the site from the release
+        if: steps.release.outputs.tag != ''
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          if [ "$(git rev-parse "$TAG^{commit}")" = "$(git rev-parse HEAD)" ]; then
+            src=$PWD examples=$RUNNER_TEMP/eksempler
+          else
+            src=$RUNNER_TEMP/release-src examples=$RUNNER_TEMP/eksempler-release
+            git worktree add --detach "$src" "$TAG"
+            (cd "$src" && ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$examples")
+          fi
+          # Tagger fra før --ref fantes, lenker til main.
+          ref=()
+          if grep -q -- '"--ref"' "$src/scripts/build-site.py"; then ref=(--ref "$TAG"); fi
+          python3 "$src/scripts/build-site.py" "$RUNNER_TEMP/release" --examples "$examples" "${ref[@]}"
+
+      - name: Put the release on gh-pages
+        if: steps.release.outputs.tag != ''
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: scripts/pages-branch.sh release "$RUNNER_TEMP/release" "$TAG"

@@ -1,20 +1,26 @@
 #!/usr/bin/env bash
-# Skriver til gh-pages-branchen, som er det GitHub Pages deployer: nettsiden fra main i roten og en
-# forhåndsvisning per pull request under pr-preview/pr-<nummer>/. Brukes av workflowene; deployen
-# selv er .github/workflows/pages-deploy.yml.
+# Skriver til gh-pages-branchen, som GitHub Pages serverer («Deploy from a branch»). Hver push hit får
+# GitHub til å bygge og publisere siden på nytt. Branchen har:
 #
-#   scripts/pages-branch.sh put <mappe>                 mappa blir roten; forhåndsvisningene står
-#   scripts/pages-branch.sh put <mappe> <undermappe>    mappa blir undermappa
+#   /                       siste release
+#   next/                   main, slik neste release blir
+#   v/<versjon>/            siste release i forrige major (før 1.0: forrige minor), når det finnes en
+#   pr-preview/pr-<nummer>/ forhåndsvisningen av en pull request
+#   versions.json           {"release": …, "previous": …}, som versjonsvelgeren i site/site.js leser
+#
+#   scripts/pages-branch.sh put <mappe> <undermappe>    mappa blir undermappa (next, pr-preview/pr-<n>)
 #   scripts/pages-branch.sh remove <undermappe>
+#   scripts/pages-branch.sh release <mappe> <versjon>   mappa blir roten; er versjonen en ny major,
+#                                                       flyttes den forrige roten til v/<versjon>/
 #
-# Branchen holdes på én commit, som byttes ut hver gang: bildene i hver forhåndsvisning ville ellers
-# blitt liggende i historikken for alltid. Workflowene som skriver, står i samme concurrency-gruppe
-# (gh-pages), så to skrivinger aldri overkjører hverandre. Skriver changed=true|false til
-# $GITHUB_OUTPUT når den er satt.
+# Branchen holdes på én commit, som byttes ut hver gang: bildene i hver versjon og forhåndsvisning
+# ville ellers blitt liggende i historikken for alltid. Workflowene som skriver, står i samme
+# concurrency-gruppe (gh-pages), så to skrivinger aldri overkjører hverandre. Skriver
+# changed=true|false til $GITHUB_OUTPUT når den er satt.
 set -euo pipefail
 
 branch=gh-pages
-cmd=${1:?put eller remove}
+cmd=${1:?put, remove eller release}
 work=$(mktemp -d)
 trap 'git worktree remove --force "$work" >/dev/null 2>&1 || true' EXIT
 
@@ -27,21 +33,51 @@ else
   before=none
 fi
 
+# Det som ligger i roten og hører til releasen der, ikke til next/, v/ eller forhåndsvisningene.
+root_files() {
+  find "$work" -mindepth 1 -maxdepth 1 ! -name .git ! -name .nojekyll ! -name versions.json \
+    ! -name next ! -name v ! -name pr-preview
+}
+
+# Versjoner i samme major bytter ut hverandre; før 1.0 er minor det release-please bumper ved
+# breaking changes, så 0.14.x og 0.15.x er hver sin.
+major() {
+  local ma mi
+  IFS=. read -r ma mi _ <<< "$1"
+  if [ "$ma" = 0 ]; then echo "0.$mi"; else echo "$ma"; fi
+}
+
 case "$cmd" in
   put)
     src=$(cd "${2:?mappe}" && pwd)
-    dest=${3:-}
-    if [ -z "$dest" ]; then
-      find "$work" -mindepth 1 -maxdepth 1 ! -name .git ! -name pr-preview -exec rm -rf {} +
-      cp -R "$src"/. "$work"/
-    else
-      rm -rf "${work:?}/$dest"
-      mkdir -p "$work/$dest"
-      cp -R "$src"/. "$work/$dest"/
-    fi
+    dest=${3:?undermappe}
+    rm -rf "${work:?}/$dest"
+    mkdir -p "$work/$dest"
+    cp -R "$src"/. "$work/$dest"/
     ;;
   remove)
     rm -rf "${work:?}/${2:?undermappe}"
+    ;;
+  release)
+    src=$(cd "${2:?mappe}" && pwd)
+    version=${3:?versjon}
+    old='' previous=''
+    if [ -f "$work/versions.json" ]; then
+      old=$(jq -r '.release // empty' "$work/versions.json")
+      previous=$(jq -r '.previous // empty' "$work/versions.json")
+    fi
+    if [ -n "$old" ] && [ "$(major "$old")" != "$(major "$version")" ]; then
+      rm -rf "${work:?}/v"
+      mkdir -p "$work/v/$old"
+      mapfile -t files < <(root_files)
+      [ ${#files[@]} -eq 0 ] || mv "${files[@]}" "$work/v/$old/"
+      previous=$old
+    fi
+    mapfile -t files < <(root_files)
+    [ ${#files[@]} -eq 0 ] || rm -rf "${files[@]}"
+    cp -R "$src"/. "$work"/
+    jq -n --arg release "$version" --arg previous "$previous" \
+      '{release: $release, previous: (if $previous == "" then null else $previous end)}' > "$work/versions.json"
     ;;
   *)
     echo "Ukjent kommando: $cmd" >&2
