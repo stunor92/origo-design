@@ -23,8 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import no.stunor.origo.ui.components.AccentCard
-import no.stunor.origo.ui.components.AccentCardButton
-import no.stunor.origo.ui.components.AccentCardIcon
+import no.stunor.origo.ui.components.AccentCardAction
 import no.stunor.origo.ui.components.ActionBanner
 import no.stunor.origo.ui.components.AppButton
 import no.stunor.origo.ui.components.AppOutlinedButton
@@ -71,6 +70,7 @@ import no.stunor.origo.ui.illustration.EquipmentScene
 import no.stunor.origo.ui.illustration.Illustration
 import no.stunor.origo.ui.illustration.OrigoIllustration
 import no.stunor.origo.ui.theme.entryColor
+import no.stunor.origo.ui.theme.resultColor
 import no.stunor.origo.ui.theme.startColor
 import no.stunor.origo.ui.web.WebContextPill
 import no.stunor.origo.ui.web.WebDestination
@@ -255,23 +255,31 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
-    ShowcaseExample("AccentCard", "Start og påmelding", width = 420) {
+    ShowcaseExample("AccentCard", "Samme kort, ulik farge og ikon", width = 420) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            val start = startColor()
-            AccentCard(color = start, title = "Start", icon = { AccentCardIcon(OrigoIcons.Clock, start) }) {
-                Spacer(Modifier.height(6.dp))
-                AccentCardButton(icon = OrigoIcons.BulletList, label = "Startliste", color = start, onClick = {})
-            }
-            val entry = entryColor()
             AccentCard(
-                color = entry,
+                color = startColor(),
+                title = "Start",
+                icon = OrigoIcons.Clock,
+                actions = listOf(AccentCardAction("Startliste", OrigoIcons.BulletList, onClick = {})),
+            )
+            AccentCard(
+                color = entryColor(),
                 title = "Påmelding",
-                icon = { AccentCardIcon(OrigoIcons.Check, entry) },
-                subtitle = { Text("Stenger 6. des. kl. 23:59", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                icon = OrigoIcons.Check,
+                subtitle = "Stenger 6. des. kl. 23:59",
+                actions = listOf(
+                    AccentCardAction("Meld deg på", OrigoIcons.Registration, onClick = {}, prominent = true),
+                    AccentCardAction("Påmeldingsliste", OrigoIcons.BulletList, onClick = {}),
+                ),
+            )
+            AccentCard(
+                color = resultColor(),
+                title = "Resultater",
+                icon = OrigoIcons.Results,
+                actions = listOf(AccentCardAction("Resultatliste", OrigoIcons.NumberedList, onClick = {})),
             ) {
-                Spacer(Modifier.height(6.dp))
-                AccentCardButton(icon = OrigoIcons.Registration, label = "Meld deg på", color = entry, onClick = {}, prominent = true)
-                AccentCardButton(icon = OrigoIcons.BulletList, label = "Påmeldingsliste", color = entry, onClick = {})
+                Text("Kari Nordmann – 3. plass", color = MaterialTheme.colorScheme.onSurface)
             }
         }
     },
