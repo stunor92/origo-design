@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/stunor92/origo-design/compare/0.12.0...0.13.0) (2026-12-08)
+
+
+### Features
+
+* **theme:** add weatherColor for the race weather card ([#28](https://github.com/stunor92/origo-design/issues/28)) ([58c036d](https://github.com/stunor92/origo-design/commit/58c036d491836bccbb7f0e6072b0ef6fbdf1ae3b))
+
 ## [0.12.0](https://github.com/stunor92/origo-design/compare/0.11.0...0.12.0) (2026-12-08)
 
 
