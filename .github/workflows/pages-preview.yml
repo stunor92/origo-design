@@ -1,0 +1,83 @@
+name: Pages preview
+
+# Når CI er ferdig med en pull request, legges nettsiden den bygde (artefaktet «nettside», med bildene
+# av komponentene) på gh-pages under pr-preview/pr-<nummer>/, Pages deployes, og PR-en får en
+# kommentar med lenken. Kjører fra main (workflow_run), så den kjører ingen kode fra PR-en: den
+# kopierer bare de ferdige filene. Pull requests fra en fork får ingen forhåndsvisning.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion != 'cancelled' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0].number
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    outputs:
+      changed: ${{ steps.put.outputs.changed }}
+    env:
+      PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+    steps:
+      - uses: actions/checkout@v6
+
+      # CI laster opp nettsiden etter JVM-testene; feilet de, finnes den ikke, og da er det ingenting å vise.
+      - id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: nettside
+          path: ${{ runner.temp }}/nettside
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - id: put
+        if: steps.download.outcome == 'success'
+        run: scripts/pages-branch.sh put "$RUNNER_TEMP/nettside" "pr-preview/pr-$PR"
+
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages-deploy.yml
+
+  comment:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Comment the preview link
+        run: |
+          owner=${GITHUB_REPOSITORY_OWNER,,}
+          url="https://$owner.github.io/${GITHUB_REPOSITORY#*/}/pr-preview/pr-$PR/"
+          marker='<!-- pages-preview -->'
+          body=$(printf '%s\n**Forhåndsvisning av nettsiden:** %s\n\nBygd fra %s, med bildene av komponentene. Fjernes når PR-en lukkes.\n' \
+            "$marker" "$url" "${SHA:0:7}")
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body" > /dev/null
+          fi
