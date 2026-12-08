@@ -29,7 +29,7 @@ import no.stunor.origo.ui.theme.OriGoTheme
  * vanlig testkjøring fanger et eksempel som ikke lenger kan tegnes. Med den tegnes alle i hver merkevare
  * og begge temaene, og bildene og `examples.json` skrives dit. `scripts/build-site.py --examples` leser dem:
  *
- *     ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' --jvm-args=-Dorigo.showcase.dir=/tmp/eksempler
+ *     ./kotlin test -m showcase -p jvm --jvm-args=-Dorigo.showcase.dir=/tmp/eksempler
  */
 @OptIn(ExperimentalTestApi::class)
 class ShowcaseTest {
@@ -84,7 +84,7 @@ class ShowcaseTest {
                             Modifier.width(example.width.dp)
                                 .background(MaterialTheme.colorScheme.surfaceContainer)
                                 .testTag(EXAMPLE_TAG),
-                        ) { example.content() }
+                        ) { example.content(ShowcaseScope.Defaults) }
                     }
                 }
             }

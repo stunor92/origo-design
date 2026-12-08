@@ -1,7 +1,7 @@
 name: Pages preview
 
 # Når CI er ferdig med en pull request, legges nettsiden den bygde (artefaktet «nettside», med bildene
-# av komponentene) på gh-pages under pr-preview/pr-<nummer>/, og PR-en får en kommentar med lenken.
+# av komponentene og playgrounden) på gh-pages under pr-preview/pr-<nummer>/, og PR-en får en kommentar med lenken.
 # GitHub Pages bygger branchen av seg selv etter pushen, så siden er ute et minutt eller to senere. Kjører fra main (workflow_run), så den kjører ingen kode fra PR-en: den
 # kopierer bare de ferdige filene. Pull requests fra en fork får ingen forhåndsvisning.
 
@@ -64,8 +64,8 @@ jobs:
           owner=${GITHUB_REPOSITORY_OWNER,,}
           url="https://$owner.github.io/${GITHUB_REPOSITORY#*/}/pr-preview/pr-$PR/"
           marker='<!-- pages-preview -->'
-          body=$(printf '%s\n**Forhåndsvisning av nettsiden:** %s\n\nBygd fra %s, med bildene av komponentene. Fjernes når PR-en lukkes.\n' \
-            "$marker" "$url" "${SHA:0:7}")
+          body=$(printf '%s\n**Forhåndsvisning av nettsiden:** %s\n**Playground:** %slekeplass/\n\nBygd fra %s, med bildene av komponentene. Fjernes når PR-en lukkes.\n' \
+            "$marker" "$url" "$url" "${SHA:0:7}")
           id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
             --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
           if [ -n "$id" ]; then

@@ -1,2 +1,4 @@
 modules:
   - ./design
+  - ./showcase
+  - ./playground

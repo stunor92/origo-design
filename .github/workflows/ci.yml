@@ -36,7 +36,7 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: ~/.cache/JetBrains/Kotlin
-          key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', 'design/module.yaml') }}
+          key: ${{ runner.os }}-toolchain-${{ hashFiles('kotlin', 'project.yaml', '*/module.yaml') }}
           restore-keys: ${{ runner.os }}-toolchain-
 
       - name: Prefetch toolchain JDK
@@ -49,13 +49,15 @@ jobs:
       - name: Test (JVM)
         run: ./kotlin test -p jvm
 
-      # Som Pages-jobben: eksemplene i alle merkevarene og temaene, og siden bygd med dem.
-      - name: Build site with component examples
+      # Som Pages-jobben: eksemplene i alle merkevarene og temaene, playgrounden, og siden bygd med dem.
+      - name: Build site with component examples and the playground
         run: |
-          ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
-          python3 scripts/build-site.py "$RUNNER_TEMP/site" --examples "$RUNNER_TEMP/eksempler"
+          ./kotlin test -m showcase -p jvm "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
+          ./kotlin build -m playground -v release
+          python3 scripts/build-site.py "$RUNNER_TEMP/site" --examples "$RUNNER_TEMP/eksempler" \
+            --playground build/tasks/_playground_buildWasmJsAppWasmJsRelease
 
-      # Nettsiden med bildene av komponentene, så en endring kan ses før den merges.
+      # Nettsiden med bildene av komponentene og playgrounden, så en endring kan ses og prøves før den merges.
       - name: Upload site with component examples
         uses: actions/upload-artifact@v4
         with:

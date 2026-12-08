@@ -1,0 +1,33 @@
+# Eksemplene på komponentene: `showcaseExamples`, med parametere (`ShowcaseScope`). `ShowcaseTest`
+# tegner dem til bildene på nettsiden, og `playground` viser dem live i nettleseren. Publiseres ikke.
+product:
+  type: kmp/lib
+  platforms: [jvm, wasmJs]
+
+dependencies:
+  - ../design: exported
+  - $compose.runtime
+  - $compose.foundation
+  - $compose.ui
+  - org.jetbrains.compose.material3:material3:1.13.0
+
+settings:
+  kotlin:
+    # renovate: datasource=maven depName=org.jetbrains.kotlin:kotlin-stdlib
+    version: 2.5.0
+  compose:
+    enabled: true
+    # renovate: datasource=maven depName=org.jetbrains.compose.ui:ui
+    version: 1.13.0
+  jvm:
+    release: 21
+
+test-dependencies:
+  - org.jetbrains.kotlin:kotlin-test:2.5.0
+
+test-dependencies@jvm:
+  - org.jetbrains.compose.ui:ui-test:1.13.0
+  - org.jetbrains.skiko:skiko-awt-runtime-macos-arm64:0.156.1
+  - org.jetbrains.skiko:skiko-awt-runtime-macos-x64:0.156.1
+  - org.jetbrains.skiko:skiko-awt-runtime-windows-x64:0.156.1
+  - org.jetbrains.skiko:skiko-awt-runtime-linux-x64:0.156.1
