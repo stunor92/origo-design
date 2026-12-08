@@ -9,6 +9,9 @@ import kotlin.test.assertFalse
  * Leiebrikketegningen farger brikka del for del: kroppen i blekk og bølgene i oransje. Delene leses fra
  * `OrigoIcons.Chip` i den rekkefølgen ikonet bygges, så et ikon som får en sti til eller mister en, må
  * fanges her før tegningen farger feil del.
+ *
+ * Bare på JVM: testen lager ekte stier, og i Androids enhetstester er `android.graphics.Path` en tom
+ * stubb («not mocked»). Koden er felles, så JVM-en dekker den.
  */
 class OrigoIconPartsTest {
     @Test fun `brikka har kropp bolger og prikk`() {
