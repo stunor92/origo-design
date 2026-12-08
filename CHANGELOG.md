@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/stunor92/origo-design/compare/0.11.0...0.12.0) (2026-12-08)
+
+
+### Features
+
+* **components:** add AccentCard, the one configurable coloured card ([#26](https://github.com/stunor92/origo-design/issues/26)) ([46f1656](https://github.com/stunor92/origo-design/commit/46f16564387be2291deb0181d64fcf53a5017c92))
+
 ## [0.11.0](https://github.com/stunor92/origo-design/compare/0.10.0...0.11.0) (2026-12-07)
 
 
