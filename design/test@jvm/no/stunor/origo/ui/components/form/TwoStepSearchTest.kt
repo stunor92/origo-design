@@ -1,7 +1,5 @@
 package no.stunor.origo.ui.components.form
 
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -29,21 +27,17 @@ class TwoStepSearchTest {
                     groupSections = { query ->
                         listOf(SearchSection(null, searchState(query, clubs.filter { it.contains(query) }, minLength = 0)))
                     },
-                    groupRow = { club, divider, select ->
-                        FormSearchHitRow(onClick = select, divider = divider, modifier = Modifier.testTag("club-$club")) {
-                            ListPrimaryText(club)
-                        }
-                    },
-                    chosenGroup = { club -> ListPrimaryText(club) },
+                    groupContent = { club -> ListPrimaryText(club) },
                     itemPlaceholder = { "Medlem" },
                     itemState = { club, query -> searchState(query, members[club].orEmpty().filter { it.contains(query) }) },
-                    itemRow = { name, divider, select ->
-                        FormSearchHitRow(onClick = select, divider = divider, modifier = Modifier.testTag("member-$name")) {
-                            ListPrimaryText(name)
-                        }
-                    },
+                    itemContent = { name -> ListPrimaryText(name) },
                     onSelect = onSelect,
-                    chosenGroupLeading = null,
+                    groupLeading = null,
+                    itemLeading = null,
+                    itemTrailing = null,
+                    itemSelectable = { true },
+                    groupTag = { "club-$it" },
+                    itemTag = { "member-$it" },
                     clearGroupLabel = "Velg en annen klubb",
                     initialGroup = null,
                     initialQuery = "",

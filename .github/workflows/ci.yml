@@ -55,6 +55,14 @@ jobs:
           ./kotlin test -p jvm --include-classes 'no.stunor.origo.ui.showcase.*' "--jvm-args=-Dorigo.showcase.dir=$RUNNER_TEMP/eksempler"
           python3 scripts/build-site.py "$RUNNER_TEMP/site" --examples "$RUNNER_TEMP/eksempler"
 
+      # Nettsiden med bildene av komponentene, så en endring kan ses før den merges.
+      - name: Upload site with component examples
+        uses: actions/upload-artifact@v4
+        with:
+          name: nettside
+          path: ${{ runner.temp }}/site
+          retention-days: 14
+
       - name: Test (Android)
         run: ./kotlin test -p android
 

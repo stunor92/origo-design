@@ -4,8 +4,10 @@ name: Release
 # GitHub-releasen, og `publish` publiserer biblioteket til GitHub Packages:
 # https://github.com/stunor92/origo-design/packages
 #
-# Hver push til main (og kjøring for hånd) bygger nettsiden om designsystemet fra main og
-# deployer den til GitHub Pages: https://stunor92.github.io/origo-design/
+# Hver push til main (og kjøring for hånd) bygger nettsiden om designsystemet fra main, legger den i
+# roten av gh-pages-branchen og deployer branchen til GitHub Pages:
+# https://stunor92.github.io/origo-design/ — forhåndsvisningene av pull requests ligger på samme
+# branch (pages-preview.yml) og blir stående.
 #
 # Repoets Pages-kilde må stå på «GitHub Actions».
 
@@ -85,6 +87,11 @@ jobs:
     if: ${{ always() && (github.event_name == 'workflow_dispatch' || needs.release-please.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v6
 
@@ -109,23 +116,14 @@ jobs:
       - name: Build site
         run: python3 scripts/build-site.py "$PAGES_DIR" --examples "$RUNNER_TEMP/eksempler"
 
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: ${{ env.PAGES_DIR }}
+      - name: Put the site on gh-pages
+        run: scripts/pages-branch.sh put "$PAGES_DIR"
 
   deploy-pages:
     needs: pages
     if: ${{ always() && needs.pages.result == 'success' }}
-    runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+    uses: ./.github/workflows/pages-deploy.yml
