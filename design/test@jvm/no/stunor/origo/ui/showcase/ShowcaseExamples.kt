@@ -76,6 +76,7 @@ import no.stunor.origo.ui.theme.enturForegroundColor
 import no.stunor.origo.ui.theme.entryColor
 import no.stunor.origo.ui.theme.resultColor
 import no.stunor.origo.ui.theme.startColor
+import no.stunor.origo.ui.theme.weatherColor
 import no.stunor.origo.ui.web.WebContextPill
 import no.stunor.origo.ui.web.WebDestination
 import no.stunor.origo.ui.web.WebLanguages
@@ -285,6 +286,14 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
                 actions = listOf(AccentCardAction("Resultatliste", OrigoIcons.NumberedList, onClick = {})),
             ) {
                 Text("Kari Nordmann – 3. plass")
+            }
+            AccentCard(
+                color = weatherColor(),
+                title = "Løpsværet",
+                icons = listOf(AccentCardIcon.Symbol(OrigoIcons.Sun)),
+                subtitle = "8. des. kl. 18:00",
+            ) {
+                Text("-0,9 °C", style = MaterialTheme.typography.headlineSmall)
             }
             AccentCard(
                 color = enturBackgroundColor(),

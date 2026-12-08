@@ -43,6 +43,10 @@ val lightEntryGreen = Color(0XFF79FFAE)
 val purple = Color(0xFF9C27B0)
 val lightReplayPurple = Color(0xFFE1A6F0)
 
+// Himmelblå, unna både resultatblått og Entur-blått. Den mørke er 6,5:1 mot hvitt, den lyse 12:1 mot svart.
+val darkWeatherBlue = Color(0xFF00639B)
+val lightWeatherBlue = Color(0xFF8FCDFF)
+
 val enturDarkBlue = Color(0xFF181C56)
 val enturLightBlue = Color(0xFFAEB7E2)
 val enturRed = Color(0xFFFF5959)
@@ -102,6 +106,15 @@ fun entryColor(
 fun replayColor(
     darkTheme: Boolean = LocalOriGoDarkTheme.current,
 ): Color = if (darkTheme) lightReplayPurple else purple
+
+/**
+ * Værkortet («Løpsværet»): himmelblå, så det ikke forveksles med resultatkortet. Som de andre
+ * kortfargene mørk i lyst tema (hvit tekst) og lys i mørkt tema (svart tekst).
+ */
+@Composable
+fun weatherColor(
+    darkTheme: Boolean = LocalOriGoDarkTheme.current,
+): Color = if (darkTheme) lightWeatherBlue else darkWeatherBlue
 
 @Composable
 fun errorRed(

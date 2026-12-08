@@ -27,6 +27,7 @@ Tokenene ligger i [`tokens.json`](tokens.json) med bruksnotat på hver enkelt. I
 - `origo-primary` / `orimap-primary` / `drive-primary` er grensesnittfargen: knapper, lenker, tall, aktiv tilstand. Den er mørkere i lyst tema og lysere i mørkt, slik at kontrasten holder begge veier.
 - `origo-brand` (#C55C14), `orimap-brand` (#CC0000) og `drive-brand` (#048DA4) er *logofargene*. De skifter ikke mellom temaene og brukes bare i logo og ikon.
 - Kart- og løypefargene (`start-red`, `result-blue`, `entry-green`) er funksjonelle og hører til kartgrafikken. De er ikke merkefarger og skal ikke brukes dekorativt. Merk at OriMap-rødt ligger nær ISOM-rødt i kartet — legg aldri merkefargen oppå et kartutsnitt der den kan forveksles med løypepåtegning.
+- `weather-blue` er fargen til værkortet (`weatherColor()`), himmelblå så den ikke forveksles med `result-blue`.
 - `alert` er en flatefarge. Gul tekst leses ikke. Tekst og ikoner oppå `alert` er svarte i begge temaene (`onAlertColor()`).
 
 Kontrast: `ink-muted` på `surface-100` er ~5:1, `origo-primary` og `drive-primary` på hvit er ~4.8:1. `alert` og `success` er under kravet som tekstfarger og er derfor definert som flate- og ikonfarger.
