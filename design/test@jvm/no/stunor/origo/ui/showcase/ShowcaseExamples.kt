@@ -22,6 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import no.stunor.origo.ui.components.AccentCard
+import no.stunor.origo.ui.components.AccentCardButton
+import no.stunor.origo.ui.components.AccentCardIcon
 import no.stunor.origo.ui.components.ActionBanner
 import no.stunor.origo.ui.components.AppButton
 import no.stunor.origo.ui.components.AppOutlinedButton
@@ -67,6 +70,8 @@ import no.stunor.origo.ui.illustration.EquipmentIllustration
 import no.stunor.origo.ui.illustration.EquipmentScene
 import no.stunor.origo.ui.illustration.Illustration
 import no.stunor.origo.ui.illustration.OrigoIllustration
+import no.stunor.origo.ui.theme.entryColor
+import no.stunor.origo.ui.theme.startColor
 import no.stunor.origo.ui.web.WebContextPill
 import no.stunor.origo.ui.web.WebDestination
 import no.stunor.origo.ui.web.WebLanguages
@@ -247,6 +252,26 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
                     FilterCheckmarkRow(label = "Denne måneden", checked = true, onClick = {})
                     FilterCheckmarkRow(label = "Neste måned", checked = false, onClick = {})
                 }
+            }
+        }
+    },
+    ShowcaseExample("AccentCard", "Start og påmelding", width = 420) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            val start = startColor()
+            AccentCard(color = start, title = "Start", icon = { AccentCardIcon(OrigoIcons.Clock, start) }) {
+                Spacer(Modifier.height(6.dp))
+                AccentCardButton(icon = OrigoIcons.BulletList, label = "Startliste", color = start, onClick = {})
+            }
+            val entry = entryColor()
+            AccentCard(
+                color = entry,
+                title = "Påmelding",
+                icon = { AccentCardIcon(OrigoIcons.Check, entry) },
+                subtitle = { Text("Stenger 6. des. kl. 23:59", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+            ) {
+                Spacer(Modifier.height(6.dp))
+                AccentCardButton(icon = OrigoIcons.Registration, label = "Meld deg på", color = entry, onClick = {}, prominent = true)
+                AccentCardButton(icon = OrigoIcons.BulletList, label = "Påmeldingsliste", color = entry, onClick = {})
             }
         }
     },

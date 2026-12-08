@@ -40,7 +40,8 @@ keep them.
 
 - **Reuse first.** Before writing a component, look for one here and extend it with a parameter if it is close.
   The pieces apps share are the `FormSection`/`FormRow` family and `SectionedListItem`, `FilterCard`,
-  `ActionBanner`/`ErrorActionBanner`/`EmptyListMessage`, `OptionSelector`, `ExpandableFab`, `ListDetailLayout`,
+  `ActionBanner`/`ErrorActionBanner`/`EmptyListMessage`, `AccentCard` (with `AccentCardIcon` and
+  `AccentCardButton`), `OptionSelector`, `ExpandableFab`, `ListDetailLayout`,
   `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`), `EnvironmentBanner` and the breakpoints
   `TwoPaneMinWidth` (600 dp) and `SideBySideFiltersMinWidth` (900 dp). Do not hand-roll a segmented button row or
   tab row; `OptionSelector` is the one. A component apps share gets an example in `showcaseExamples`.
