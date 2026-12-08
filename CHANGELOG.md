@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.15.0](https://github.com/stunor92/origo-design/compare/0.14.0...0.15.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* **form:** FormSearchField, FormSearchResults, FormSearchHitRow, FormChosenRow, LimitedList and limitedTo are internal. Use FormSearchPicker to pick in a form, PlatformSearchBar to filter a list in place, and searchState(limit = …) to cut a list. TwoStepSearchSheet's groupRow, itemRow, chosenGroup and chosenGroupLeading are replaced by groupContent, groupLeading, itemContent, itemLeading, itemTrailing, itemSelectable, groupTag and itemTag.
+
+### Features
+
+* **form:** add FormSearchPicker, search above a dimmed form ([#32](https://github.com/stunor92/origo-design/issues/32)) ([bace90c](https://github.com/stunor92/origo-design/commit/bace90c832d5ef43cfc806ac3171eadb7fb37c69))
+
 ## [0.14.0](https://github.com/stunor92/origo-design/compare/0.13.0...0.14.0) (2026-12-08)
 
 
