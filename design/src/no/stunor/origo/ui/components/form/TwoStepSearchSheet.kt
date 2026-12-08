@@ -52,15 +52,16 @@ data class SearchSection<out T>(val header: String?, val state: SearchState<T>)
  * Arket er en dialog på bred skjerm og et ark nederfra ellers ([AdaptiveFormContainer] med [wide]).
  * Første steg er søket alene øverst ([PlatformSearchBar]) og [groupSections] under, med [groupExtra]
  * nederst (for eksempel «Klubbløs»). I andre steg står den valgte gruppen der søket sto, med søket
- * blant radene i samme kort ([FormChosenRow], [FormSearchField], [FormSearchResults]), og
+ * blant radene i samme kort, og
  * [itemExtra] under kortet (for eksempel «Ikke i lista?»). ✕ på gruppen, eller tilbake, gir første
  * steg igjen. Søkefeltet får fokus når et steg åpnes, så man kan skrive med en gang.
  *
  * [groupSections] og [itemState] kalles i komposisjonen med det som står i søket, så de kan hente
  * asynkront (`LaunchedEffect`, `collectAsState`) og si [SearchState.Searching] mens svaret står igjen.
- * [groupRow] og [itemRow] tegner ett treff, typisk en [FormSearchHitRow] med `onClick = select`;
- * en rad som ikke kan velges (alt påmeldt) sender `null`. [chosenGroup] er innholdet i raden med den
- * valgte gruppen. [onSelect] får gruppen og raden som ble valgt; arket lukker seg ikke selv.
+ * [groupContent] og [itemContent] tegner teksten for en gruppe og en rad, både i treffene og (for
+ * gruppen) i raden med den valgte; [groupLeading] og [itemLeading] det som står foran (logo, bilde),
+ * og [itemTrailing] det som står bak (et merke). En rad [itemSelectable] sier nei til, står i lista
+ * uten å kunne velges (alt påmeldt). [groupTag] og [itemTag] gir treffene testtagger. [onSelect] får gruppen og raden som ble valgt; arket lukker seg ikke selv.
  * [initialGroup] og [initialQuery] åpner rett på andre steg, for den som kommer tilbake.
  */
 @Composable
@@ -70,13 +71,17 @@ fun <G, I> TwoStepSearchSheet(
     onDismiss: () -> Unit,
     groupPlaceholder: String,
     groupSections: @Composable (query: String) -> List<SearchSection<G>>,
-    groupRow: @Composable (group: G, divider: Boolean, select: () -> Unit) -> Unit,
-    chosenGroup: @Composable RowScope.(group: G) -> Unit,
+    groupContent: @Composable RowScope.(group: G) -> Unit,
     itemPlaceholder: (group: G) -> String,
     itemState: @Composable (group: G, query: String) -> SearchState<I>,
-    itemRow: @Composable (item: I, divider: Boolean, select: () -> Unit) -> Unit,
+    itemContent: @Composable RowScope.(item: I) -> Unit,
     onSelect: (group: G, item: I) -> Unit,
-    chosenGroupLeading: (@Composable (group: G) -> Unit)? = null,
+    groupLeading: (@Composable (group: G) -> Unit)? = null,
+    itemLeading: (@Composable (item: I) -> Unit)? = null,
+    itemTrailing: (@Composable (item: I) -> Unit)? = null,
+    itemSelectable: (item: I) -> Boolean = { true },
+    groupTag: ((group: G) -> String)? = null,
+    itemTag: ((item: I) -> String)? = null,
     clearGroupLabel: String = stringResource(Res.string.search_choose_another),
     initialGroup: G? = null,
     initialQuery: String = "",
@@ -93,13 +98,17 @@ fun <G, I> TwoStepSearchSheet(
         TwoStepSearchContent(
             groupPlaceholder = groupPlaceholder,
             groupSections = groupSections,
-            groupRow = groupRow,
-            chosenGroup = chosenGroup,
+            groupContent = groupContent,
             itemPlaceholder = itemPlaceholder,
             itemState = itemState,
-            itemRow = itemRow,
+            itemContent = itemContent,
             onSelect = onSelect,
-            chosenGroupLeading = chosenGroupLeading,
+            groupLeading = groupLeading,
+            itemLeading = itemLeading,
+            itemTrailing = itemTrailing,
+            itemSelectable = itemSelectable,
+            groupTag = groupTag,
+            itemTag = itemTag,
             clearGroupLabel = clearGroupLabel,
             initialGroup = initialGroup,
             initialQuery = initialQuery,
@@ -115,13 +124,17 @@ fun <G, I> TwoStepSearchSheet(
 internal fun <G, I> TwoStepSearchContent(
     groupPlaceholder: String,
     groupSections: @Composable (query: String) -> List<SearchSection<G>>,
-    groupRow: @Composable (group: G, divider: Boolean, select: () -> Unit) -> Unit,
-    chosenGroup: @Composable RowScope.(group: G) -> Unit,
+    groupContent: @Composable RowScope.(group: G) -> Unit,
     itemPlaceholder: (group: G) -> String,
     itemState: @Composable (group: G, query: String) -> SearchState<I>,
-    itemRow: @Composable (item: I, divider: Boolean, select: () -> Unit) -> Unit,
+    itemContent: @Composable RowScope.(item: I) -> Unit,
     onSelect: (group: G, item: I) -> Unit,
-    chosenGroupLeading: (@Composable (group: G) -> Unit)?,
+    groupLeading: (@Composable (group: G) -> Unit)?,
+    itemLeading: (@Composable (item: I) -> Unit)?,
+    itemTrailing: (@Composable (item: I) -> Unit)?,
+    itemSelectable: (item: I) -> Boolean,
+    groupTag: ((group: G) -> String)?,
+    itemTag: ((item: I) -> String)?,
     clearGroupLabel: String,
     initialGroup: G?,
     initialQuery: String,
@@ -165,7 +178,14 @@ internal fun <G, I> TwoStepSearchContent(
                     // «Ingen treff» én gang, ikke under hver overskrift, og bare når ingen seksjon har noe.
                     if (state == SearchState.Idle || (empty && anyHits)) return@forEach
                     FormSection(header = section.header) {
-                        FormSearchResults(state) { hit, divider -> groupRow(hit, divider) { chosen = Chosen(hit) } }
+                        FormSearchResults(state) { hit, divider ->
+                            FormSearchHitRow(
+                                onClick = { chosen = Chosen(hit) },
+                                divider = divider,
+                                leading = if (groupLeading != null) ({ groupLeading(hit) }) else null,
+                                modifier = groupTag?.let { Modifier.testTag(it(hit)) } ?: Modifier,
+                            ) { groupContent(hit) }
+                        }
                     }
                 }
                 groupExtra?.invoke(this)
@@ -180,13 +200,9 @@ internal fun <G, I> TwoStepSearchContent(
                             itemQuery = ""
                         },
                         clearLabel = clearGroupLabel,
-                        leading = if (chosenGroupLeading != null) {
-                            { chosenGroupLeading(group.value) }
-                        } else {
-                            null
-                        },
+                        leading = if (groupLeading != null) ({ groupLeading(group.value) }) else null,
                         modifier = Modifier.testTag(TWO_STEP_CHOSEN_GROUP_TAG),
-                    ) { chosenGroup(group.value) }
+                    ) { groupContent(group.value) }
                     FormSearchField(
                         query = itemQuery,
                         onQueryChange = { itemQuery = it },
@@ -194,7 +210,15 @@ internal fun <G, I> TwoStepSearchContent(
                         divider = state != SearchState.Idle,
                         modifier = Modifier.focusRequester(focus).testTag(TWO_STEP_ITEM_SEARCH_TAG),
                     )
-                    FormSearchResults(state) { item, divider -> itemRow(item, divider) { onSelect(group.value, item) } }
+                    FormSearchResults(state) { item, divider ->
+                        FormSearchHitRow(
+                            onClick = if (itemSelectable(item)) ({ onSelect(group.value, item) }) else null,
+                            divider = divider,
+                            leading = if (itemLeading != null) ({ itemLeading(item) }) else null,
+                            trailing = if (itemTrailing != null) ({ itemTrailing(item) }) else null,
+                            modifier = itemTag?.let { Modifier.testTag(it(item)) } ?: Modifier,
+                        ) { itemContent(item) }
+                    }
                 }
                 itemExtra?.invoke(this, group.value)
             }

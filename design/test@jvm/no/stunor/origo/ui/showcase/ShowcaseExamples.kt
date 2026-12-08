@@ -19,6 +19,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -53,14 +56,12 @@ import no.stunor.origo.ui.components.ListPrimaryText
 import no.stunor.origo.ui.components.ListSecondaryText
 import no.stunor.origo.ui.components.MultiPickerList
 import no.stunor.origo.ui.components.PlatformSearchBar
+import no.stunor.origo.ui.components.form.SearchPickerOverlay
+import no.stunor.origo.ui.components.form.FormSearchPicker
 import no.stunor.origo.ui.components.form.searchState
 import no.stunor.origo.ui.components.form.SearchSection
 import no.stunor.origo.ui.components.form.TwoStepSearchContent
-import no.stunor.origo.ui.components.form.FormChosenRow
 import no.stunor.origo.ui.components.form.FormRow
-import no.stunor.origo.ui.components.form.FormSearchField
-import no.stunor.origo.ui.components.form.FormSearchHitRow
-import no.stunor.origo.ui.components.form.FormSearchResults
 import no.stunor.origo.ui.components.form.FormSelectRow
 import no.stunor.origo.ui.components.form.SearchState
 import no.stunor.origo.ui.components.form.FormActionRow
@@ -141,87 +142,24 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
-    ShowcaseExample("FormSearchField", "Søk og treff i samme kort", width = 420) {
-        var query by remember { mutableStateOf("nord") }
-        var role by remember { mutableStateOf("Karttegner") }
-        val people = listOf("Kari Nordmann" to "Ås IL", "Ola Nordmann" to "Ås IL", "Per Nordby" to "Fossum IF")
+    ShowcaseExample("FormSearchPicker", "I skjemaet", width = 420) {
+        ExamplePickerForm(open = false)
+    },
+    ShowcaseExample("FormSearchPicker", "Søker: treffene legger seg over skjemaet", width = 420) {
+        ExamplePickerForm(open = true)
+    },
+    ShowcaseExample("FormSearchPicker", "Valgt", width = 420) {
         Column(Modifier.padding(bottom = 16.dp)) {
             FormSection(header = "Gi tilgang") {
-                FormSearchField(query = query, onQueryChange = { query = it }, placeholder = "Søk på navn")
-                FormSearchResults(SearchState.Found(people), dividerAfter = true) { (name, club), divider ->
-                    FormSearchHitRow(onClick = {}, divider = divider, leading = { InitialsAvatar(name, size = 32.dp) }) {
-                        Column {
-                            ListPrimaryText(name)
-                            ListSecondaryText(club)
-                        }
-                    }
-                }
-                FormSelectRow(
-                    label = "Rolle",
-                    options = listOf("Kartansvarlig", "Karttegner").map { SelectorOption(it, it) },
-                    selected = role,
-                    onSelect = { role = it },
-                )
-                FormActionRow(text = "Gi tilgang", divider = false, onClick = {})
-            }
-        }
-    },
-    ShowcaseExample("FormSearchField", "Tomt søk", width = 420) {
-        Column(Modifier.padding(bottom = 16.dp)) {
-            FormSection(header = "Gi tilgang", footer = "Bare medlemmer i klubben kan få en rolle for hele klubben.") {
-                FormSearchField(query = "", onQueryChange = {}, placeholder = "Søk på navn", divider = true)
+                FormSearchPicker(
+                    chosen = "Kari Nordmann",
+                    onChosenChange = {},
+                    placeholder = "Søk på navn",
+                    search = { SearchState.Idle },
+                    leading = { InitialsAvatar(it, size = 32.dp) },
+                ) { ListPrimaryText(it) }
                 FormValueRow(label = "Rolle", value = "Karttegner")
                 FormActionRow(text = "Gi tilgang", divider = false, onClick = {})
-            }
-        }
-    },
-    ShowcaseExample("FormSearchResults", "Søker, ingen treff og kuttet liste", width = 420) {
-        val clubs = listOf("Ås IL", "Asker SK", "Aurskog OL")
-        Column(Modifier.padding(bottom = 16.dp)) {
-            FormSection(header = "Søker") {
-                FormSearchResults<String>(SearchState.Searching) { _, _ -> }
-            }
-            FormSection(header = "Ingen treff") {
-                FormSearchResults<String>(SearchState.Found(emptyList())) { _, _ -> }
-            }
-            FormSection(header = "Kuttet liste") {
-                FormSearchResults(SearchState.Found(clubs, total = 41)) { club, divider ->
-                    FormRow(onClick = {}, showChevron = true, divider = divider) { ListPrimaryText(club) }
-                }
-            }
-        }
-    },
-    ShowcaseExample("FormSearchHitRow", "Valgbart og alt påmeldt", width = 420) {
-        Column(Modifier.padding(bottom = 16.dp)) {
-            FormSection {
-                FormSearchHitRow(onClick = {}, leading = { InitialsAvatar("Kari Nordmann", size = 32.dp) }) {
-                    ListPrimaryText("Kari Nordmann")
-                }
-                FormSearchHitRow(
-                    onClick = null,
-                    divider = false,
-                    leading = { InitialsAvatar("Ola Nordmann", size = 32.dp) },
-                    trailing = { ListSecondaryText("Allerede påmeldt") },
-                ) { ListPrimaryText("Ola Nordmann") }
-            }
-        }
-    },
-    ShowcaseExample("FormChosenRow", "Valgt klubb, søk blant medlemmene", width = 420) {
-        val members = listOf("Kari Nordmann" to "1984", "Ola Nordmann" to "1979")
-        Column(Modifier.padding(bottom = 16.dp)) {
-            FormSection(header = "Ny løper") {
-                FormChosenRow(onClear = {}, leading = { InitialsAvatar("Ås IL", size = 28.dp) }) {
-                    ListPrimaryText("Ås IL")
-                }
-                FormSearchField(query = "nord", onQueryChange = {}, placeholder = "Søk blant medlemmene")
-                FormSearchResults(SearchState.Found(members)) { (name, born), divider ->
-                    FormSearchHitRow(onClick = {}, divider = divider) {
-                        Column {
-                            ListPrimaryText(name)
-                            ListSecondaryText(born)
-                        }
-                    }
-                }
             }
         }
     },
@@ -483,26 +421,24 @@ private fun ExampleTwoStepSearch(start: String?) {
                     SearchSection("Alle klubber", searchState(query, all.filter { it.contains(query, ignoreCase = true) }, minLength = 0)),
                 )
             },
-            groupRow = { club, divider, select ->
-                FormSearchHitRow(onClick = select, divider = divider, leading = { InitialsAvatar(club, size = 28.dp, maxInitials = 1) }) {
-                    ListPrimaryText(club)
-                }
-            },
-            chosenGroup = { club -> ListPrimaryText(club) },
-            chosenGroupLeading = { club -> InitialsAvatar(club, size = 28.dp, maxInitials = 1) },
+            groupContent = { club -> ListPrimaryText(club) },
             itemPlaceholder = { club -> "Søk blant medlemmene i $club" },
             itemState = { club, query ->
                 searchState(query, members[club].orEmpty().filter { it.first.contains(query, ignoreCase = true) }, minLength = 0)
             },
-            itemRow = { (name, born), divider, select ->
-                FormSearchHitRow(onClick = select, divider = divider) {
-                    Column {
-                        ListPrimaryText(name)
-                        ListSecondaryText(born)
-                    }
+            itemContent = { (name, born) ->
+                Column {
+                    ListPrimaryText(name)
+                    ListSecondaryText(born)
                 }
             },
             onSelect = { _, _ -> },
+            groupLeading = { club -> InitialsAvatar(club, size = 28.dp, maxInitials = 1) },
+            itemLeading = null,
+            itemTrailing = null,
+            itemSelectable = { true },
+            groupTag = null,
+            itemTag = null,
             clearGroupLabel = "Velg en annen klubb",
             initialGroup = start,
             initialQuery = "",
@@ -514,5 +450,55 @@ private fun ExampleTwoStepSearch(start: String?) {
             },
             autoFocus = false,
         )
+    }
+}
+
+/**
+ * «Gi tilgang» med [FormSearchPicker]. [open] tegner laget som legger seg over skjemaet når man søker,
+ * uten det egne vinduet appen får, så eksemplet kan fotograferes.
+ */
+@Composable
+private fun ExamplePickerForm(open: Boolean) {
+    val people = listOf("Kari Nordmann" to "Ås IL", "Ola Nordmann" to "Ås IL", "Per Nordby" to "Fossum IF")
+    var anchor by remember { mutableStateOf(Rect.Zero) }
+    Box {
+        Column(Modifier.padding(bottom = if (open) 120.dp else 16.dp)) {
+            FormSection(header = "Gi tilgang", footer = "Bare medlemmer i klubben kan få en rolle for hele klubben.") {
+                FormSearchPicker<Pair<String, String>>(
+                    chosen = null,
+                    onChosenChange = {},
+                    placeholder = "Søk på navn",
+                    search = { SearchState.Idle },
+                    modifier = Modifier.onGloballyPositioned { anchor = it.boundsInWindow() },
+                ) { ListPrimaryText(it.first) }
+                FormValueRow(label = "Rolle", value = "Karttegner")
+                FormActionRow(text = "Gi tilgang", divider = false, onClick = {})
+            }
+        }
+        if (open && anchor != Rect.Zero) {
+            SearchPickerOverlay(
+                anchor = anchor,
+                query = "nord",
+                onQueryChange = {},
+                placeholder = "Søk på navn",
+                state = SearchState.Found(people),
+                onClose = {},
+                onPick = {},
+                leading = { (name, _) -> InitialsAvatar(name, size = 32.dp) },
+                trailing = null,
+                selectable = { true },
+                noHitsText = "Ingen treff",
+                failedText = "Søket feilet",
+                hitTag = null,
+                content = { (name, club) ->
+                    Column {
+                        ListPrimaryText(name)
+                        ListSecondaryText(club)
+                    }
+                },
+                modifier = Modifier.matchParentSize(),
+                autoFocus = false,
+            )
+        }
     }
 }

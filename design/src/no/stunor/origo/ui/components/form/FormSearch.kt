@@ -41,15 +41,13 @@ import origo.design.generated.resources.search_no_hits
 import origo.design.generated.resources.search_searching
 
 /*
- * Søk og velg i et skjema: et søkefelt, treffene under det, og den valgte verdien når noe er valgt.
- * Delene er skilt fra hverandre fordi appene setter dem sammen ulikt — feltet og treffene i samme kort
- * når treffene står midt i et skjema, eller treffene i en egen seksjon under feltet — men tilstandene
- * (søker, feilet, ingen treff, for mange treff) tegnes alltid av [FormSearchResults], etter én regel.
+ * Delene søket i skjema er bygd av. Appene bruker dem gjennom [FormSearchPicker] (søk og velg én ting
+ * i et skjema), [TwoStepSearchSheet] (gruppen først, så raden i den) og [PlatformSearchBar] (et søk
+ * som filtrerer en liste på stedet); delene selv er interne, så søket ser likt ut overalt.
  *
  * Søket er en rad, ikke en boks: forstørrelsesglasset står der en rad har bildet sitt, teksten der
- * raden har sin, og ✕ er den samme som tømmer et skjemafelt. Treffene er vanlige rader under, og et
- * valg står i søkets plass med samme ✕. Står søket alene over en liste, er det [PlatformSearchBar]:
- * den samme raden i sitt eget kort.
+ * raden har sin, og ✕ er den samme som tømmer et skjemafelt. Tilstandene (søker, feilet, ingen treff,
+ * for mange treff) tegnes alltid av [FormSearchResults], etter én regel.
  */
 
 /** Testtag på raden som sier at søket pågår. */
@@ -71,13 +69,13 @@ const val FORM_CHOSEN_CLEAR_TAG = "form-chosen-clear"
  * En liste kuttet til de første radene: [shown] er det som vises, [total] hvor mange det var. En stor
  * klubb har over tusen medlemmer, og ingen blar gjennom dem; de skriver mer i søket.
  */
-data class LimitedList<T>(val shown: List<T>, val total: Int) {
+internal data class LimitedList<T>(val shown: List<T>, val total: Int) {
     /** Hvor mange som ikke vises. */
     val hidden: Int get() = total - shown.size
 }
 
 /** De første [limit] elementene, med hvor mange det var i alt. */
-fun <T> List<T>.limitedTo(limit: Int): LimitedList<T> = LimitedList(take(limit), size)
+internal fun <T> List<T>.limitedTo(limit: Int): LimitedList<T> = LimitedList(take(limit), size)
 
 /**
  * Hvor et søk står. [Idle] er «ingen har spurt ennå» og tegner ingenting, slik at en tom liste aldri
@@ -122,7 +120,7 @@ fun <T> searchState(
  * i samme kort; står treffene i et eget kort, eller ingenting under feltet, sendes `false`.
  */
 @Composable
-fun FormSearchField(
+internal fun FormSearchField(
     query: String,
     onQueryChange: (String) -> Unit,
     placeholder: String,
@@ -217,7 +215,7 @@ internal fun SearchFieldRow(
 }
 
 /** Glasset i søkeraden, og snurren som står i samme plass mens svaret står igjen. */
-private val SearchIconSize = 20.dp
+internal val SearchIconSize = 20.dp
 
 /**
  * Treffene i et søk, som rader i den [FormSection] de står i: en snurr mens svaret står igjen, en
@@ -226,7 +224,7 @@ private val SearchIconSize = 20.dp
  * linje når det står flere rader etter treffene i samme kort.
  */
 @Composable
-fun <T> FormSearchResults(
+internal fun <T> FormSearchResults(
     state: SearchState<T>,
     noHitsText: String = stringResource(Res.string.search_no_hits),
     failedText: String = stringResource(Res.string.search_failed),
@@ -272,7 +270,7 @@ fun <T> FormSearchResults(
  * og raden mister chevronen.
  */
 @Composable
-fun FormSearchHitRow(
+internal fun FormSearchHitRow(
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     divider: Boolean = true,
@@ -300,7 +298,7 @@ fun FormSearchHitRow(
  * [FormSearchField] hjemme i samme kort, rett under.
  */
 @Composable
-fun FormChosenRow(
+internal fun FormChosenRow(
     onClear: () -> Unit,
     modifier: Modifier = Modifier,
     clearLabel: String = stringResource(Res.string.search_choose_another),
