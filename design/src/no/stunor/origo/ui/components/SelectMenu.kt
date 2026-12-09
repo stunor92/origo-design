@@ -4,7 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -36,6 +38,9 @@ import no.stunor.origo.ui.theme.primaryColor
  */
 const val SELECT_MENU_TAG: String = "select-menu"
 
+/** Testtaggen på undertekstlinjen ([SelectorOption.supportingText]) til et valg i menyen. */
+const val SELECT_MENU_SUPPORTING_TAG: String = "select-menu-supporting"
+
 /**
  * Én verdi valgt fra en meny — det arrangøren *setter*, ikke hvilken visning hun ser på.
  * Skillet mot [OptionSelector] er med vilje: den avrundede segmentpillen er dagvelgeren vår og
@@ -46,6 +51,9 @@ const val SELECT_MENU_TAG: String = "select-menu"
  * en blandet tilstand har en meny å gå ut av, i motsetning til [OptionSelector], som skjuler seg
  * selv nettopp da. Valgene gjenbruker [SelectorOption], så en rad som bytter fra segmenter til
  * meny beholder både etikettene og testtaggene sine.
+ *
+ * I menyen står [SelectorOption.icon] foran og [SelectorOption.supportingText] under etiketten. Har
+ * noen av valgene et ikon, holdes plassen av også for dem uten, så etikettene står på linje.
  */
 @Composable
 fun <T> SelectMenu(
@@ -86,20 +94,37 @@ fun <T> SelectMenu(
             )
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            val anyIcon = options.any { it.icon != null }
             options.forEach { option ->
-                val iconSlot: (@Composable () -> Unit)? = option.icon?.let { vector ->
-                    { Icon(imageVector = vector, contentDescription = null, modifier = Modifier.size(18.dp)) }
+                val iconSlot: (@Composable () -> Unit)? = when {
+                    option.icon != null -> {
+                        { Icon(imageVector = option.icon, contentDescription = null, modifier = Modifier.size(18.dp)) }
+                    }
+                    anyIcon -> {
+                        { Spacer(Modifier.size(18.dp)) }
+                    }
+                    else -> null
                 }
                 DropdownMenuItem(
                     text = {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            option.markerColor?.let {
-                                Box(Modifier.size(10.dp).clip(CircleShape).background(it))
+                        Column {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                option.markerColor?.let {
+                                    Box(Modifier.size(10.dp).clip(CircleShape).background(it))
+                                }
+                                Text(option.label)
                             }
-                            Text(option.label)
+                            option.supportingText?.let {
+                                Text(
+                                    it,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.testTag(SELECT_MENU_SUPPORTING_TAG),
+                                )
+                            }
                         }
                     },
                     leadingIcon = iconSlot,

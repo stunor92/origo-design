@@ -90,6 +90,9 @@ import kotlin.math.roundToInt
  * over gruppens første valg, og blir stående i kanten når raden ruller; en tynn strek skiller
  * gruppene, og skjermleseren leser gruppen foran hvert valg i den. Valgene i en gruppe må stå etter
  * hverandre.
+ *
+ * [supportingText] er en linje med mindre tekst under etiketten i [SelectMenu] — navnet på normen under
+ * «Skogkart (2017)», eller at et valg er utgått. Ankeret viser den ikke, og fanestilene tegner den ikke.
  */
 data class SelectorOption<T>(
     val value: T,
@@ -103,6 +106,7 @@ data class SelectorOption<T>(
     val shortLabel: String? = null,
     val anchorLabel: String? = null,
     val group: String? = null,
+    val supportingText: String? = null,
 )
 
 /**

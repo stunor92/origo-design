@@ -71,6 +71,31 @@ class SelectMenuTest {
         assertEquals(Form.DRAWN, selected)
     }
 
+    /**
+     * En undertekst står under etiketten i menyen, bare for valgene som har en, og ikke i ankeret:
+     * der står bare etiketten til det valgte.
+     */
+    @Test
+    fun aSupportingLineStandsUnderTheLabelOnlyInTheMenu() = runComposeUiTest {
+        setContent {
+            OriGoTheme {
+                SelectMenu(
+                    options = listOf(
+                        SelectorOption(Form.DRAWN, "Trukket", supportingText = "Etter loddtrekning", testTag = "opt:DRAWN"),
+                        SelectorOption(Form.FREE, "Fri", testTag = "opt:FREE"),
+                    ),
+                    selected = Form.DRAWN,
+                    onSelect = {},
+                )
+            }
+        }
+        onAllNodesWithTag(SELECT_MENU_SUPPORTING_TAG, useUnmergedTree = true).assertCountEquals(0)
+
+        onNodeWithTag(SELECT_MENU_TAG).performClick()
+        waitForIdle()
+        onAllNodesWithTag(SELECT_MENU_SUPPORTING_TAG, useUnmergedTree = true).assertCountEquals(1)
+    }
+
     /** Avslått meny åpner ikke: verdien er en visning, ikke et valg. */
     @Test
     fun aDisabledMenuDoesNotOpen() = runComposeUiTest {
