@@ -107,7 +107,30 @@ data class SelectorOption<T>(
     val anchorLabel: String? = null,
     val group: String? = null,
     val supportingText: String? = null,
-)
+) {
+    /**
+     * Konstruktøren fra før [supportingText] kom (0.16.0). Biblioteker som er bygd mot den, som
+     * origo-account, lenker mot nettopp denne signaturen. Uten den feiler wasm-bundelen i appene
+     * med «No constructor found for symbol SelectorOption.<init>». Skjult, så ny kode bruker den over.
+     */
+    @Deprecated("Beholdt for biblioteker bygd mot 0.16.0", level = DeprecationLevel.HIDDEN)
+    constructor(
+        value: T,
+        label: String,
+        icon: ImageVector? = null,
+        testTag: String? = null,
+        markerColor: Color? = null,
+        iconTint: Color? = null,
+        iconDescription: String? = null,
+        enabled: Boolean = true,
+        shortLabel: String? = null,
+        anchorLabel: String? = null,
+        group: String? = null,
+    ) : this(
+        value, label, icon, testTag, markerColor, iconTint, iconDescription, enabled, shortLabel, anchorLabel, group,
+        supportingText = null,
+    )
+}
 
 /**
  * En handling helt til høyre i faneraden — typisk «legg til enda et valg». Den er ikke et valg:
