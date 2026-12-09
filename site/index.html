@@ -6,7 +6,7 @@
 <!-- Alle lenker på siden går fra roten av utgaven, så samme innhold virker på hvert nivå. -->
 <base href="{{ROOT}}">
 <title>{{TITLE}}</title>
-<meta name="description" content="Kompass: farger, typografi, logoer, ikoner og komponenter i designsystemet til OriGo, OriMap og OriDrive.">
+<meta name="description" content="Kompass: farger, typografi, logoer, ikoner og komponenter i designsystemet til OriGo, OriMap, OriDrive og OriCourse.">
 <link rel="icon" href="site/logoer/origo-merke-lys.png">
 <style>{{CSS_VARS}}</style>
 <link rel="stylesheet" href="site/style.css">
@@ -15,7 +15,7 @@
   (function () {
     var d = document.documentElement;
     var brand = localStorage.getItem("origo-site-brand");
-    if (brand === "origo" || brand === "orimap" || brand === "drive") d.dataset.brand = brand;
+    if (brand === "origo" || brand === "orimap" || brand === "drive" || brand === "course") d.dataset.brand = brand;
     var theme = localStorage.getItem("origo-site-theme") || "system";
     d.dataset.themeChoice = theme;
     if (theme === "system") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";

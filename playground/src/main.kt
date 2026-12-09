@@ -56,6 +56,7 @@ fun main() {
 private fun brandOf(id: String?): OriBrand = when (id) {
     "orimap" -> OriBrand.OriMap
     "drive" -> OriBrand.OriDrive
+    "course" -> OriBrand.OriCourse
     else -> OriBrand.OriGo
 }
 

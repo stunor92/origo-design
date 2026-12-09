@@ -64,6 +64,7 @@ BRANDS = [
     ("origo", "origo", "OriGo", "oransje"),
     ("orimap", "orimap", "OriMap", "rød"),
     ("drive", "oridrive", "OriDrive", "petrol"),
+    ("course", "oricourse", "OriCourse", "løypelilla"),
 ]
 
 
@@ -284,6 +285,7 @@ COLOR_GROUPS = [
     ("OriGo", lambda n: n.startswith("origo-") or n == "surface-origo"),
     ("OriMap", lambda n: n.startswith("orimap-") or n == "surface-orimap"),
     ("OriDrive", lambda n: n.startswith("drive-") or n == "surface-drive"),
+    ("OriCourse", lambda n: n.startswith("course-") or n == "surface-course"),
     ("Status", lambda n: n.startswith(("success", "error", "alert"))),
     ("Kart og løype", lambda n: n in {"result-blue", "start-red", "entry-green"}),
 ]
@@ -463,7 +465,7 @@ def icon_section(icons: list[dict]) -> str:
 
 
 # Merkevarenes navn i filnavnene ShowcaseTest skriver, mot id-en siden bruker.
-EXAMPLE_BRANDS = {"origo": "origo", "orimap": "orimap", "drive": "oridrive"}
+EXAMPLE_BRANDS = {"origo": "origo", "orimap": "orimap", "drive": "oridrive", "course": "oricourse"}
 
 
 def load_examples(folder: Path | None, components: list[dict]) -> dict[str, list[dict]]:
@@ -732,7 +734,7 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         return f'<div class="prose">{markdown(text, blob_url("brand/"))}</div>' if text else ""
 
     intro_rest = "\n".join(
-        line for line in intro.splitlines() if not line.strip().startswith("- **") and line.strip() != "Tre merkevarer, én profil."
+        line for line in intro.splitlines() if not line.strip().startswith("- **") and line.strip() != "Fire merkevarer, én profil."
     )
 
     # (sti, toppmeny, tittel, innhold); sidene i Profil får menyen sin til venstre.
@@ -745,7 +747,8 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         ("profil/logoer/", "Logoer", readme("Logo") + logo_section()),
         ("profil/oppsett/", "Oppsett", readme("Oppsett") + space_section(tokens)),
         ("profil/foto/", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriDrive")
-         + photo("kart.jpg", "Et oppdiktet orienteringskart med en løype", "OriMap")),
+         + photo("kart.jpg", "Et oppdiktet orienteringskart under arbeid", "OriMap")
+         + photo("loype.jpg", "Et oppdiktet orienteringskart med en løype", "OriCourse")),
         ("profil/illustrasjoner/", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()
          + '<p class="see-also">Se også <a href="komponenter/Illustration/"><code>Illustration</code></a> og '
            '<a href="komponenter/EquipmentIllustration/"><code>EquipmentIllustration</code></a>, live.</p>'),
@@ -771,9 +774,9 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
     )
     home = (
         '<section class="hero"><div class="hero-text">'
-        '<p class="eyebrow">Designsystemet til OriGo, OriMap og OriDrive</p>'
+        '<p class="eyebrow">Designsystemet til OriGo, OriMap, OriDrive og OriCourse</p>'
         '<h1>Kompass</h1>'
-        '<p>Tre merkevarer, én profil. Farger, typografi, ikoner og komponenter, rett fra kildene i repoet, '
+        '<p>Fire merkevarer, én profil. Farger, typografi, ikoner og komponenter, rett fra kildene i repoet, '
         'og en lekeplass der du prøver komponentene live.</p>'
         '<div class="hero-actions"><a class="primary" href="kom-i-gang/">Kom i gang</a>'
         '<a class="ghost on-dark" href="lekeplass/">Åpne lekeplassen</a></div>'
@@ -867,7 +870,7 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
             template.replace("{{CSS_VARS}}", css_variables(color_tokens))
             .replace("{{ROOT}}", page_root(path))
             .replace("{{PATH}}", path)
-            .replace("{{TITLE}}", esc("Kompass · designsystemet til OriGo, OriMap og OriDrive" if not path else f"{title} · Kompass"))
+            .replace("{{TITLE}}", esc("Kompass · designsystemet til OriGo, OriMap, OriDrive og OriCourse" if not path else f"{title} · Kompass"))
             .replace("{{VERSION}}", esc(version))
             .replace("{{HEADER_LOGOS}}", header_logos)
             .replace("{{BRAND_OPTIONS}}", brand_options)

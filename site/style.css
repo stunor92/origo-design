@@ -7,6 +7,7 @@
 :root { --primary: var(--origo-primary); --deep: var(--origo-deep); --surface-brand: var(--surface-origo); --logo: var(--origo-brand); }
 :root[data-brand=orimap] { --primary: var(--orimap-primary); --deep: var(--orimap-deep); --surface-brand: var(--surface-orimap); --logo: var(--orimap-brand); }
 :root[data-brand=drive] { --primary: var(--drive-primary); --deep: var(--drive-deep); --surface-brand: var(--surface-drive); --logo: var(--drive-brand); }
+:root[data-brand=course] { --primary: var(--course-primary); --deep: var(--course-deep); --surface-brand: var(--surface-course); --logo: var(--course-brand); }
 :root { --on-primary: #fff; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --sidebar: 264px; --topbar: 64px; --content: 920px; }
 :root[data-theme=dark] { --on-primary: #000; }
 
@@ -57,7 +58,9 @@ button { font: inherit; color: inherit; }
 :root[data-brand=orimap][data-theme=light] [data-logo=orimap-lys],
 :root[data-brand=orimap][data-theme=dark] [data-logo=orimap-mork],
 :root[data-brand=drive][data-theme=light] [data-logo=drive-lys],
-:root[data-brand=drive][data-theme=dark] [data-logo=drive-mork] { display: block; }
+:root[data-brand=drive][data-theme=dark] [data-logo=drive-mork],
+:root[data-brand=course][data-theme=light] [data-logo=course-lys],
+:root[data-brand=course][data-theme=dark] [data-logo=course-mork] { display: block; }
 
 .topnav { display: flex; align-self: stretch; gap: 4px; }
 .topnav a {
@@ -145,6 +148,9 @@ pre.code code { background: none; padding: 0; font-size: 13px; }
 }
 :root[data-brand=orimap] .hero {
   background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/kart.jpg) center right / cover;
+}
+:root[data-brand=course] .hero {
+  background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/loype.jpg) center right / cover;
 }
 .hero-text { padding: 56px; max-width: 600px; }
 .eyebrow { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; opacity: .85; margin: 0 0 8px; }
@@ -294,7 +300,9 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
 :root[data-brand=orimap][data-theme=light] .example [data-example=orimap-light],
 :root[data-brand=orimap][data-theme=dark] .example [data-example=orimap-dark],
 :root[data-brand=drive][data-theme=light] .example [data-example=drive-light],
-:root[data-brand=drive][data-theme=dark] .example [data-example=drive-dark] { display: block; }
+:root[data-brand=drive][data-theme=dark] .example [data-example=drive-dark],
+:root[data-brand=course][data-theme=light] .example [data-example=course-light],
+:root[data-brand=course][data-theme=dark] .example [data-example=course-dark] { display: block; }
 .example figcaption { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
 
 /* ------------------------------------------------------------ komponenter */
@@ -362,7 +370,7 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
 
 /* ------------------------------------------------------------ smalt */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .topnav, .text-link { display: none; }
   .menu-button { display: block; }
   .layout.with-sidebar { grid-template-columns: minmax(0, 1fr); }
@@ -377,9 +385,10 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
   main { padding: 24px 24px 48px; }
 }
 @media (max-width: 700px) {
-  .topbar { gap: 12px; padding: 0 12px; }
+  .topbar { gap: 8px; padding: 0 12px; }
+  .controls { gap: 8px; }
   .wordmark, span.version, select.version { display: none; }
-  .segmented button { padding: 4px 9px; }
+  .segmented button { padding: 4px 7px; font-size: 13px; }
   main { padding: 20px 16px 40px; }
   h1 { font-size: 32px; line-height: 38px; }
   .hero { min-height: 0; }
@@ -389,4 +398,11 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
   .space-row { grid-template-columns: 80px 1fr; }
   .space-row > span:last-child { grid-column: 1 / -1; color: var(--ink-muted); }
   .pager { grid-template-columns: 1fr; }
+}
+/* Fire merkevarer får plass på den smaleste telefonen. */
+@media (max-width: 420px) {
+  .segmented { padding: 2px; }
+  .segmented button { padding: 4px 6px; font-size: 12px; }
+  .icon-button { width: 32px; height: 32px; }
+  .menu-button { padding: 6px; margin-left: -6px; }
 }

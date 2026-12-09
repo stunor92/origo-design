@@ -6,14 +6,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 
 /**
- * De tre merkevarene i profilen. De deler kompassmerket, ordmerket, typografien og oppsettet, og det
- * eneste som skifter er aksentfargen: oransje for OriGo, rød for OriMap og petrol for OriDrive.
+ * Merkevarene i profilen. De deler kompassmerket, ordmerket, typografien og oppsettet, og det eneste
+ * som skifter er aksentfargen: oransje for OriGo, rød for OriMap, petrol for OriDrive og løypelilla for
+ * OriCourse.
  * Fargene er de samme som i `brand/tokens.json`.
  */
 enum class OriBrand(val displayName: String) {
     OriGo("OriGo"),
     OriMap("OriMap"),
     OriDrive("OriDrive"),
+    OriCourse("OriCourse"),
 }
 
 /**
@@ -69,11 +71,23 @@ private val OriDrivePalette = BrandPalette(
     surfaceDark = Color(0xFF0C2228),
 )
 
+/** Løypelilla: fargen løypa trykkes i på et orienteringskart. */
+private val OriCoursePalette = BrandPalette(
+    logo = Color(0xFFA0259F),
+    primaryLight = Color(0xFF8E1F8D),
+    primaryDark = Color(0xFFE870E6),
+    deepLight = Color(0xFF4F0F4E),
+    deepDark = Color(0xFFF5BEF3),
+    surfaceLight = Color(0xFFF8E6F8),
+    surfaceDark = Color(0xFF241225),
+)
+
 val OriBrand.palette: BrandPalette
     get() = when (this) {
         OriBrand.OriGo -> OriGoPalette
         OriBrand.OriMap -> OriMapPalette
         OriBrand.OriDrive -> OriDrivePalette
+        OriBrand.OriCourse -> OriCoursePalette
     }
 
 /** Merkevaren [OriGoTheme] tegner med. [primaryColor] og [backgroundOrange] følger den. */
@@ -91,7 +105,7 @@ fun brandSurfaceColor(
 ): Color = brand.palette.surface(darkTheme)
 
 /**
- * Fargesettet for OriMap og OriDrive, avledet av OriGos: samme roller, med merkevarens grensesnittfarge
+ * Fargesettet for OriMap, OriDrive og OriCourse, avledet av OriGos: samme roller, med merkevarens grensesnittfarge
  * der OriGo har oransje, og flatene tonet mot merkevarens flate i stedet for mot fersken. Forholdene er
  * de samme som mellom OriGos egne flater, så kontrastene holder på samme måte.
  */

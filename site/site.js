@@ -36,7 +36,7 @@
   // ---------------------------------------------------------------- merkevare og tema
 
   var favicon = document.querySelector("link[rel=icon]");
-  var faviconFile = { origo: "origo", orimap: "orimap", drive: "oridrive" };
+  var faviconFile = { origo: "origo", orimap: "orimap", drive: "oridrive", course: "oricourse" };
   var themeNames = { light: "Lyst tema", dark: "Mørkt tema", system: "Tema som systemet" };
   var themeOrder = ["light", "dark", "system"];
   var dark = matchMedia("(prefers-color-scheme: dark)");
