@@ -8,8 +8,9 @@ The design system shared by **OriGo**, **OriMap** and **OriDrive**: one profile,
   fields, filter panels, banners, pickers, the adaptive list/detail layout, the photo crop sheet, …).
 - [`brand/`](brand/) is the profile outside code: the tokens (`tokens.json`), the logos as PNG, the forest photo and
   the guide to colours, type and logo use (in Norwegian).
-- [`site/`](site/) and [`scripts/build-site.py`](scripts/build-site.py) make the design system's web page, at
-  <https://stunor92.github.io/origo-design/>: colours, type, logos, icons and components, all read from the sources
+- [`site/`](site/) and [`scripts/build-site.py`](scripts/build-site.py) make the design system's web page,
+  **Kompass**, at <https://stunor92.github.io/origo-design/>: getting started, the profile (colours, type, logos,
+  layout, photo), icons, a page per component with its examples live, and the playground, all read from the sources
   above, with a switch between the three brands and light and dark.
 
 ## Use it
@@ -121,7 +122,8 @@ python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/
 ```
 
 The component pictures are rendered by `ShowcaseTest` in every brand and theme, from `showcaseExamples` in the
-`showcase` module. Without them the page shows the components without pictures; with them:
+`showcase` module. The page shows them while the live examples load and in browsers without WasmGC; without them
+and without the playground, the component pages have no examples. With them:
 
 ```bash
 ./kotlin test -m showcase -p jvm --jvm-args=-Dorigo.showcase.dir=/tmp/origo-examples
@@ -132,8 +134,10 @@ python3 scripts/build-site.py /tmp/origo-site --examples /tmp/origo-examples && 
 ```
 
 The same examples run live in the browser in the playground (`playground`, a Compose wasm app), with brand, theme,
-width and each example's own parameters (`ShowcaseScope`) as controls. The page puts it under `lekeplass/`, and each
-example links to it («Prøv live»). It needs a browser with WasmGC (Chrome, Firefox, Safari 18.2 or newer). With it:
+width and each example's own parameters (`ShowcaseScope`) as controls. The page puts it under `lekeplass/app/`: each
+component page shows its own examples live with their parameters (`?komponent=…`), and «Lekeplass» in the menu shows
+all of them (`?innebygd`). The page's brand and theme switch reaches both. It needs a browser with WasmGC (Chrome,
+Firefox, Safari 18.2 or newer). With it:
 
 ```bash
 ./kotlin build -m playground -v release

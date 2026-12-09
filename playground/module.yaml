@@ -1,7 +1,7 @@
-# Playgrounden på nettsiden: hvert eksempel i `showcaseExamples`, tegnet live med biblioteket i
-# nettleseren, med merkevare, tema, bredde og eksemplets egne parametere. Bygges med
+# Lekeplassen på nettsiden (Kompass): hvert eksempel i `showcaseExamples`, tegnet live med biblioteket
+# i nettleseren, med merkevare, tema, bredde og eksemplets egne parametere. Bygges med
 # `./kotlin build -m playground -v release`; `scripts/build-site.py --playground` legger den under
-# lekeplass/ på nettsiden.
+# lekeplass/app/, der Lekeplass-siden og komponentsidene viser den (se main.kt).
 product: wasm-js/app
 
 dependencies:

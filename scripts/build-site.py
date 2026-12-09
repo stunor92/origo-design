@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Bygger designsystemets nettside: farger, typografi, logoer, ikoner, komponenter og profilen.
+"""Bygger Kompass, designsystemets nettside: kom i gang, profilen, ikonene, komponentene og lekeplassen.
 
-Siden lages fra kildene som allerede står i repoet, så den aldri forteller noe annet enn koden:
+Hver del er en side i sin egen mappe (profil/farger/, komponenter/AccentCard/, …), og alle lenker går fra
+roten av utgaven (<base>). Siden lages fra kildene som allerede står i repoet, så den aldri forteller noe annet enn koden:
 
   - fargene, typografien, avstandene og hjørnene fra brand/tokens.json,
   - teksten fra brand/README.md (hver «## »-seksjon havner på sin side),
   - logoene fra brand/logoer/ og bildene fra brand/bilder/,
   - ikonene fra stiene og KDoc-en i OrigoIcons.kt,
   - komponentene fra de offentlige @Composable-funksjonene og KDoc-en deres,
-  - eksemplene på komponentene fra bildene ShowcaseTest tegner (valgfritt, med --examples),
-  - playgrounden, der eksemplene kan prøves live (valgfritt, med --playground: mappa
-    `./kotlin build -m playground -v release` bygger, som legges under lekeplass/),
+  - eksemplene live fra playgrounden (valgfritt, med --playground: mappa
+    `./kotlin build -m playground -v release` bygger, som legges under lekeplass/app/): hele på
+    Lekeplass-siden og eksemplene på hver komponent på komponentsiden,
+  - bildene ShowcaseTest tegner av eksemplene, som vises til de er lastet live og i nettlesere uten
+    WasmGC (valgfritt, med --examples),
   - versjonen fra design/module.yaml.
 
 Lenkene til kilden peker på --ref (main som standard; en release bygges med taggen sin).
@@ -49,7 +52,7 @@ REPO_URL = "https://github.com/stunor92/origo-design"
 PAGES_URL = "https://stunor92.github.io/origo-design/"
 # Git-refen lenkene til kilden peker på; settes med --ref.
 REF = "main"
-# Om siden har playgrounden (--playground), så eksemplene lenker dit.
+# Om siden har lekeplassen (--playground), så komponentsidene viser eksemplene live.
 PLAYGROUND = False
 
 
@@ -101,8 +104,9 @@ def inline(text: str, link_base: str) -> str:
 
 
 def markdown(text: str, link_base: str) -> str:
-    """Avsnitt, punktlister og overskrifter fra ### og ned. Nok for brand/README.md."""
+    """Avsnitt, punktlister, kodeblokker (```) og overskrifter fra ### og ned. Nok for brand/README.md."""
     blocks, para, items = [], [], []
+    code: list[str] | None = None
 
     def flush():
         if para:
@@ -115,7 +119,17 @@ def markdown(text: str, link_base: str) -> str:
 
     for line in text.splitlines():
         stripped = line.strip()
-        if not stripped:
+        if code is not None:
+            if stripped.startswith("```"):
+                blocks.append(f'<pre class="code"><code>{esc(chr(10).join(code))}</code></pre>')
+                code = None
+            else:
+                code.append(line)
+            continue
+        if stripped.startswith("```"):
+            flush()
+            code = []
+        elif not stripped:
             flush()
         elif stripped.startswith("#"):
             flush()
@@ -479,36 +493,122 @@ def example_figure(example: dict) -> str:
         f'width="{example["width"]}" alt="" loading="lazy">'
         for site_brand, file_brand in EXAMPLE_BRANDS.items() for theme in ("light", "dark")
     )
-    title = esc(example["title"]) if example.get("title") else ""
-    # Id-en er den samme i playgrounden: komponenten og nummeret blant eksemplene på den.
-    live = f'<a class="try" href="lekeplass/#{esc(example["file"])}">Prøv live</a>' if PLAYGROUND else ""
-    caption = f"<figcaption>{title}{live}</figcaption>" if title or live else ""
-    return f'<figure class="example" style="--example-width:{example["width"]}px">{imgs}{caption}</figure>'
+    title = f'<figcaption>{esc(example["title"])}</figcaption>' if example.get("title") else ""
+    return f'<figure class="example" style="--example-width:{example["width"]}px">{imgs}{title}</figure>'
 
 
-def component_section(components: list[dict], examples: dict[str, list[dict]]) -> str:
-    groups: dict[str, list[dict]] = {}
+def component_slug(name: str) -> str:
+    return f"komponenter/{name}/"
+
+
+def group_label(folder: str) -> str:
+    """«Skjema (form/)» → «Skjema», til menyen og brødsmulene."""
+    return re.sub(r"\s*\(.*\)$", "", dict(COMPONENT_DIRS)[folder])
+
+
+def merged_components(components: list[dict]) -> list[dict]:
+    """Én side per navn: funksjoner med samme navn (overlastinger) slås sammen, i rekkefølgen
+    COMPONENT_DIRS og så alfabetisk, som i menyen."""
+    by_name: dict[str, dict] = {}
     for c in components:
-        groups.setdefault(c["group"], []).append(c)
-    titles = dict(COMPONENT_DIRS)
-    out = []
-    for folder, _ in COMPONENT_DIRS:
-        if folder not in groups:
+        if c["name"] in by_name:
+            merged = by_name[c["name"]]
+            merged["sources"].append((c["path"], c["line"]))
+            if c["doc"] and c["doc"] not in merged["docs"]:
+                merged["docs"].append(c["doc"])
             continue
-        rows = []
-        # Komponentene med eksempel først, så det man kan se står øverst.
-        for c in sorted(groups[folder], key=lambda c: (c["name"] not in examples, c["name"].lower())):
-            doc = kdoc_html(c["doc"]) if c["doc"] else '<p class="muted">Ingen beskrivelse i koden.</p>'
-            shown = examples.get(c["name"], [])
-            figures = "".join(example_figure(e) for e in shown)
-            wide = " wide" if any(e["width"] > 560 for e in shown) else ""
-            rows.append(
-                f'<article class="component{wide}" id="komponent-{esc(c["name"])}"><h4><code>{esc(c["name"])}</code>'
-                f'<a class="source" href="{blob_url(c["path"])}#L{c["line"]}">{esc(Path(c["path"]).name)}</a></h4>'
-                f'{figures}{doc}</article>'
+        by_name[c["name"]] = {**c, "sources": [(c["path"], c["line"])], "docs": [c["doc"]] if c["doc"] else []}
+    order = [folder for folder, _ in COMPONENT_DIRS]
+    return sorted(by_name.values(), key=lambda c: (order.index(c["group"]), c["name"].lower()))
+
+
+def lead_and_rest(doc: str) -> tuple[str, str]:
+    """Første avsnitt av KDoc-en som ingress, resten under."""
+    parts = re.split(r"\n\s*\n", doc.strip(), maxsplit=1)
+    return parts[0], (parts[1] if len(parts) > 1 else "")
+
+
+def first_sentence(doc: str) -> str:
+    lead = " ".join(lead_and_rest(doc)[0].split())
+    m = re.match(r"(.+?[.!?])(\s|$)", lead)
+    return m.group(1) if m else lead
+
+
+def components_overview(components: list[dict], examples: dict[str, list[dict]]) -> str:
+    out = []
+    for folder, title in COMPONENT_DIRS:
+        cards = []
+        for c in components:
+            if c["group"] != folder:
+                continue
+            summary = kdoc_html(first_sentence(c["docs"][0])) if c["docs"] else '<p class="muted">Ingen beskrivelse i koden.</p>'
+            live = '<span class="badge">Live</span>' if c["name"] in examples else ""
+            cards.append(
+                f'<a class="component-card" href="{component_slug(c["name"])}">'
+                f'<span class="component-card-head"><code>{esc(c["name"])}</code>{live}</span>{summary}</a>'
             )
-        out.append(f'<h3>{esc(titles[folder])}</h3><div class="component-list">{"".join(rows)}</div>')
-    return "\n".join(out)
+        if cards:
+            out.append(
+                f'<section class="component-group" id="{esc(folder.replace("/", "-"))}"><h2>{esc(group_label(folder))}</h2>'
+                f'<div class="component-grid">{"".join(cards)}</div></section>'
+            )
+    return "".join(out)
+
+
+def live_section(c: dict, examples: dict[str, list[dict]]) -> str:
+    """Eksemplene på komponenten ([examples]: navnet mot bildene, en tom liste når de ikke er tegnet). Med
+    playgrounden: live i en ramme (site.js lager den), med bildene til den er klar og i nettlesere uten
+    WasmGC. Uten: bare bildene."""
+    if c["name"] not in examples:
+        return ""
+    shown = examples[c["name"]]
+    figures = "".join(example_figure(e) for e in shown)
+    if not PLAYGROUND:
+        return f'<section class="live static" aria-label="Eksempler">{figures}</section>'
+    return (
+        f'<section class="live" aria-label="Live eksempler" data-component="{esc(c["name"])}" '
+        f'data-src="lekeplass/app/?komponent={esc(c["name"])}">'
+        f'<div class="live-fallback">{figures or "<p class=muted>Laster …</p>"}</div></section>'
+    )
+
+
+def component_page(c: dict, examples: dict[str, list[dict]], prev: dict | None, nxt: dict | None) -> str:
+    docs = c["docs"]
+    lead, rest = lead_and_rest(docs[0]) if docs else ("", "")
+    more = [rest] + docs[1:] if rest else docs[1:]
+    sources = "".join(
+        f'<a class="ghost" href="{blob_url(path)}#L{line}">{esc(Path(path).name)}:{line}</a>' for path, line in c["sources"]
+    )
+    try_link = (
+        f'<a class="primary" href="lekeplass/#{esc(c["name"])}-1">Åpne i lekeplassen</a>'
+        if PLAYGROUND and c["name"] in examples else ""
+    )
+    lead_html = f'<div class="lead">{kdoc_html(lead)}</div>' if lead else '<p class="lead muted">Ingen beskrivelse i koden.</p>'
+    usage = "".join(f'<div class="prose">{kdoc_html(d)}</div>' for d in more if d.strip())
+    pager = '<nav class="pager" aria-label="Forrige og neste">'
+    pager += (f'<a class="prev" href="{component_slug(prev["name"])}"><small>Forrige</small>{esc(prev["name"])}</a>'
+              if prev else "<span></span>")
+    pager += (f'<a class="next" href="{component_slug(nxt["name"])}"><small>Neste</small>{esc(nxt["name"])}</a>'
+              if nxt else "<span></span>")
+    pager += "</nav>"
+    return (
+        f'<nav class="crumbs" aria-label="Brødsmuler"><a href="komponenter/">Komponenter</a>'
+        f'<span aria-hidden="true">/</span><a href="komponenter/#{esc(c["group"].replace("/", "-"))}">{esc(group_label(c["group"]))}</a></nav>'
+        f'<header class="page-head"><h1><code>{esc(c["name"])}</code></h1><div class="actions">{try_link}{sources}</div></header>'
+        f'{lead_html}{live_section(c, examples)}'
+        + (f'<h2>Bruk</h2>{usage}' if usage else "")
+        + pager
+    )
+
+
+def components_sidebar(components: list[dict], examples: dict[str, list[dict]]) -> list:
+    groups = [("", [("komponenter/", "Oversikt", "")])]
+    for folder, _ in COMPONENT_DIRS:
+        links = [(component_slug(c["name"]), c["name"], "live" if c["name"] in examples else "")
+                 for c in components if c["group"] == folder]
+        if links:
+            groups.append((group_label(folder), links))
+    return groups
 
 
 def equipment_section() -> str:
@@ -573,6 +673,42 @@ def brand_cards(descriptions: dict) -> str:
     return f'<div class="brand-grid">{"".join(cards)}</div>'
 
 
+# Hovedmenyen øverst: (sti, navn). Hver side hører til én av dem.
+TOP_NAV = [
+    ("kom-i-gang/", "Kom i gang"),
+    ("profil/", "Profil"),
+    ("ikoner/", "Ikoner"),
+    ("komponenter/", "Komponenter"),
+    ("lekeplass/", "Lekeplass"),
+]
+# Ikonene fra OrigoIcons på kortene på forsiden.
+HOME_CARDS = [
+    ("kom-i-gang/", "Guide", "Kom i gang", "Legg biblioteket til i appen og velg merkevaren."),
+    ("profil/", "Image", "Profil", "Merkevarene, farger, typografi, logoer, oppsett og foto."),
+    ("profil/farger/", "Dot", "Farger", "{colors} tokens i lyst og mørkt tema, med kontrasten."),
+    ("ikoner/", "Control", "Ikoner", "{icons} symboler tegnet på samme rutenett, til nedlasting."),
+    ("komponenter/", "Table", "Komponenter", "{components} komponenter, {live} av dem med eksempler{how}."),
+    ("lekeplass/", "Play", "Lekeplass", "Prøv hver komponent i alle merkevarene, temaene og breddene."),
+]
+
+
+def sidebar_html(groups: list, current: str) -> str:
+    out = []
+    for title, links in groups:
+        items = "".join(
+            f'<a href="{href}"{" aria-current=page" if href == current else ""}>{esc(label)}'
+            f'{"<span class=dot title=Live></span>" if badge == "live" else ""}</a>'
+            for href, label, badge in links
+        )
+        heading = f"<h2>{esc(title)}</h2>" if title else ""
+        out.append(f'<div class="side-group">{heading}{items}</div>')
+    return "".join(out)
+
+
+def page_root(path: str) -> str:
+    return "../" * path.count("/") or "./"
+
+
 def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | None = None) -> None:
     tokens = json.loads((BRAND / "tokens.json").read_text(encoding="utf-8"))
     color_tokens = tokens["color"]["tokens"]
@@ -584,7 +720,12 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
     icons = parse_icons()
     components = parse_components()
     examples = load_examples(examples_dir, components)
+    # Uten bildene vet playgrounden likevel hvilke komponenter som har eksempler: navnene i showcaseExamples.
+    live_names = set(examples) | (showcase_components() if PLAYGROUND else set())
+    live = {name: examples.get(name, []) for name in live_names}
+    merged = merged_components(components)
     version = library_version()
+    icon_by_name = {i["name"]: i for i in icons}
 
     def readme(title: str) -> str:
         text = sections.pop(title, "")
@@ -594,34 +735,85 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         line for line in intro.splitlines() if not line.strip().startswith("- **") and line.strip() != "Tre merkevarer, én profil."
     )
 
-    pages = [
-        ("merkevarene", "Merkevarene", brand_cards(descriptions)
+    # (sti, toppmeny, tittel, innhold); sidene i Profil får menyen sin til venstre.
+    profile = [
+        ("profil/", "Merkevarene", brand_cards(descriptions)
          + f'<div class="prose">{markdown(intro_rest, blob_url("brand/"))}</div>'
-         + (f'<h3>Prinsipper</h3>{readme("Prinsipper")}' if "Prinsipper" in sections else "")),
-        ("farger", "Farger", readme("Farger") + color_section(color_tokens)),
-        ("typografi", "Typografi", readme("Typografi") + type_section(tokens["type"])),
-        ("logoer", "Logoer", readme("Logo") + logo_section()),
-        ("ikoner", "Ikoner", readme("Ikoner") + icon_section(icons)),
-        ("oppsett", "Oppsett", readme("Oppsett") + space_section(tokens)),
-        ("foto", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriDrive")
+         + (f'<h2>Prinsipper</h2>{readme("Prinsipper")}' if "Prinsipper" in sections else "")),
+        ("profil/farger/", "Farger", readme("Farger") + color_section(color_tokens)),
+        ("profil/typografi/", "Typografi", readme("Typografi") + type_section(tokens["type"])),
+        ("profil/logoer/", "Logoer", readme("Logo") + logo_section()),
+        ("profil/oppsett/", "Oppsett", readme("Oppsett") + space_section(tokens)),
+        ("profil/foto/", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriDrive")
          + photo("kart.jpg", "Et oppdiktet orienteringskart med en løype", "OriMap")),
-        ("komponenter", "Komponenter", readme("Komponenter") + component_section(components, examples)),
-        ("illustrasjoner", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()),
+        ("profil/illustrasjoner/", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()
+         + '<p class="see-also">Se også <a href="komponenter/Illustration/"><code>Illustration</code></a> og '
+           '<a href="komponenter/EquipmentIllustration/"><code>EquipmentIllustration</code></a>, live.</p>'),
     ]
-    # Det som står igjen i README-en får egne sider, så ingenting faller bort når teksten vokser.
+    getting_started = readme("Kom i gang")
+    icons_intro = readme("Ikoner")
+    components_intro = readme("Komponenter")
+    # Det som står igjen i README-en får egne sider i Profil, så ingenting faller bort når teksten vokser.
     for title in list(sections):
         slug = re.sub(r"[^a-z0-9]+", "-", title.lower().replace("æ", "ae").replace("ø", "o").replace("å", "a")).strip("-")
-        pages.append((slug, title, readme(title)))
+        profile.append((f"profil/{slug}/", title, readme(title)))
+    profile_sidebar = [("", [(path, title, "") for path, title, _ in profile])]
 
-    nav = "".join(f'<a href="#{slug}">{esc(title)}</a>' for slug, title, _ in pages)
-    body = "".join(
-        f'<section id="{slug}" class="page"><h2>{esc(title)}</h2>{content}</section>' for slug, title, content in pages
+    pages = []  # (sti, toppmeny, tittel, innhold, meny til venstre, ekstra i bunnen)
+
+    # Forsiden.
+    counts = {"colors": len(color_tokens), "icons": len(icons), "components": len(merged),
+              "live": sum(1 for c in merged if c["name"] in live), "how": " live" if PLAYGROUND else ""}
+    cards = "".join(
+        f'<a class="home-card" href="{href}">{icon_svg(icon_by_name[icon], " aria-hidden=\"true\"")}'
+        f'<h3>{esc(title)}</h3><p>{esc(text.format(**counts))}</p></a>'
+        for href, icon, title, text in HOME_CARDS
     )
+    home = (
+        '<section class="hero"><div class="hero-text">'
+        '<p class="eyebrow">Designsystemet til OriGo, OriMap og OriDrive</p>'
+        '<h1>Kompass</h1>'
+        '<p>Tre merkevarer, én profil. Farger, typografi, ikoner og komponenter, rett fra kildene i repoet, '
+        'og en lekeplass der du prøver komponentene live.</p>'
+        '<div class="hero-actions"><a class="primary" href="kom-i-gang/">Kom i gang</a>'
+        '<a class="ghost on-dark" href="lekeplass/">Åpne lekeplassen</a></div>'
+        '</div></section>'
+        f'<h2 class="section-title">Finn fram</h2><div class="home-grid">{cards}</div>'
+        f'<h2 class="section-title">Merkevarene</h2>{brand_cards(descriptions)}'
+    )
+    pages.append(("", "", "Kompass", home, None))
+
+    pages.append(("kom-i-gang/", "kom-i-gang/", "Kom i gang", getting_started or
+                  f'<pre class="code"><code>dependencies:\n  - no.stunor.origo:origo-design:{esc(version)}</code></pre>', None))
+    for path, title, content in profile:
+        pages.append((path, "profil/", title, content, profile_sidebar))
+    pages.append(("ikoner/", "ikoner/", "Ikoner", icons_intro + icon_section(icons), None))
+    component_sidebar = components_sidebar(merged, live)
+    pages.append(("komponenter/", "komponenter/", "Komponenter",
+                  components_intro + components_overview(merged, live), component_sidebar))
+    for index, c in enumerate(merged):
+        prev = merged[index - 1] if index > 0 else None
+        nxt = merged[index + 1] if index + 1 < len(merged) else None
+        pages.append((component_slug(c["name"]), "komponenter/", c["name"], component_page(c, live, prev, nxt), component_sidebar))
+    if PLAYGROUND:
+        playground_page = ('<div class="playground-frame"><iframe title="Lekeplassen" data-src="lekeplass/app/?innebygd" '
+                           'allow="clipboard-write"></iframe></div>')
+    else:
+        playground_page = (
+            '<h1>Lekeplass</h1><div class="prose"><p>Lekeplassen er ikke bygd med denne utgaven av siden. Bygg den med '
+            '<code>./kotlin build -m playground -v release</code> og gi mappa til <code>scripts/build-site.py --playground</code>.</p></div>'
+        )
+    pages.append(("lekeplass/", "lekeplass/", "Lekeplass", playground_page, None))
+
     header_logos = "".join(
-        f'<img class="brand-logo" data-logo="{token_id}-{variant}" src="site/logoer/{file_id}-ordmerke-{variant}.png" alt="{name}">'
-        for token_id, file_id, name, _ in BRANDS for variant in ("lys", "mork")
+        f'<img class="brand-logo" data-logo="{token_id}-{variant}" src="site/logoer/{file_id}-merke-{variant}.png" alt="">'
+        for token_id, file_id, _, _ in BRANDS for variant in ("lys", "mork")
     )
     brand_options = "".join(f'<button data-set-brand="{t}">{n}</button>' for t, _, n, _ in BRANDS)
+    theme_icons = "".join(
+        f'<span data-theme-icon="{choice}">{icon_svg(icon_by_name[name], " aria-hidden=\"true\"")}</span>'
+        for choice, name in (("light", "Sun"), ("dark", "Moon"), ("system", "ThemeSystem"))
+    )
     # Hvert symbol med familien sin (grunnsymbolet og variantene, med tilstanden), så dialogen viser dem sammen.
     family_of = {}
     for _, _, families in icon_families(icons):
@@ -638,30 +830,66 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         },
         ensure_ascii=False,
     ).replace("</", "<\\/")
+    # Lenkene fra den gamle siden, der alt lå på én side med ankere: #farger, #komponent-AccentCard, #ikon-Bus.
+    old_anchors = {"merkevarene": "profil/", "kom-i-gang": "kom-i-gang/", "ikoner": "ikoner/", "komponenter": "komponenter/"}
+    old_anchors.update({path.split("/")[1]: path for path, _, _ in profile if path != "profil/"})
+    old_anchors.update({"foto": "profil/foto/", "logoer": "profil/logoer/"})
 
     template = (SITE / "index.html").read_text(encoding="utf-8")
-    page = (
-        template.replace("{{CSS_VARS}}", css_variables(color_tokens))
-        .replace("{{VERSION}}", esc(version))
-        .replace("{{HEADER_LOGOS}}", header_logos)
-        .replace("{{BRAND_OPTIONS}}", brand_options)
-        .replace("{{NAV}}", nav)
-        .replace("{{BODY}}", body)
-        .replace("{{ICON_DATA}}", icon_data)
-        .replace("{{REPO_URL}}", REPO_URL)
-        .replace("{{PAGES_URL}}", PAGES_URL)
-        .replace("{{PLAYGROUND_LINK}}", '<a href="lekeplass/">Playground</a>' if PLAYGROUND else "")
-        .replace("{{ICONS_URL}}", blob_url(ICONS_KT.relative_to(ROOT).as_posix()))
+    dialog = (SITE / "icon-dialog.html").read_text(encoding="utf-8")
+    footer = (
+        f'<footer class="footer"><span>Kompass · bygd fra <a href="{REPO_URL}">stunor92/origo-design</a> · '
+        f'versjon {esc(version)}</span><span><a href="site/tokens.json">tokens.json</a> · '
+        f'<a href="{REPO_URL}/releases">Versjoner</a></span></footer>'
     )
-    leftover = re.findall(r"\{\{\w+\}\}", page)
-    if leftover:
-        raise SystemExit(f"Ufylte felt i site/index.html: {', '.join(sorted(set(leftover)))}")
 
     out.mkdir(parents=True, exist_ok=True)
+    for folder in ["site", "lekeplass", "kom-i-gang", "profil", "ikoner", "komponenter"]:
+        if (out / folder).exists():
+            shutil.rmtree(out / folder)
+
+    for path, section, title, content, sidebar in pages:
+        top = "".join(
+            f'<a href="{href}"{" aria-current=true" if href == section else ""}>{esc(label)}</a>' for href, label in TOP_NAV
+        )
+        side = sidebar_html(sidebar, path) if sidebar else ""
+        layout = "with-sidebar" if sidebar else ("playground" if path == "lekeplass/" else "plain")
+        heading = "" if path in ("", "lekeplass/") or path.startswith("komponenter/") and path != "komponenter/" else f"<h1>{esc(title)}</h1>"
+        extra, scripts = "", ""
+        if path == "ikoner/":
+            extra = dialog
+            scripts = (f'<script>window.ORIGO_ICONS = {icon_data}; window.ORIGO_ICONS_URL = '
+                       f'"{blob_url(ICONS_KT.relative_to(ROOT).as_posix())}";</script>')
+        if path == "":
+            scripts = f"<script>window.ORIGO_OLD_ANCHORS = {json.dumps(old_anchors)};</script>"
+        main = f'{heading}{content}{"" if path == "lekeplass/" else footer}'
+        page = (
+            template.replace("{{CSS_VARS}}", css_variables(color_tokens))
+            .replace("{{ROOT}}", page_root(path))
+            .replace("{{PATH}}", path)
+            .replace("{{TITLE}}", esc("Kompass · designsystemet til OriGo, OriMap og OriDrive" if not path else f"{title} · Kompass"))
+            .replace("{{VERSION}}", esc(version))
+            .replace("{{HEADER_LOGOS}}", header_logos)
+            .replace("{{BRAND_OPTIONS}}", brand_options)
+            .replace("{{THEME_ICONS}}", theme_icons)
+            .replace("{{TOPNAV}}", top)
+            .replace("{{SIDEBAR}}", side)
+            .replace("{{LAYOUT}}", layout)
+            .replace("{{REPO_URL}}", REPO_URL)
+            .replace("{{EXTRA}}", extra)
+            .replace("{{SCRIPTS}}", scripts)
+            .replace("{{PLAYGROUND}}", "true" if PLAYGROUND else "false")
+            .replace("{{MAIN}}", main)
+        )
+        leftover = re.findall(r"\{\{\w+\}\}", page)
+        if leftover:
+            raise SystemExit(f"Ufylte felt i site/index.html: {', '.join(sorted(set(leftover)))}")
+        target = out / path / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page, encoding="utf-8")
+
     assets = out / "site"
-    if assets.exists():
-        shutil.rmtree(assets)
-    shutil.copytree(SITE, assets, ignore=shutil.ignore_patterns("index.html"))
+    shutil.copytree(SITE, assets, ignore=shutil.ignore_patterns("index.html", "icon-dialog.html"))
     shutil.copytree(BRAND / "logoer", assets / "logoer", ignore=shutil.ignore_patterns("*.md"))
     shutil.copytree(BRAND / "bilder", assets / "bilder", ignore=shutil.ignore_patterns("*.md"))
     shutil.copytree(EQUIPMENT_SVGS, assets / "illustrasjoner")
@@ -675,17 +903,20 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
             for e in shown:
                 for png in examples_dir.glob(f"{e['file']}-*.png"):
                     shutil.copy2(png, assets / "eksempler" / png.name)
-    playground = out / "lekeplass"
-    if playground.exists():
-        shutil.rmtree(playground)
     if playground_dir is not None:
-        shutil.copytree(playground_dir, playground)
-    (out / "index.html").write_text(page, encoding="utf-8")
+        shutil.copytree(playground_dir, out / "lekeplass" / "app")
     count = sum(len(v) for v in examples.values())
     print(
-        f"Skrev siden til {out}: {len(icons)} ikoner, {len(color_tokens)} farger, {len(components)} komponenter, "
-        f"{count} eksempler."
+        f"Skrev Kompass til {out}: {len(pages)} sider, {len(icons)} ikoner, {len(color_tokens)} farger, "
+        f"{len(merged)} komponenter ({counts['live']} live), {count} eksempelbilder"
+        f"{', med lekeplassen' if PLAYGROUND else ''}."
     )
+
+
+def showcase_components() -> set[str]:
+    """Komponentene som har et eksempel i showcaseExamples, lest fra kilden."""
+    source = (ROOT / "showcase/src/no/stunor/origo/ui/showcase/ShowcaseExamples.kt").read_text(encoding="utf-8")
+    return set(re.findall(r'ShowcaseExample\("(\w+)"', source))
 
 
 def main() -> None:

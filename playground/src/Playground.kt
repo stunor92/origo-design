@@ -52,9 +52,9 @@ import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.OriGoTheme
 
 /** Et eksempel med id-en nettsiden og bildene bruker: komponenten og nummeret blant eksemplene på den. */
-private class Entry(val id: String, val example: ShowcaseExample)
+internal class Entry(val id: String, val example: ShowcaseExample)
 
-private val entries: List<Entry> = run {
+internal val entries: List<Entry> = run {
     val counters = mutableMapOf<String, Int>()
     showcaseExamples.map { example ->
         val index = (counters[example.component] ?: 0) + 1
@@ -73,11 +73,21 @@ private fun find(id: String?): Int {
 
 private val WideMinWidth = 900.dp
 
+/**
+ * Hele playgrounden: lista over eksemplene, eksemplet og parameterne. [topBar]: med merkevare og tema
+ * øverst; uten når nettsiden rundt har dem (`?innebygd`).
+ */
 @Composable
-fun Playground(initial: String?, initialBrand: OriBrand, initialDark: Boolean, onSelect: (String) -> Unit) {
+fun Playground(
+    initial: String?,
+    brand: OriBrand,
+    onBrand: (OriBrand) -> Unit,
+    dark: Boolean,
+    onDark: (Boolean) -> Unit,
+    onSelect: (String) -> Unit,
+    topBar: Boolean = true,
+) {
     var selected by remember { mutableStateOf(find(initial)) }
-    var brand by remember { mutableStateOf(initialBrand) }
-    var dark by remember { mutableStateOf(initialDark) }
     val entry = entries[selected]
     // Nye parametere og standardbredden for hvert eksempel.
     val controls = remember(selected) { ShowcaseControls() }
@@ -92,8 +102,10 @@ fun Playground(initial: String?, initialBrand: OriBrand, initialDark: Boolean, o
             BoxWithConstraints {
                 val wide = maxWidth >= WideMinWidth
                 Column(Modifier.fillMaxSize()) {
-                    TopBar(wide, brand, { brand = it }, dark, { dark = it })
-                    HorizontalDivider()
+                    if (topBar) {
+                        TopBar(wide, brand, onBrand, dark, onDark)
+                        HorizontalDivider()
+                    }
                     if (wide) {
                         Row(Modifier.fillMaxSize()) {
                             ExampleList(selected, select, Modifier.width(260.dp).fillMaxHeight())
@@ -217,7 +229,7 @@ private fun Preview(entry: Entry, controls: ShowcaseControls, width: Int, modifi
 }
 
 @Composable
-private fun Controls(entry: Entry, controls: ShowcaseControls, width: Int, onWidth: (Int) -> Unit) {
+internal fun Controls(entry: Entry, controls: ShowcaseControls, width: Int, onWidth: (Int) -> Unit) {
     Column(Modifier.padding(vertical = 8.dp)) {
         FormSection(header = "Visning") {
             FormIntRow(

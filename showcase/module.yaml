@@ -1,5 +1,5 @@
 # Eksemplene på komponentene: `showcaseExamples`, med parametere (`ShowcaseScope`). `ShowcaseTest`
-# tegner dem til bildene på nettsiden, og `playground` viser dem live i nettleseren. Publiseres ikke.
+# tegner dem til bildene nettsiden viser mens de laster, og `playground` viser dem live. Publiseres ikke.
 product:
   type: kmp/lib
   platforms: [jvm, wasmJs]
