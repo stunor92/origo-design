@@ -15,6 +15,33 @@ Løypelilla er fargen løypa trykkes i på et orienteringskart, så OriCourse kj
 
 Fargene står i [`tokens.json`](tokens.json) og i koden, i `design/.../ui/theme/Brand.kt` og `Color.kt`. Logoene ligger i [`logoer/`](logoer/) og som Compose-ressurser bak `BrandLogo`. Verdiene er de samme begge steder: endres én, endres begge.
 
+## Kom i gang
+
+Biblioteket heter `no.stunor.origo:origo-design` og ligger på GitHub Packages, som krever et token også for en offentlig pakke: et klassisk personlig token med `read:packages`. Med Kotlin Toolchain står det i `module.yaml`:
+
+```yaml
+repositories:
+  - id: origoDesign
+    url: https://maven.pkg.github.com/stunor92/origo-design
+    credentials:
+      file: ../github-packages.properties
+      usernameKey: username
+      passwordKey: password
+
+dependencies:
+  - no.stunor.origo:origo-design:<versjon>
+```
+
+Velg merkevaren i roten av appen. Alt under følger den: `MaterialTheme.colorScheme`, `primaryColor()`, `brandSurfaceColor()` og `BrandLogo()`.
+
+```kotlin
+OriGoTheme(darkTheme = isSystemInDarkTheme(), brand = OriBrand.OriMap) {
+    BrandLogo(Modifier.height(32.dp))
+}
+```
+
+Gradle, versjonene og hvordan siden bygges står i [README-en i repoet](../README.md). Komponentene kan prøves live i lekeplassen før de tas i bruk.
+
 ## Prinsipper
 
 - **Skogen er bakgrunnen, ikke mønsteret.** Foto får bære flatene — forsider, seksjonsskiller, hero. Resten av systemet er hvitt, svart og én farge. For OriMap er kartutsnittet et like gyldig bakgrunnsmotiv som skogen.
@@ -66,7 +93,7 @@ Alle ikoner i appene er OrigoIcons, Origos eget sett (`design/.../ui/icons/Origo
 
 ## Komponenter
 
-Komponentene i `design/.../ui/components/` og `design/.../ui/web/` er de delte byggeklossene i appene: `FormSection` med skjemaradene, `OptionSelector`, bannerne, listene, toppmenyen på web og resten. Finnes det en komponent for jobben, brukes den. Er den nesten riktig, får den en ny parameter. Bildene viser komponentene i merkevaren og temaet du har valgt øverst.
+Komponentene i `design/.../ui/components/` og `design/.../ui/web/` er de delte byggeklossene i appene: `FormSection` med skjemaradene, `OptionSelector`, bannerne, listene, toppmenyen på web og resten. Finnes det en komponent for jobben, brukes den. Er den nesten riktig, får den en ny parameter. Eksemplene på hver komponent er live: de følger merkevaren og temaet du har valgt øverst, og parameterne ved siden av kan endres.
 
 ## Illustrasjoner
 
