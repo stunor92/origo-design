@@ -13,6 +13,7 @@ fun main() {
             initialBrand = when (storedItem("origo-site-brand")) {
                 "orimap" -> OriBrand.OriMap
                 "drive" -> OriBrand.OriDrive
+                "course" -> OriBrand.OriCourse
                 else -> OriBrand.OriGo
             },
             initialDark = when (storedItem("origo-site-theme")) {

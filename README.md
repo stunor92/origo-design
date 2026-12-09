@@ -1,6 +1,6 @@
 # origo-design
 
-The design system shared by **OriGo**, **OriMap** and **OriDrive**: one profile, three accent colours.
+The design system shared by **OriGo**, **OriMap**, **OriDrive** and **OriCourse**: one profile, four accent colours.
 
 - [`design/`](design/) is a Compose Multiplatform library (Android, iOS, web/wasm, desktop JVM) published as
   `no.stunor.origo:origo-design`. It holds the theme and brand palettes, typography, `OrigoIcons`, the brand logos

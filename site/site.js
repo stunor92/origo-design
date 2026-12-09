@@ -21,7 +21,7 @@
   // ---------------------------------------------------------------- merkevare og tema
 
   var favicon = document.querySelector("link[rel=icon]");
-  var faviconFile = { origo: "origo", orimap: "orimap", drive: "oridrive" };
+  var faviconFile = { origo: "origo", orimap: "orimap", drive: "oridrive", course: "oricourse" };
 
   function markPressed() {
     document.querySelectorAll("[data-set-brand]").forEach(function (b) {

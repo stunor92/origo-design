@@ -1,11 +1,11 @@
 # Agent Instructions for origo-design
 
-This repository is the design system of OriGo, OriMap and OriDrive. It is a public library that other apps pin by
+This repository is the design system of OriGo, OriMap, OriDrive and OriCourse. It is a public library that other apps pin by
 version, so every change here is a change to their look. Read this file before changing anything.
 
 ## What lives here
 
-- `design/src/no/stunor/origo/ui/theme`: `OriGoTheme`, the colour schemes, `Brand.kt` (the three brands and their
+- `design/src/no/stunor/origo/ui/theme`: `OriGoTheme`, the colour schemes, `Brand.kt` (the four brands and their
   palettes), `Color.kt` (the colour helpers) and `Type.kt`.
 - `design/src/no/stunor/origo/ui/icons/OrigoIcons.kt`: the whole icon set.
 - `design/src/no/stunor/origo/ui/components/**`: the generic components (`form/` for the inset grouped form rows,

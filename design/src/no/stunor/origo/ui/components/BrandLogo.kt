@@ -10,6 +10,10 @@ import no.stunor.origo.ui.theme.OriBrand
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import origo.design.generated.resources.Res
+import origo.design.generated.resources.oricourse_merke_lys
+import origo.design.generated.resources.oricourse_merke_mork
+import origo.design.generated.resources.oricourse_ordmerke_lys
+import origo.design.generated.resources.oricourse_ordmerke_mork
 import origo.design.generated.resources.oridrive_merke_lys
 import origo.design.generated.resources.oridrive_merke_mork
 import origo.design.generated.resources.oridrive_ordmerke_lys
@@ -23,7 +27,7 @@ import origo.design.generated.resources.orimap_merke_mork
 import origo.design.generated.resources.orimap_ordmerke_lys
 import origo.design.generated.resources.orimap_ordmerke_mork
 
-/** Hvilken del av logoen: hele ordmerket («Origo», «Orimap», «Oridrive») eller kompass-O-en alene. */
+/** Hvilken del av logoen: hele ordmerket («Origo», «Orimap», «Oridrive», «Oricourse») eller kompass-O-en alene. */
 enum class BrandLogoKind { Wordmark, Mark }
 
 /**
@@ -42,6 +46,10 @@ fun brandLogoResource(brand: OriBrand, kind: BrandLogoKind, onDark: Boolean): Dr
     OriBrand.OriDrive -> when (kind) {
         BrandLogoKind.Wordmark -> if (onDark) Res.drawable.oridrive_ordmerke_mork else Res.drawable.oridrive_ordmerke_lys
         BrandLogoKind.Mark -> if (onDark) Res.drawable.oridrive_merke_mork else Res.drawable.oridrive_merke_lys
+    }
+    OriBrand.OriCourse -> when (kind) {
+        BrandLogoKind.Wordmark -> if (onDark) Res.drawable.oricourse_ordmerke_mork else Res.drawable.oricourse_ordmerke_lys
+        BrandLogoKind.Mark -> if (onDark) Res.drawable.oricourse_merke_mork else Res.drawable.oricourse_merke_lys
     }
 }
 

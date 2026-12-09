@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Designsystemet · OriGo, OriMap og OriDrive</title>
-<meta name="description" content="Farger, typografi, logoer, ikoner og komponenter i designsystemet til OriGo, OriMap og OriDrive.">
+<title>Designsystemet · OriGo, OriMap, OriDrive og OriCourse</title>
+<meta name="description" content="Farger, typografi, logoer, ikoner og komponenter i designsystemet til OriGo, OriMap, OriDrive og OriCourse.">
 <link rel="icon" href="site/logoer/origo-merke-lys.png">
 <style>{{CSS_VARS}}</style>
 <link rel="stylesheet" href="site/style.css">
@@ -13,7 +13,7 @@
   (function () {
     var d = document.documentElement;
     var brand = localStorage.getItem("origo-site-brand");
-    if (brand === "origo" || brand === "orimap" || brand === "drive") d.dataset.brand = brand;
+    if (brand === "origo" || brand === "orimap" || brand === "drive" || brand === "course") d.dataset.brand = brand;
     var theme = localStorage.getItem("origo-site-theme") || "system";
     d.dataset.themeChoice = theme;
     if (theme === "system") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -50,7 +50,7 @@
     <section class="hero">
       <div class="hero-text">
         <h1>Designsystemet</h1>
-        <p>Tre merkevarer, én profil. Farger, typografi, logoer, ikoner og komponenter for OriGo, OriMap og OriDrive, rett fra kildene i repoet.</p>
+        <p>Fire merkevarer, én profil. Farger, typografi, logoer, ikoner og komponenter for OriGo, OriMap, OriDrive og OriCourse, rett fra kildene i repoet.</p>
         <pre class="snippet"><code>repositories:
   - {{PAGES_URL}}
 dependencies:
