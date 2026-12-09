@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.17.0](https://github.com/stunor92/origo-design/compare/0.16.0...0.17.0) (2026-12-09)
+
+
+### Features
+
+* add map type icons and a supporting line in SelectMenu ([#41](https://github.com/stunor92/origo-design/issues/41)) ([ebfd0d3](https://github.com/stunor92/origo-design/commit/ebfd0d33a362ccdfd283efe2fc626efff5b40afa))
+* **theme:** add the OriCourse brand ([#38](https://github.com/stunor92/origo-design/issues/38)) ([6913c5c](https://github.com/stunor92/origo-design/commit/6913c5c1afdefccb41d96d3c2c0aeb1432bf6243))
+
 ## [0.16.0](https://github.com/stunor92/origo-design/compare/0.15.0...0.16.0) (2026-12-08)
 
 
