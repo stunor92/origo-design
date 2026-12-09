@@ -1142,6 +1142,52 @@ object OrigoIcons {
         )
     }
 
+    /**
+     * Skog: én gran, som skogkartet (ISOM). Samme gran som i [MiddleDistance] og [LongDistance], der to og
+     * tre graner er distansen.
+     */
+    val Forest: ImageVector by lazy {
+        icon(
+            name = "Forest",
+            strokes = listOf(
+                "M128 28L176 104H152L204 180H52L104 104H80z",
+                "M128 180V220",
+            ),
+        )
+    }
+
+    /**
+     * Innendørs: en plantegning sett ovenfra, med vegger og en døråpning, som innendørskartet (ISInOM).
+     * Med vilje uten tak, så den ikke leses som hjemmet ([Overview]).
+     */
+    val FloorPlan: ImageVector by lazy {
+        icon(
+            name = "FloorPlan",
+            strokes = listOf(
+                "M104 224H32V32H224V224H152",
+                "M128 32V96",
+                "M32 136H92",
+                "M136 136H224",
+            ),
+        )
+    }
+
+    /** Lekeplass: en sklie med stige, som skolekartet (skolegårdsnormen i ISSprOM). */
+    val Playground: ImageVector by lazy {
+        icon(
+            name = "Playground",
+            strokes = listOf(
+                "M48 216V64",
+                "M88 216V64",
+                "M48 112H88",
+                "M48 160H88",
+                "M48 64H104",
+                "M104 64C160 64 160 216 224 216",
+                "M24 216H48",
+            ),
+        )
+    }
+
     /** Klubben: et beachflagg, som klubbene setter opp på arenaen. */
     val Club: ImageVector by lazy {
         icon(
@@ -1888,7 +1934,7 @@ object OrigoIcons {
             Usb, Bluetooth, Devices, ChipReader, Numpad, QrCode, Camera, Torch, TorchOn, File, Document, ImageFile,
             CourseFile, Image, Link, Upload, Share, Copy, OverviewFilled, CalendarFilled, AccountFilled, ResultsFilled,
             ClubFilled, Sun, Moon, ThemeSystem, Help, Flask, DragHandle, ArenaDisplay, Notice, Fullscreen, StatusIncluded,
-            Level, Dot, Bus, Tram, Boat,
+            Level, Dot, Bus, Tram, Boat, Forest, FloorPlan, Playground,
         )
 
     /** Den fylte utgaven av et symbol, for den valgte fanen i en bunnlinje — symbolet selv når det ikke har en. */

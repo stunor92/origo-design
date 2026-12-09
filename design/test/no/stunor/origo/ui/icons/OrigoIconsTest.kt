@@ -104,6 +104,22 @@ class OrigoIconsTest {
         }
     }
 
+    /**
+     * Karttypene: skog, innendørs og lekeplass er nye, sprint, ski og sykkel finnes fra før. Alle er strek,
+     * og plantegningen har en åpning i ytterveggen (døra), så den ikke leses som et lukket hus.
+     */
+    @Test
+    fun the_map_type_symbols_are_in_the_set() {
+        with(OrigoIcons) {
+            val mapTypes = listOf(Forest, FloorPlan, Playground, Sprint, SkiO, MtbO)
+            assertTrue(all.containsAll(mapTypes))
+            listOf(Forest, FloorPlan, Playground).forEach { icon ->
+                assertTrue(paths(icon).all { it.stroke != null && it.fill == null }, icon.name)
+            }
+            assertEquals(2, paths(Forest).size)
+        }
+    }
+
     /** Løp og resultater: plasseringer, startnummer, lister, idrettene, distansene og avspillingen. */
     @Test
     fun the_race_and_result_symbols_are_in_the_set() {
