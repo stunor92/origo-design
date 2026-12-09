@@ -14,6 +14,7 @@ class BrandTest {
         assertEquals(Color(0xFFC55C14), OriBrand.OriGo.palette.logo)
         assertEquals(Color(0xFFCC0000), OriBrand.OriMap.palette.logo)
         assertEquals(Color(0xFF048DA4), OriBrand.OriDrive.palette.logo)
+        assertEquals(Color(0xFFA0259F), OriBrand.OriCourse.palette.logo)
     }
 
     @Test
@@ -34,12 +35,14 @@ class BrandTest {
     }
 
     @Test
-    fun oriMapAndOriDriveGetTheirOwnAccentWhicheverAccentIsAsked() {
+    fun theOtherBrandsGetTheirOwnAccentWhicheverAccentIsAsked() {
         for (accent in OriGoAccent.entries) {
             assertEquals(Color(0xFFCC0000), origoColorScheme(false, accent, OriBrand.OriMap).primary)
             assertEquals(Color(0xFFFF3B30), origoColorScheme(true, accent, OriBrand.OriMap).primary)
             assertEquals(Color(0xFF067E93), origoColorScheme(false, accent, OriBrand.OriDrive).primary)
             assertEquals(Color(0xFF0DBDDB), origoColorScheme(true, accent, OriBrand.OriDrive).primary)
+            assertEquals(Color(0xFF8E1F8D), origoColorScheme(false, accent, OriBrand.OriCourse).primary)
+            assertEquals(Color(0xFFE870E6), origoColorScheme(true, accent, OriBrand.OriCourse).primary)
         }
     }
 
@@ -47,13 +50,14 @@ class BrandTest {
     fun theTintedPanelOfAnotherBrandIsItsOwnSurfaceToken() {
         assertEquals(Color(0xFFFBE7E7), origoColorScheme(false, brand = OriBrand.OriMap).surfaceContainer)
         assertEquals(Color(0xFFE2F4F8), origoColorScheme(false, brand = OriBrand.OriDrive).surfaceContainer)
+        assertEquals(Color(0xFFF8E6F8), origoColorScheme(false, brand = OriBrand.OriCourse).surfaceContainer)
     }
 
     @Test
     fun anotherBrandKeepsTheSharedErrorAndBackgroundColours() {
         for (dark in listOf(false, true)) {
             val origo = origoColorScheme(dark)
-            for (brand in listOf(OriBrand.OriMap, OriBrand.OriDrive)) {
+            for (brand in OriBrand.entries - OriBrand.OriGo) {
                 val other = origoColorScheme(dark, brand = brand)
                 assertEquals(origo.error, other.error)
                 assertEquals(origo.background, other.background)
@@ -70,6 +74,6 @@ class BrandTest {
                 listOf(false, true).map { onDark -> brandLogoResource(brand, kind, onDark) }
             }
         }
-        assertEquals(12, files.toSet().size)
+        assertEquals(OriBrand.entries.size * 4, files.toSet().size)
     }
 }

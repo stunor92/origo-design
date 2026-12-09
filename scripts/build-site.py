@@ -61,6 +61,7 @@ BRANDS = [
     ("origo", "origo", "OriGo", "oransje"),
     ("orimap", "orimap", "OriMap", "rød"),
     ("drive", "oridrive", "OriDrive", "petrol"),
+    ("course", "oricourse", "OriCourse", "løypelilla"),
 ]
 
 
@@ -270,6 +271,7 @@ COLOR_GROUPS = [
     ("OriGo", lambda n: n.startswith("origo-") or n == "surface-origo"),
     ("OriMap", lambda n: n.startswith("orimap-") or n == "surface-orimap"),
     ("OriDrive", lambda n: n.startswith("drive-") or n == "surface-drive"),
+    ("OriCourse", lambda n: n.startswith("course-") or n == "surface-course"),
     ("Status", lambda n: n.startswith(("success", "error", "alert"))),
     ("Kart og løype", lambda n: n in {"result-blue", "start-red", "entry-green"}),
 ]
@@ -449,7 +451,7 @@ def icon_section(icons: list[dict]) -> str:
 
 
 # Merkevarenes navn i filnavnene ShowcaseTest skriver, mot id-en siden bruker.
-EXAMPLE_BRANDS = {"origo": "origo", "orimap": "orimap", "drive": "oridrive"}
+EXAMPLE_BRANDS = {"origo": "origo", "orimap": "orimap", "drive": "oridrive", "course": "oricourse"}
 
 
 def load_examples(folder: Path | None, components: list[dict]) -> dict[str, list[dict]]:
@@ -591,7 +593,7 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         return f'<div class="prose">{markdown(text, blob_url("brand/"))}</div>' if text else ""
 
     intro_rest = "\n".join(
-        line for line in intro.splitlines() if not line.strip().startswith("- **") and line.strip() != "Tre merkevarer, én profil."
+        line for line in intro.splitlines() if not line.strip().startswith("- **") and line.strip() != "Fire merkevarer, én profil."
     )
 
     pages = [
@@ -604,7 +606,8 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         ("ikoner", "Ikoner", readme("Ikoner") + icon_section(icons)),
         ("oppsett", "Oppsett", readme("Oppsett") + space_section(tokens)),
         ("foto", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriDrive")
-         + photo("kart.jpg", "Et oppdiktet orienteringskart med en løype", "OriMap")),
+         + photo("kart.jpg", "Et oppdiktet orienteringskart under arbeid", "OriMap")
+         + photo("loype.jpg", "Et oppdiktet orienteringskart med en løype", "OriCourse")),
         ("komponenter", "Komponenter", readme("Komponenter") + component_section(components, examples)),
         ("illustrasjoner", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()),
     ]

@@ -7,6 +7,7 @@
 :root { --primary: var(--origo-primary); --deep: var(--origo-deep); --surface-brand: var(--surface-origo); --logo: var(--origo-brand); }
 :root[data-brand=orimap] { --primary: var(--orimap-primary); --deep: var(--orimap-deep); --surface-brand: var(--surface-orimap); --logo: var(--orimap-brand); }
 :root[data-brand=drive] { --primary: var(--drive-primary); --deep: var(--drive-deep); --surface-brand: var(--surface-drive); --logo: var(--drive-brand); }
+:root[data-brand=course] { --primary: var(--course-primary); --deep: var(--course-deep); --surface-brand: var(--surface-course); --logo: var(--course-brand); }
 :root { --on-primary: #fff; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --nav-width: 220px; --topbar: 64px; }
 :root[data-theme=dark] { --on-primary: #000; }
 
@@ -45,7 +46,9 @@ button { font: inherit; color: inherit; }
 :root[data-brand=orimap][data-theme=light] [data-logo=orimap-lys],
 :root[data-brand=orimap][data-theme=dark] [data-logo=orimap-mork],
 :root[data-brand=drive][data-theme=light] [data-logo=drive-lys],
-:root[data-brand=drive][data-theme=dark] [data-logo=drive-mork] { display: block; }
+:root[data-brand=drive][data-theme=dark] [data-logo=drive-mork],
+:root[data-brand=course][data-theme=light] [data-logo=course-lys],
+:root[data-brand=course][data-theme=dark] [data-logo=course-mork] { display: block; }
 .version { color: var(--ink-muted); font-size: 14px; }
 select.version {
   border: 0; border-radius: 999px; padding: 4px 8px; cursor: pointer; font: inherit; font-size: 14px;
@@ -88,6 +91,9 @@ main { padding: 24px 48px 48px; min-width: 0; }
 }
 :root[data-brand=orimap] .hero {
   background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/kart.jpg) center right / cover;
+}
+:root[data-brand=course] .hero {
+  background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/loype.jpg) center right / cover;
 }
 .hero-text { padding: 48px; max-width: 560px; }
 .hero h1 { font-size: 44px; line-height: 46px; margin-bottom: 16px; }
@@ -243,7 +249,9 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
 :root[data-brand=orimap][data-theme=light] .example [data-example=orimap-light],
 :root[data-brand=orimap][data-theme=dark] .example [data-example=orimap-dark],
 :root[data-brand=drive][data-theme=light] .example [data-example=drive-light],
-:root[data-brand=drive][data-theme=dark] .example [data-example=drive-dark] { display: block; }
+:root[data-brand=drive][data-theme=dark] .example [data-example=drive-dark],
+:root[data-brand=course][data-theme=light] .example [data-example=course-light],
+:root[data-brand=course][data-theme=dark] .example [data-example=course-dark] { display: block; }
 .example figcaption { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
 
 .footer { color: var(--ink-muted); font-size: 14px; padding-top: 24px; border-top: 1px solid var(--border); max-width: 1100px; }

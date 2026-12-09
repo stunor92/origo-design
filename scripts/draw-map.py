@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Tegner brand/bilder/kart.jpg: OriMaps hovedbilde, et oppdiktet orienteringskart.
+"""Tegner hovedbildene til OriCourse og OriMap: et oppdiktet orienteringskart.
+
+    loype.jpg  OriCourse: kartet med en løype i løypelilla (oricourse-brand), slik løypetrykket står på
+               et o-kart.
+    kart.jpg   OriMap: det samme kartet under arbeid. Til venstre er det ferdig tegnet, til høyre er det
+               grunnlaget: laserskyggen og grunnkurvene med det gamle kartet dempet oppå, og en høydekurve er halvveis tegnet, med punktene og
+               pennen i OriMaps merkefarge (orimap-brand).
 
 Terrenget finnes ikke. Høydekurvene, vegetasjonen, vannet og stiene er laget av støy med et fast
-frø, så bildet blir likt hver gang og ingen har rettighetene til et ekte kart. Fargene er
-ISOM-kartets, løypa er i OriMaps merkefarge (orimap-brand) og ligger til høyre, der skogsbildet
-har posten, så teksten til venstre aldri står oppå den.
+frø, så bildene blir like hver gang og ingen har rettighetene til et ekte kart. Fargene er
+ISOM-kartets. Motivet ligger til høyre, der skogsbildet har posten, så teksten til venstre aldri
+står oppå det.
 
 Trenger numpy og Pillow.
 
-    scripts/draw-map.py            # skriver brand/bilder/kart.jpg
-    scripts/draw-map.py /tmp/x.png
+    scripts/draw-map.py                  # skriver brand/bilder/loype.jpg og brand/bilder/kart.jpg
+    scripts/draw-map.py loype /tmp/x.png
+    scripts/draw-map.py kart /tmp/x.png
 """
 import sys
 from pathlib import Path
@@ -32,7 +39,8 @@ BROWN = (196, 104, 40)
 WATER = (140, 212, 242)
 WATER_LINE = (0, 150, 220)
 BLACK = (30, 30, 30)
-COURSE = (204, 0, 0)  # orimap-brand
+COURSE = (160, 37, 159)  # oricourse-brand, løypelilla
+EDIT = (204, 0, 0)  # orimap-brand
 
 rng = np.random.default_rng(SEED)
 w, h = W * S, H * S
@@ -162,7 +170,11 @@ for _ in range(70):
     color = BLACK if rng.random() < 0.55 else BROWN
     draw.ellipse([x * S - r, y * S - r, x * S + r, y * S + r], fill=color)
 
-# Løypa: start, poster og mål, i merkefargen, til høyre for teksten.
+finished = im.copy()  # det ferdige kartet, før løypa
+
+# ------------------------------------------------------------------ loype.jpg
+
+# Løypa: start, poster og mål, i løypelilla, til høyre for teksten.
 stroke, ring = 3.2, 22
 start = (930, 120)
 controls = [(1090, 170), (1290, 140), (1410, 330), (1250, 500)]
@@ -191,7 +203,114 @@ for r in (ring - 6, ring + 2):
     x, y = finish
     draw.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], outline=COURSE, width=round(stroke * S))
 
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "brand/bilder/kart.jpg"
-im = im.resize((W, H), Image.LANCZOS)
-im.save(out, quality=88, optimize=True, progressive=True) if out.suffix == ".jpg" else im.save(out)
-print(out)
+course = im
+
+
+# ------------------------------------------------------------------ kart.jpg
+
+def hillshade():
+    """Laserskyggen: lys fra nordvest, i grått, slik grunnlaget ser ut før kartet er tegnet."""
+    e = 260.0  # overdrivelse, så de slake bakkene synes
+    dx, dy = gx * S * e, gy * S * e
+    n = np.sqrt(dx * dx + dy * dy + 1)
+    light = np.array([-1.0, -1.0, 1.3]) / np.linalg.norm([-1.0, -1.0, 1.3])
+    shade = (-dx * light[0] - dy * light[1] + light[2]) / n
+    v = 165 + 85 * np.clip(shade, 0, 1)
+    out = np.repeat(v[..., None], 3, 2).astype(np.float32)
+    raw_contour = np.clip(0.55 - dist + 0.5 / S, 0, 1) * (1 - lake)
+    blend(out, raw_contour * 0.55, (95, 95, 100))
+    return out
+
+
+# Grensen mellom ferdig og uferdig: en bølgete linje, med en myk kant.
+wobble = noise(140, 2)
+edge_x = 1230 + (wobble - 0.5) * 140 + (yy - H / 2) * 0.10
+todo = np.clip((xx - edge_x) / 1.5 + 0.5, 0, 1)
+work = np.asarray(finished).astype(np.float32)
+# Til høyre ligger grunnlaget slik det vises mens man tegner: laserskyggen med det gamle kartet dempet oppå.
+background = hillshade() * 0.55 + work * 0.45
+work = work * (1 - todo[..., None]) + background * todo[..., None]
+wip = Image.fromarray(work.clip(0, 255).astype(np.uint8))
+wdraw = ImageDraw.Draw(wip)
+
+
+def trace(x, y, level, steps, step=3.0, direction=1):
+    """Følger høydekurven gjennom (x, y) i bildepiksler: et steg langs kurven, så tilbake til nivået."""
+    pts = []
+    for _ in range(steps):
+        j, i = int(min(max(y * S, 0), h - 1)), int(min(max(x * S, 0), w - 1))
+        g = np.array([gx[j, i], gy[j, i]], float) * S
+        if np.linalg.norm(g) < 1e-7:
+            break
+        tangent = np.array([-g[1], g[0]]) / np.linalg.norm(g) * direction
+        x, y = x + tangent[0] * step, y + tangent[1] * step
+        j, i = int(min(max(y * S, 0), h - 1)), int(min(max(x * S, 0), w - 1))
+        g = np.array([gx[j, i], gy[j, i]], float) * S
+        x -= (height[j, i] - level) * g[0] / (g @ g)
+        y -= (height[j, i] - level) * g[1] / (g @ g)
+        if not (0 <= x < W and 0 <= y < H):
+            break
+        pts.append((x, y))
+    return pts
+
+
+# Kurven som tegnes nå: den følger en ekte kurve fra grensen og inn i laserskyggen.
+seed = (1215.0, 250.0)
+j, i = int(seed[1] * S), int(seed[0] * S)
+level = round(height[j, i] / step) * step
+x0, y0 = seed
+for _ in range(20):  # flytt frøet ut på kurven
+    j, i = int(y0 * S), int(x0 * S)
+    g = np.array([gx[j, i], gy[j, i]], float) * S
+    x0 -= (height[j, i] - level) * g[0] / (g @ g)
+    y0 -= (height[j, i] - level) * g[1] / (g @ g)
+def in_todo(p):
+    return todo[int(min(p[1] * S, h - 1)), int(min(p[0] * S, w - 1))] > 0.5
+
+
+back = []
+for p in trace(x0, y0, level, 300, direction=1):  # til grensen mot det ferdige kartet
+    back.append(p)
+    if not in_todo(p):
+        break
+ahead = trace(x0, y0, level, 110, direction=-1)  # og et stykke inn i laserskyggen, der pennen står
+done_part = back[::-1] + [(x0, y0)] + ahead
+wdraw.line([(x * S, y * S) for x, y in done_part], fill=BROWN, width=round(1.4 * S), joint="curve")
+
+# Punktene langs den nye kurven, og pennen som strekker seg mot neste punkt.
+vertices = done_part[::12]
+for x, y in vertices:
+    r = 3.2 * S
+    wdraw.rectangle([x * S - r, y * S - r, x * S + r, y * S + r], fill=WHITE, outline=EDIT, width=round(1.2 * S))
+last = np.array(done_part[-1])
+ahead_more = trace(last[0], last[1], level, 16, direction=-1)
+pen = np.array(ahead_more[-1]) if ahead_more else last + (40, 10)
+seg = 6.0
+vec = pen - last
+length = float(np.linalg.norm(vec))
+for k in range(int(length // (seg * 1.7)) + 1):
+    a = last + vec * min(k * seg * 1.7 / length, 1)
+    b = last + vec * min((k * seg * 1.7 + seg) / length, 1)
+    wdraw.line([tuple(a * S), tuple(b * S)], fill=EDIT, width=round(1.4 * S))
+x, y = last
+r = 4.6 * S
+wdraw.rectangle([x * S - r, y * S - r, x * S + r, y * S + r], fill=EDIT)
+# Pennen: et trådkors med en ring.
+x, y = pen
+for (ax, ay), (bx, by) in [((x - 16, y), (x - 6, y)), ((x + 6, y), (x + 16, y)), ((x, y - 16), (x, y - 6)), ((x, y + 6), (x, y + 16))]:
+    wdraw.line([(ax * S, ay * S), (bx * S, by * S)], fill=EDIT, width=round(2.0 * S))
+wdraw.ellipse([(x - 3) * S, (y - 3) * S, (x + 3) * S, (y + 3) * S], outline=EDIT, width=round(1.6 * S))
+
+
+def save(image, out):
+    image = image.resize((W, H), Image.LANCZOS)
+    image.save(out, quality=88, optimize=True, progressive=True) if out.suffix == ".jpg" else image.save(out)
+    print(out)
+
+
+which = {"loype": course, "kart": wip}
+if len(sys.argv) > 2:
+    save(which[sys.argv[1]], Path(sys.argv[2]))
+else:
+    for name, image in which.items():
+        save(image, ROOT / f"brand/bilder/{name}.jpg")
