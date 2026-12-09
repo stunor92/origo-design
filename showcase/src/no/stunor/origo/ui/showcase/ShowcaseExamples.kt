@@ -153,6 +153,35 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
         }
     },
+    ShowcaseExample("FormSelectRow", "Med ikon og undertekst i menyen", width = 420) {
+        val supporting = toggle("Undertekst", true)
+        val icons = toggle("Ikoner", true)
+        var selected by remember { mutableStateOf<String?>("forest") }
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = "Kartdata") {
+                FormSelectRow(
+                    label = text("Etikett", "Norm"),
+                    options = listOf(
+                        SelectorOption("forest", "Skogkart (2017)", OrigoIcons.Forest, supportingText = "ISOM 2017-2"),
+                        SelectorOption("sprint", "Sprintkart (2019)", OrigoIcons.Sprint, supportingText = "ISSprOM 2019"),
+                        SelectorOption("school", "Skolekart (2019)", OrigoIcons.Playground, supportingText = "ISSprOM 2019 skolegårdsnorm"),
+                        SelectorOption("indoor", "Innendørskart (2025)", OrigoIcons.FloorPlan, supportingText = "ISInOM, utkast"),
+                        SelectorOption("old", "Skogkart (2000, utgått)", OrigoIcons.Forest, supportingText = "ISOM 2000"),
+                        SelectorOption("other", "Annen norm"),
+                    ).map { option ->
+                        option.copy(
+                            icon = option.icon.takeIf { icons },
+                            supportingText = option.supportingText.takeIf { supporting },
+                        )
+                    },
+                    selected = selected,
+                    onSelect = { selected = it },
+                    placeholder = "Ikke valgt",
+                    divider = false,
+                )
+            }
+        }
+    },
     ShowcaseExample("FormSearchPicker", "I skjemaet", width = 420) {
         ExamplePickerForm(open = false)
     },
