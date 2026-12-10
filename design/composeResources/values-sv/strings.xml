@@ -12,6 +12,8 @@
     <string name="environment_banner_text">Testsystem – ansluter till %1$s</string>
     <string name="form_clear_field">Rensa fältet</string>
     <string name="form_date_clear">Inget datum</string>
+    <string name="map_zoom_in">Zooma in</string>
+    <string name="map_zoom_out">Zooma ut</string>
     <string name="person">Person</string>
     <string name="photo_crop_cancel">Avbryt</string>
     <string name="photo_crop_confirm">Använd det här utsnittet</string>

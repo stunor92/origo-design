@@ -12,6 +12,8 @@
     <string name="environment_banner_text">Test system – connected to %1$s</string>
     <string name="form_clear_field">Clear field</string>
     <string name="form_date_clear">No date</string>
+    <string name="map_zoom_in">Zoom in</string>
+    <string name="map_zoom_out">Zoom out</string>
     <string name="person">Person</string>
     <string name="photo_crop_cancel">Cancel</string>
     <string name="photo_crop_confirm">Use this crop</string>
