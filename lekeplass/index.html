@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nb" data-theme="light" data-brand="origo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Alle lenker på siden går fra roten av utgaven, så samme innhold virker på hvert nivå. -->
+<base href="../">
+<title>Lekeplass · Kompass</title>
+<meta name="description" content="Kompass: farger, typografi, logoer, ikoner og komponenter i designsystemet til OriGo, OriMap, OriDrive og OriCourse.">
+<link rel="icon" href="site/logoer/origo-merke-lys.png">
+<style>:root,:root[data-theme=light]{--surface-100:#ffffff;--surface-200:#f6f2ef;--surface-origo:#fbede4;--surface-orimap:#fbe7e7;--surface-drive:#e2f4f8;--surface-course:#f8e6f8;--ink:#111111;--ink-muted:#6e6e6e;--ink-inverse:#ffffff;--border:#dedede;--origo-brand:#c55c14;--origo-primary:#b85614;--origo-deep:#6c2f0d;--orimap-brand:#cc0000;--orimap-primary:#cc0000;--orimap-deep:#6b0e0e;--drive-brand:#048da4;--drive-primary:#067e93;--drive-deep:#014c5a;--course-brand:#a0259f;--course-primary:#8e1f8d;--course-deep:#4f0f4e;--success:#45a24e;--success-surface:#d7efda;--success-on-surface:#16421c;--error:#a21511;--alert:#ffbe00;--result-blue:#0000c8;--start-red:#b71b14;--entry-green:#146e46;--weather-blue:#00639b;color-scheme:light}:root[data-theme=dark]{--surface-100:#121212;--surface-200:#1c1a18;--surface-origo:#2a1b11;--surface-orimap:#2a1414;--surface-drive:#0c2228;--surface-course:#241225;--ink:#f2f2f2;--ink-muted:#a9a9a9;--ink-inverse:#ffffff;--border:#333333;--origo-brand:#c55c14;--origo-primary:#ff812b;--origo-deep:#fcb99b;--orimap-brand:#cc0000;--orimap-primary:#ff3b30;--orimap-deep:#ffc2bd;--drive-brand:#048da4;--drive-primary:#0dbddb;--drive-deep:#84daef;--course-brand:#a0259f;--course-primary:#e870e6;--course-deep:#f5bef3;--success:#45a24e;--success-surface:#1d4524;--success-on-surface:#bce6c1;--error:#ff322c;--alert:#f2c94c;--result-blue:#008bff;--start-red:#ff8f81;--entry-green:#79ffae;--weather-blue:#8fcdff;color-scheme:dark}</style>
+<link rel="stylesheet" href="site/style.css">
+<script>
+  // Før første tegning, så siden ikke blinker i feil tema eller merkevare.
+  (function () {
+    var d = document.documentElement;
+    var brand = localStorage.getItem("origo-site-brand");
+    if (brand === "origo" || brand === "orimap" || brand === "drive" || brand === "course") d.dataset.brand = brand;
+    var theme = localStorage.getItem("origo-site-theme") || "system";
+    d.dataset.themeChoice = theme;
+    if (theme === "system") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.dataset.theme = theme;
+  })();
+  window.ORIGO_PAGE = "lekeplass/";
+  window.ORIGO_PLAYGROUND = true;
+</script>
+</head>
+<body>
+<a class="skip" href="lekeplass/#innhold">Til innholdet</a>
+<header class="topbar">
+  <button class="menu-button" id="menu-button" aria-label="Meny" aria-expanded="false" aria-controls="nav">
+    <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><path d="M40 72H216"/><path d="M40 128H216"/><path d="M40 184H216"/></svg>
+  </button>
+  <a class="home" href="./" aria-label="Kompass, til forsiden"><img class="brand-logo" data-logo="origo-lys" src="site/logoer/origo-merke-lys.png" alt=""><img class="brand-logo" data-logo="origo-mork" src="site/logoer/origo-merke-mork.png" alt=""><img class="brand-logo" data-logo="orimap-lys" src="site/logoer/orimap-merke-lys.png" alt=""><img class="brand-logo" data-logo="orimap-mork" src="site/logoer/orimap-merke-mork.png" alt=""><img class="brand-logo" data-logo="drive-lys" src="site/logoer/oridrive-merke-lys.png" alt=""><img class="brand-logo" data-logo="drive-mork" src="site/logoer/oridrive-merke-mork.png" alt=""><img class="brand-logo" data-logo="course-lys" src="site/logoer/oricourse-merke-lys.png" alt=""><img class="brand-logo" data-logo="course-mork" src="site/logoer/oricourse-merke-mork.png" alt=""><span class="wordmark">Kompass</span></a>
+  <nav class="topnav" aria-label="Hovedmeny"><a href="kom-i-gang/">Kom i gang</a><a href="profil/">Profil</a><a href="ikoner/">Ikoner</a><a href="komponenter/">Komponenter</a><a href="lekeplass/" aria-current=true>Lekeplass</a></nav>
+  <div class="controls">
+    <span class="version" title="Versjonen av biblioteket">v0.18.0</span>
+    <div class="segmented brands" role="group" aria-label="Merkevare"><button data-set-brand="origo">OriGo</button><button data-set-brand="orimap">OriMap</button><button data-set-brand="drive">OriDrive</button><button data-set-brand="course">OriCourse</button></div>
+    <button class="icon-button" id="theme-button" aria-label="Tema"><span data-theme-icon="light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M84 128a44 44 0 1 0 88 0a44 44 0 1 0 -88 0z"/><path d="M200 128L224 128"/><path d="M179 179L196 196"/><path d="M128 200L128 224"/><path d="M77 179L60 196"/><path d="M56 128L32 128"/><path d="M77 77L60 60"/><path d="M128 56L128 32"/><path d="M179 77L196 60"/></svg></span><span data-theme-icon="dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M212 150A88 88 0 1 1 106 44a72 72 0 0 0 106 106z"/></svg></span><span data-theme-icon="system"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 128a96 96 0 1 0 192 0a96 96 0 1 0 -192 0z"/><path d="M128 32A96 96 0 0 0 128 224z" fill="currentColor" stroke="none"/></svg></span></button>
+    <a class="text-link" href="https://github.com/stunor92/origo-design">GitHub</a>
+  </div>
+</header>
+
+<div class="layout playground">
+  <nav id="nav" class="sidebar" aria-label="Meny">
+    <div class="side-group drawer-only"><a href="kom-i-gang/">Kom i gang</a><a href="profil/">Profil</a><a href="ikoner/">Ikoner</a><a href="komponenter/">Komponenter</a><a href="lekeplass/" aria-current=true>Lekeplass</a></div>
+    
+  </nav>
+  <main id="innhold"><div class="playground-frame"><iframe title="Lekeplassen" data-src="lekeplass/app/?innebygd" allow="clipboard-write"></iframe></div></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 468" width="744" height="936" role="img">
+  <path d="M16,0H356A16,16 0 0 1 372,16V452A16,16 0 0 1 356,468H16A16,16 0 0 1 0,452V16A16,16 0 0 1 16,0Z" fill="#F6E5D9"/>
+  <text x="16" y="24" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A2A1E">1  Åpne innstillingene</text>
+  <path d="M24,34H158A8,8 0 0 1 166,42V104A8,8 0 0 1 158,112H24A8,8 0 0 1 16,104V42A8,8 0 0 1 24,34Z" fill="#D81B1E"/>
+  <path d="M26,39H156A5,5 0 0 1 161,44V102A5,5 0 0 1 156,107H26A5,5 0 0 1 21,102V44A5,5 0 0 1 26,39Z" fill="#4C5541"/>
+  <text x="29" y="54" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">2 Kode</text>
+  <text x="29" y="69" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">3 Deltakere</text>
+  <text x="29" y="84" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">4 Informasjon</text>
+  <path d="M27,88H155A2,2 0 0 1 157,90V100A2,2 0 0 1 155,102H27A2,2 0 0 1 25,100V90A2,2 0 0 1 27,88Z" fill="#D3DFB0"/>
+  <text x="29" y="99" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4C5541">5 Innstillinger</text>
+  <path d="M171,73H201M196,69L201,73L196,77" fill="none" stroke="#B85614" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="206" y="24" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A2A1E">2  Velg «Skriver»</text>
+  <path d="M214,34H348A8,8 0 0 1 356,42V104A8,8 0 0 1 348,112H214A8,8 0 0 1 206,104V42A8,8 0 0 1 214,34Z" fill="#D81B1E"/>
+  <path d="M216,39H346A5,5 0 0 1 351,44V102A5,5 0 0 1 346,107H216A5,5 0 0 1 211,102V44A5,5 0 0 1 216,39Z" fill="#4C5541"/>
+  <text x="219" y="54" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">5.1 Still klokke</text>
+  <text x="219" y="69" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">5.2 ACK</text>
+  <path d="M217,73H345A2,2 0 0 1 347,75V85A2,2 0 0 1 345,87H217A2,2 0 0 1 215,85V75A2,2 0 0 1 217,73Z" fill="#D3DFB0"/>
+  <text x="219" y="84" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4C5541">5.3 Skriver</text>
+  <text x="219" y="99" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">5.4 Lagre alt</text>
+  <text x="16" y="168" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A2A1E">3  Velg «Trådløs»</text>
+  <path d="M24,178H158A8,8 0 0 1 166,186V248A8,8 0 0 1 158,256H24A8,8 0 0 1 16,248V186A8,8 0 0 1 24,178Z" fill="#D81B1E"/>
+  <path d="M26,183H156A5,5 0 0 1 161,188V246A5,5 0 0 1 156,251H26A5,5 0 0 1 21,246V188A5,5 0 0 1 26,183Z" fill="#4C5541"/>
+  <text x="29" y="198" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">Skriver:</text>
+  <text x="29" y="213" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">  Av</text>
+  <text x="29" y="228" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">  Seriell</text>
+  <path d="M27,232H155A2,2 0 0 1 157,234V244A2,2 0 0 1 155,246H27A2,2 0 0 1 25,244V234A2,2 0 0 1 27,232Z" fill="#D3DFB0"/>
+  <text x="29" y="243" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4C5541">&gt; Trådløs</text>
+  <path d="M171,217H201M196,213L201,217L196,221" fill="none" stroke="#B85614" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="206" y="168" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A2A1E">4  Velg «Les/Scan»</text>
+  <path d="M214,178H348A8,8 0 0 1 356,186V248A8,8 0 0 1 348,256H214A8,8 0 0 1 206,248V186A8,8 0 0 1 214,178Z" fill="#D81B1E"/>
+  <path d="M216,183H346A5,5 0 0 1 351,188V246A5,5 0 0 1 346,251H216A5,5 0 0 1 211,246V188A5,5 0 0 1 216,183Z" fill="#4C5541"/>
+  <text x="219" y="198" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">Skriver</text>
+  <path d="M217,202H345A2,2 0 0 1 347,204V214A2,2 0 0 1 345,216H217A2,2 0 0 1 215,214V204A2,2 0 0 1 217,202Z" fill="#D3DFB0"/>
+  <text x="219" y="213" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4C5541">Les/Scan</text>
+  <text x="219" y="228" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">Navn</text>
+  <text x="219" y="243" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0"></text>
+  <text x="16" y="312" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A2A1E">5  Velg skriveren</text>
+  <path d="M24,322H158A8,8 0 0 1 166,330V392A8,8 0 0 1 158,400H24A8,8 0 0 1 16,392V330A8,8 0 0 1 24,322Z" fill="#D81B1E"/>
+  <path d="M26,327H156A5,5 0 0 1 161,332V390A5,5 0 0 1 156,395H26A5,5 0 0 1 21,390V332A5,5 0 0 1 26,327Z" fill="#4C5541"/>
+  <text x="29" y="342" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">Søker ...</text>
+  <path d="M27,346H155A2,2 0 0 1 157,348V358A2,2 0 0 1 155,360H27A2,2 0 0 1 25,358V348A2,2 0 0 1 27,346Z" fill="#D3DFB0"/>
+  <text x="29" y="357" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4C5541">&gt; EPR3-1234</text>
+  <text x="29" y="372" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0"></text>
+  <text x="29" y="387" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0"></text>
+  <path d="M171,361H201M196,357L201,361L196,365" fill="none" stroke="#B85614" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="206" y="312" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A2A1E">6  Kvitteringen øverst</text>
+  <path d="M214,322H348A8,8 0 0 1 356,330V392A8,8 0 0 1 348,400H214A8,8 0 0 1 206,392V330A8,8 0 0 1 214,322Z" fill="#D81B1E"/>
+  <path d="M216,327H346A5,5 0 0 1 351,332V390A5,5 0 0 1 346,395H216A5,5 0 0 1 211,390V332A5,5 0 0 1 216,327Z" fill="#4C5541"/>
+  <text x="219" y="342" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">12:34:56</text>
+  <path d="M301,331H312V344L310.2,342.5L308.3,344L306.5,342.5L304.7,344L302.8,342.5L301,344Z" fill="#D3DFB0"/>
+  <path d="M303.5,333.5H309.5A0.5,0.5 0 0 1 310,334V334.3A0.5,0.5 0 0 1 309.5,334.8H303.5A0.5,0.5 0 0 1 303,334.3V334A0.5,0.5 0 0 1 303.5,333.5Z" fill="#4C5541"/>
+  <path d="M303.5,336.5H307.5A0.5,0.5 0 0 1 308,337V337.3A0.5,0.5 0 0 1 307.5,337.8H303.5A0.5,0.5 0 0 1 303,337.3V337A0.5,0.5 0 0 1 303.5,336.5Z" fill="#4C5541"/>
+  <path d="M303.5,339.5H309.5A0.5,0.5 0 0 1 310,340V340.3A0.5,0.5 0 0 1 309.5,340.8H303.5A0.5,0.5 0 0 1 303,340.3V340A0.5,0.5 0 0 1 303.5,339.5Z" fill="#4C5541"/>
+  <path d="M323,332H339A2,2 0 0 1 341,334V340A2,2 0 0 1 339,342H323A2,2 0 0 1 321,340V334A2,2 0 0 1 323,332Z" fill="none" stroke="#D3DFB0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M324.5,334.5H335.5A1,1 0 0 1 336.5,335.5V338.5A1,1 0 0 1 335.5,339.5H324.5A1,1 0 0 1 323.5,338.5V335.5A1,1 0 0 1 324.5,334.5Z" fill="#D3DFB0"/>
+  <path d="M342,335H343A0.5,0.5 0 0 1 343.5,335.5V338.5A0.5,0.5 0 0 1 343,339H342A0.5,0.5 0 0 1 341.5,338.5V335.5A0.5,0.5 0 0 1 342,335Z" fill="#D3DFB0"/>
+  <text x="219" y="360" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#D3DFB0">Brikke: 503806</text>
+  <path d="M303,328H310A5,5 0 0 1 315,333V342A5,5 0 0 1 310,347H303A5,5 0 0 1 298,342V333A5,5 0 0 1 303,328Z" fill="none" stroke="#FF812B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41.6,119H70.4A6,6 0 0 1 76.4,125V135A6,6 0 0 1 70.4,141H41.6A6,6 0 0 1 35.6,135V125A6,6 0 0 1 41.6,119Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="134.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#5A4632">Menu</text>
+  <path d="M111.2,119H132.8A6,6 0 0 1 138.8,125V135A6,6 0 0 1 132.8,141H111.2A6,6 0 0 1 105.2,135V125A6,6 0 0 1 111.2,119Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="122" y="134.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#5A4632">2 ↓</text>
+  <path d="M255.8,119H306.2A6,6 0 0 1 312.2,125V135A6,6 0 0 1 306.2,141H255.8A6,6 0 0 1 249.8,135V125A6,6 0 0 1 255.8,119Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="281" y="134.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#5A4632">Enter ✓</text>
+  <path d="M65.8,263H116.2A6,6 0 0 1 122.2,269V279A6,6 0 0 1 116.2,285H65.8A6,6 0 0 1 59.8,279V269A6,6 0 0 1 65.8,263Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="91" y="278.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#5A4632">Enter ✓</text>
+  <text x="281" y="278" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8C7B6E">Slå på skriveren først</text>
+  <text x="186" y="440" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8C7B6E">Piltastene 2 og 8 blar, «Enter» velger,</text>
+  <text x="186" y="457" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8C7B6E">«Menu» går ett steg tilbake.</text>
+</svg>
