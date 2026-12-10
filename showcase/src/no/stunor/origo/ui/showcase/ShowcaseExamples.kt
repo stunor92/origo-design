@@ -33,6 +33,7 @@ import no.stunor.origo.ui.components.ActionBanner
 import no.stunor.origo.ui.components.AppButton
 import no.stunor.origo.ui.components.AppOutlinedButton
 import no.stunor.origo.ui.components.BibBadge
+import no.stunor.origo.ui.components.ControlMarkerShape
 import no.stunor.origo.ui.components.EmptyListMessage
 import no.stunor.origo.ui.components.EnvironmentBanner
 import no.stunor.origo.ui.components.ErrorActionBanner
@@ -70,6 +71,12 @@ import no.stunor.origo.ui.components.form.FormSection
 import no.stunor.origo.ui.components.form.FormToggleRow
 import no.stunor.origo.ui.components.form.FormValueRow
 import no.stunor.origo.ui.components.form.SectionedListItem
+import no.stunor.origo.ui.components.map.GeoBounds
+import no.stunor.origo.ui.components.map.GeoLine
+import no.stunor.origo.ui.components.map.GeoMap
+import no.stunor.origo.ui.components.map.GeoMarker
+import no.stunor.origo.ui.components.map.GeoPoint
+import no.stunor.origo.ui.components.map.GeoMapState
 import no.stunor.origo.ui.components.rememberFilterCardState
 import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.illustration.EquipmentIllustration
@@ -469,6 +476,33 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             EquipmentScene.entries.forEach { EquipmentIllustration(it, contentDescription = null, modifier = Modifier.width(300.dp)) }
         }
     },
+    ShowcaseExample("GeoMap", "OpenStreetMap med en løype og poster", width = 640) {
+        val state = remember { GeoMapState(ExampleCourse.first(), 14.0).apply { fit(GeoBounds.of(ExampleCourse)!!, padding = 48.dp) } }
+        val primary = MaterialTheme.colorScheme.primary
+        val symbols = toggle("O-symboler", true)
+        GeoMap(
+            state = state,
+            lines = listOf(
+                GeoLine(ExampleCourse, primary, dashed = toggle("Stiplet linje", false), gap = if (symbols) GeoLine.SymbolGap else 0.dp),
+            ),
+            markers = ExampleCourse.mapIndexed { i, point ->
+                if (symbols) {
+                    val symbol = when (i) {
+                        0 -> ControlMarkerShape.Triangle
+                        ExampleCourse.lastIndex -> ControlMarkerShape.DoubleRing
+                        else -> ControlMarkerShape.Ring
+                    }
+                    GeoMarker("post-$i", point, symbol = symbol, label = if (symbol == ControlMarkerShape.Ring) "$i" else null)
+                } else {
+                    GeoMarker("post-$i", point)
+                }
+            },
+            wheelZoom = toggle("Zoom med hjulet", true),
+            zoomButtons = toggle("Zoomknapper", true),
+            scaleBar = toggle("Målestokk", true),
+            modifier = Modifier.fillMaxWidth().height(360.dp),
+        )
+    },
     ShowcaseExample("ExpandableFab", width = 320) {
         Box(Modifier.fillMaxWidth().height(120.dp)) {
             ExpandableFab(
@@ -515,6 +549,15 @@ private fun ExamplePill() {
         }
     }
 }
+
+/** En liten løype i Bergen: start, tre poster og mål. */
+private val ExampleCourse = listOf(
+    GeoPoint(60.3829, 5.3361),
+    GeoPoint(60.3862, 5.3302),
+    GeoPoint(60.3901, 5.3349),
+    GeoPoint(60.3878, 5.3418),
+    GeoPoint(60.3839, 5.3392),
+)
 
 /**
  * [TwoStepSearch], som det står i [TwoStepSearchSheet]: klubben først, så personen. Med [noClub] står

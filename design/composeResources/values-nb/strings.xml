@@ -12,6 +12,8 @@
     <string name="environment_banner_text">Testsystem – kobler mot %1$s</string>
     <string name="form_clear_field">Tøm feltet</string>
     <string name="form_date_clear">Ingen dato</string>
+    <string name="map_zoom_in">Zoom inn</string>
+    <string name="map_zoom_out">Zoom ut</string>
     <string name="person">Person</string>
     <string name="photo_crop_cancel">Avbryt</string>
     <string name="photo_crop_confirm">Bruk dette utsnittet</string>

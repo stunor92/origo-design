@@ -43,6 +43,7 @@ COMPONENT_DIRS = [
     ("components", "Generelle"),
     ("components/form", "Skjema (form/)"),
     ("components/image", "Bilde (image/)"),
+    ("components/map", "Kart (map/)"),
     ("web", "Web (web/)"),
     ("illustration", "Illustrasjoner (illustration/)"),
 ]
