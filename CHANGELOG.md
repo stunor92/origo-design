@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/stunor92/origo-design/compare/0.17.0...0.18.0) (2026-12-10)
+
+
+### Features
+
+* **map:** add GeoMap, one OpenStreetMap map for the web and desktop ([#43](https://github.com/stunor92/origo-design/issues/43)) ([f2916a8](https://github.com/stunor92/origo-design/commit/f2916a8b4b1edaa5e8a2d62010cb76b9744f18d6))
+
 ## [0.17.0](https://github.com/stunor92/origo-design/compare/0.16.0...0.17.0) (2026-12-09)
 
 
