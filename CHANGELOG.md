@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.0](https://github.com/stunor92/origo-design/compare/0.18.0...0.19.0) (2026-12-12)
+
+
+### Features
+
+* **icons:** add Map and MapFile ([#45](https://github.com/stunor92/origo-design/issues/45)) ([7382256](https://github.com/stunor92/origo-design/commit/7382256aba291dd023163dcbe2ed1a65bd8aaad0))
+
 ## [0.18.0](https://github.com/stunor92/origo-design/compare/0.17.0...0.18.0) (2026-12-10)
 
 
