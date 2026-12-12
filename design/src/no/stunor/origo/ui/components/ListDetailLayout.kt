@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import no.stunor.origo.ui.icons.OrigoIcons
 import org.jetbrains.compose.resources.stringResource
@@ -30,6 +31,9 @@ import origo.design.generated.resources.admin_select_item
 import origo.design.generated.resources.back
 
 const val LIST_DETAIL_BACK_TAG = "list-detail-back"
+
+/** The list column when the list and the detail stand side by side. */
+const val LIST_DETAIL_LIST_TAG = "list-detail-list"
 
 /**
  * Sann når ingen toppfelt over skjermen har en tilbakepil, så [ListDetailLayout] må tegne sin egen
@@ -51,6 +55,9 @@ val LocalListDetailPaneOnly = compositionLocalOf { false }
  * A list and the detail of whatever is selected in it: side by side above [TwoPaneMinWidth], one at
  * a time below it, where the detail replaces the list and back clears the selection. Under
  * [LocalListDetailPaneOnly] only the detail is drawn.
+ *
+ * Side by side the list takes 40 % of the width, and at most [listMaxWidth]: a detail that needs
+ * the room, such as a map, sets it so the list stays as wide as its rows need.
  */
 @Composable
 fun ListDetailLayout(
@@ -59,6 +66,7 @@ fun ListDetailLayout(
     listContent: @Composable () -> Unit,
     detailContent: @Composable () -> Unit,
     emptyDetail: @Composable () -> Unit = { SelectItemPlaceholder() },
+    listMaxWidth: Dp = Dp.Infinity,
 ) {
     PlatformBackHandler(enabled = hasSelection, onBack = onClearSelection)
 
@@ -71,9 +79,10 @@ fun ListDetailLayout(
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isLargeScreen = maxWidth >= TwoPaneMinWidth
+        val listWidth = minOf(maxWidth * 0.4f, listMaxWidth)
         if (isLargeScreen) {
             Row(modifier = Modifier.fillMaxSize()) {
-                Column(modifier = Modifier.fillMaxWidth(0.4f)) {
+                Column(modifier = Modifier.width(listWidth).testTag(LIST_DETAIL_LIST_TAG)) {
                     listContent()
                 }
                 Box(
