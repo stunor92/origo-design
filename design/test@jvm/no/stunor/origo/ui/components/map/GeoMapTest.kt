@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -50,6 +51,50 @@ class GeoMapTest {
         setContent { OriGoTheme(darkTheme = false) { GeoMap(state, Modifier.size(400.dp, 300.dp)) } }
         onNodeWithTag(GeoMapTags.SCALE_BAR).assertIsDisplayed()
         onNodeWithTag(GeoMapTags.ATTRIBUTION).assertIsDisplayed()
+    }
+
+    @Test
+    fun withoutTilesTheAttributionIsGone() = runComposeUiTest {
+        val state = GeoMapState(bergen, 12.0)
+        setContent { OriGoTheme(darkTheme = false) { GeoMap(state, Modifier.size(400.dp, 300.dp), showTiles = false) } }
+        onNodeWithTag(GeoMapTags.ATTRIBUTION).assertDoesNotExist()
+        onNodeWithTag(GeoMapTags.SCALE_BAR).assertIsDisplayed()
+    }
+
+    @Test
+    fun drawLayerGetsTheViewportOfTheMap() = runComposeUiTest {
+        val state = GeoMapState(bergen, 12.0)
+        var drawn: GeoViewport? = null
+        setContent {
+            OriGoTheme(darkTheme = false) {
+                GeoMap(state, Modifier.size(400.dp, 300.dp), drawLayer = { drawn = it })
+            }
+        }
+        waitForIdle()
+        val viewport = drawn
+        assertNotEquals(null, viewport)
+        assertEquals(state.viewport, viewport)
+        val (x, y) = viewport!!.toScreen(bergen)
+        assertTrue(abs(x - viewport.width / 2) < 0.5 && abs(y - viewport.height / 2) < 0.5, "$x $y")
+    }
+
+    @Test
+    fun hoverGivesThePointerAndNullWhenItLeaves() = runComposeUiTest {
+        val state = GeoMapState(bergen, 12.0)
+        val seen = mutableListOf<Offset?>()
+        setContent {
+            OriGoTheme(darkTheme = false) {
+                GeoMap(state, Modifier.size(400.dp, 300.dp), zoomButtons = false, onHover = { seen += it })
+            }
+        }
+        onNodeWithTag(GeoMapTags.MAP).performMouseInput {
+            moveTo(Offset(100f, 80f))
+            moveTo(Offset(120f, 90f))
+            exit()
+        }
+        waitForIdle()
+        assertEquals(Offset(120f, 90f), seen.lastOrNull { it != null })
+        assertEquals(null, seen.last())
     }
 
     @Test
