@@ -368,7 +368,7 @@ def logo_section() -> str:
 # symbol mangler, så et nytt symbol får en plass her i samme endring.
 ICON_GROUPS = [
     ("Faner og sider", "Fanene i appene og sidene de åpner. De fleste har en fylt utgave for den valgte fanen.",
-     ["Overview", "Calendar", "Results", "Account", "Club", "NoClub", "Event", "Area"]),
+     ["Overview", "Calendar", "Results", "Account", "Club", "NoClub", "Event", "Area", "Map"]),
     ("Navigasjon", "", ["CaretLeft", "CaretRight", "CaretUp", "CaretDown", "ArrowRight", "ArrowUp", "ArrowDown",
                         "Menu", "More", "Close", "Fullscreen", "DragHandle"]),
     ("Handlinger", "", ["Plus", "Minus", "Check", "Edit", "Trash", "Search", "Filter", "Clear", "Refresh", "Copy",
@@ -390,7 +390,7 @@ ICON_GROUPS = [
                         "ChangeLog", "Guide", "Feedback"]),
     ("Brikke og utstyr", "", ["Chip", "RentedOut", "ChipCheck", "ChipReader", "LiveStation", "TimingStation",
                               "Devices", "Usb", "Bluetooth", "Numpad", "QrCode", "Camera", "Torch"]),
-    ("Filer", "", ["File", "Document", "ImageFile", "CourseFile", "Image"]),
+    ("Filer", "", ["File", "Document", "ImageFile", "CourseFile", "MapFile", "Image"]),
     ("Reise", "Symbolene på Entur-kortet.", ["Bus", "Tram", "Boat"]),
 ]
 

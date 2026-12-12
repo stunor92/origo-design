@@ -1225,6 +1225,21 @@ object OrigoIcons {
         )
     }
 
+    /**
+     * Kart: et brettet kart. For et orienteringskart som ting (et kart i OriMap, mappen med kartet i OriDrive),
+     * der [Area] er et sted.
+     */
+    val Map: ImageVector by lazy {
+        icon(
+            name = "Map",
+            strokes = listOf(
+                "M32 64L96 40L160 64L224 40V192L160 216L96 192L32 216Z",
+                "M96 40V192",
+                "M160 64V216",
+            ),
+        )
+    }
+
     /** Avlyst: kalenderen med et kryss. */
     val Cancelled: ImageVector by lazy {
         icon(
@@ -1596,6 +1611,20 @@ object OrigoIcons {
         )
     }
 
+    /** Kartfil: arket med det brettede kartet ([Map]), for OCAD, OpenOrienteering Mapper og kart som PDF. */
+    val MapFile: ImageVector by lazy {
+        icon(
+            name = "MapFile",
+            strokes = listOf(
+                "M64 32H152L200 80V216a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V40a8 8 0 0 1 8 -8z",
+                "M152 32V80H200",
+                "M80 132L112 120L144 132L176 120V188L144 200L112 188L80 200Z",
+                "M112 120V188",
+                "M144 132V200",
+            ),
+        )
+    }
+
     /** Bilde: et bilde i en ramme, som et vedlegg. */
     val Image: ImageVector by lazy {
         icon(
@@ -1932,7 +1961,7 @@ object OrigoIcons {
             MiddleDistance, LongDistance, UltraLongDistance, Play, Pause, Table, Chart, SwapRunner, RemoveRunner,
             Filter,
             Usb, Bluetooth, Devices, ChipReader, Numpad, QrCode, Camera, Torch, TorchOn, File, Document, ImageFile,
-            CourseFile, Image, Link, Upload, Share, Copy, OverviewFilled, CalendarFilled, AccountFilled, ResultsFilled,
+            CourseFile, MapFile, Map, Image, Link, Upload, Share, Copy, OverviewFilled, CalendarFilled, AccountFilled, ResultsFilled,
             ClubFilled, Sun, Moon, ThemeSystem, Help, Flask, DragHandle, ArenaDisplay, Notice, Fullscreen, StatusIncluded,
             Level, Dot, Bus, Tram, Boat, Forest, FloorPlan, Playground,
         )

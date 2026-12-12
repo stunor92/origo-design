@@ -64,6 +64,16 @@ class OrigoIconsTest {
         }
     }
 
+    /** Kartet er tre paneler med to bretter, og kartfila det samme kartet på et ark. */
+    @Test
+    fun the_map_and_the_map_file_are_in_the_set() {
+        with(OrigoIcons) {
+            assertTrue(all.containsAll(listOf(Map, MapFile)))
+            assertEquals(3, paths(Map).size)
+            assertEquals(5, paths(MapFile).size)
+        }
+    }
+
     /** De generelle tegnene: piler, lukk, hake, meny, søk, rediger, oppdater, minus og «mer». */
     @Test
     fun the_general_signs_are_in_the_set() {
