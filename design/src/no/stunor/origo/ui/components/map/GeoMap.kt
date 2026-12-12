@@ -159,6 +159,11 @@ object GeoMapTags {
  *
  * Et trykk treffer det øverste: en prikk ([onMarkerClick]), et o-kart ([onOverlayClick]) eller ellers
  * kartet ([onMapClick], med punktet). Et bilde som er for lite til å se, får en prikk midt på.
+ *
+ * Med [showTiles] av hentes og tegnes ingen fliser, og kildehenvisningen står ikke: da står bare det appen
+ * selv tegner, som et o-kart alene. [drawLayer] tegner appens eget lag over [overlays] og under [lines] og
+ * [markers], med [GeoViewport.toScreen] for å finne fram. [onHover] får punktet på skjermen der musa står
+ * over kartet, og `null` når den går ut eller en knapp holdes nede, så appen kan vise hva som er der.
  */
 @Composable
 fun GeoMap(
@@ -176,6 +181,9 @@ fun GeoMap(
     onOverlayClick: (id: String) -> Unit = {},
     onMarkerClick: (id: String) -> Unit = {},
     onMapClick: ((GeoPoint) -> Unit)? = null,
+    showTiles: Boolean = true,
+    drawLayer: (DrawScope.(GeoViewport) -> Unit)? = null,
+    onHover: ((Offset?) -> Unit)? = null,
 ) {
     state.minZoom = tiles.minZoom.toDouble()
     state.maxZoom = maxOf(maxZoom, state.minZoom)
@@ -196,6 +204,7 @@ fun GeoMap(
     val currentOnOverlayClick by rememberUpdatedState(onOverlayClick)
     val currentOnMarkerClick by rememberUpdatedState(onMarkerClick)
     val currentOnMapClick by rememberUpdatedState(onMapClick)
+    val currentOnHover by rememberUpdatedState(onHover)
 
     Box(
         modifier
@@ -205,7 +214,7 @@ fun GeoMap(
             .testTag(GeoMapTags.MAP),
     ) {
         val viewport = state.viewport ?: return@Box
-        val placedTiles = viewport.tiles(tiles.minZoom, tiles.maxZoom)
+        val placedTiles = if (showTiles) viewport.tiles(tiles.minZoom, tiles.maxZoom) else emptyList()
         val headers = remember(tiles.userAgent) {
             tiles.userAgent?.takeUnless { tilesFetchedByBrowser }?.let { NetworkHeaders.Builder().set("User-Agent", it).build() }
         }
@@ -315,6 +324,19 @@ fun GeoMap(
                     }
                 }
                 .pointerInput(state) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent()
+                            val hover = currentOnHover ?: continue
+                            val change = event.changes.firstOrNull() ?: continue
+                            when {
+                                event.type == PointerEventType.Exit || change.pressed -> hover(null)
+                                event.type == PointerEventType.Move || event.type == PointerEventType.Enter -> hover(change.position)
+                            }
+                        }
+                    }
+                }
+                .pointerInput(state) {
                     detectTapGestures(
                         onDoubleTap = { state.animateZoomBy(scope, 1.0, it, smooth) },
                         onTap = { position ->
@@ -341,8 +363,10 @@ fun GeoMap(
         ) {
             // Leses her, så kartet tegnes på nytt når en flis er lastet.
             cache.version
-            drawFallbackTiles(placedTiles, cache, tiles)
-            tilePainters.forEach { (tile, painter) -> drawPainter(painter, tile.rect) }
+            if (showTiles) {
+                drawFallbackTiles(placedTiles, cache, tiles)
+                tilePainters.forEach { (tile, painter) -> drawPainter(painter, tile.rect) }
+            }
 
             overlayDraws.forEach { draw ->
                 draw.base?.let { drawPainter(it, draw.rect) }
@@ -366,6 +390,7 @@ fun GeoMap(
                     )
                 }
             }
+            drawLayer?.invoke(this, viewport)
             lines.filter { it.points.size >= 2 }.forEach { line ->
                 val screen = line.points.map { point -> viewport.toScreen(point).let { (px, py) -> Offset(px.toFloat(), py.toFloat()) } }
                 val gap = line.gap.toPx()
@@ -421,7 +446,7 @@ fun GeoMap(
                 modifier = Modifier.align(Alignment.BottomStart).padding(8.dp),
             )
         }
-        Attribution(tiles, Modifier.align(Alignment.BottomEnd))
+        if (showTiles) Attribution(tiles, Modifier.align(Alignment.BottomEnd))
     }
 }
 

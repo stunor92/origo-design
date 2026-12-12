@@ -500,6 +500,7 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             wheelZoom = toggle("Zoom med hjulet", true),
             zoomButtons = toggle("Zoomknapper", true),
             scaleBar = toggle("Målestokk", true),
+            showTiles = toggle("Bakgrunnskart", true),
             modifier = Modifier.fillMaxWidth().height(360.dp),
         )
     },

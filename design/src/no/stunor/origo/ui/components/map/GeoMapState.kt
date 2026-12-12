@@ -48,7 +48,8 @@ class GeoMapState(center: GeoPoint, zoom: Double) {
     private var zoomTarget: Double? = null
     private var zoomAnchor = Offset.Zero
 
-    internal val viewport: GeoViewport?
+    /** Det kartet viser nå, eller `null` før det har fått en størrelse. */
+    val viewport: GeoViewport?
         get() = size.takeIf { it.width > 0 && it.height > 0 }
             ?.let { GeoViewport(center, zoom, it.width.toDouble(), it.height.toDouble(), tileSize) }
 
