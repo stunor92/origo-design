@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.0](https://github.com/stunor92/origo-design/compare/0.19.0...0.20.0) (2026-12-12)
+
+
+### Features
+
+* **layout:** let ListDetailLayout cap the width of its list ([#47](https://github.com/stunor92/origo-design/issues/47)) ([830e069](https://github.com/stunor92/origo-design/commit/830e0695186f1d73d0b842481914c36862f15817))
+* **map:** let GeoMap hide its tiles, draw an app layer and report hover ([#49](https://github.com/stunor92/origo-design/issues/49)) ([820123d](https://github.com/stunor92/origo-design/commit/820123dd28d1bb8414ed0afb91f4bd8469aff6b5))
+
 ## [0.19.0](https://github.com/stunor92/origo-design/compare/0.18.0...0.19.0) (2026-12-12)
 
 
