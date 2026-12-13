@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.0](https://github.com/stunor92/origo-design/compare/0.21.0...0.22.0) (2026-12-13)
+
+
+### Features
+
+* **web:** treat a sub-app of a test host as the test environment ([#52](https://github.com/stunor92/origo-design/issues/52)) ([a0eae70](https://github.com/stunor92/origo-design/commit/a0eae70428328c3fdceaca6e95223ae6b7fb791c))
+
 ## [0.21.0](https://github.com/stunor92/origo-design/compare/0.20.0...0.21.0) (2026-12-13)
 
 
