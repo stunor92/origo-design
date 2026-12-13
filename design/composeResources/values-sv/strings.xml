@@ -61,4 +61,6 @@
     <string name="search_failed">Sökningen misslyckades. Försök igen.</string>
     <string name="search_choose_another">Välj en annan</string>
     <string name="picker_clear_selection">Rensa</string>
+    <string name="usage_meter_of">%1$s av %2$s</string>
+    <string name="usage_meter_decimal_separator">,</string>
 </resources>

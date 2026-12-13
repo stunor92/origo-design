@@ -61,4 +61,6 @@
     <string name="search_failed">The search failed. Try again.</string>
     <string name="search_choose_another">Choose another</string>
     <string name="picker_clear_selection">Clear</string>
+    <string name="usage_meter_of">%1$s of %2$s</string>
+    <string name="usage_meter_decimal_separator">.</string>
 </resources>

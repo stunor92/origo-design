@@ -61,4 +61,6 @@
     <string name="search_failed">Søket feilet. Prøv igjen.</string>
     <string name="search_choose_another">Velg en annen</string>
     <string name="picker_clear_selection">Nullstill</string>
+    <string name="usage_meter_of">%1$s av %2$s</string>
+    <string name="usage_meter_decimal_separator">,</string>
 </resources>

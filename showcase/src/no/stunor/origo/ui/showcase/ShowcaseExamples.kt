@@ -39,6 +39,7 @@ import no.stunor.origo.ui.components.DateLeaf
 import no.stunor.origo.ui.components.DayGroup
 import no.stunor.origo.ui.components.EmptyListMessage
 import no.stunor.origo.ui.components.EnvironmentBanner
+import no.stunor.origo.ui.components.UsageMeter
 import no.stunor.origo.ui.components.ErrorActionBanner
 import no.stunor.origo.ui.components.ExpandableFab
 import no.stunor.origo.ui.components.FabAction
@@ -119,6 +120,16 @@ class ShowcaseExample(
 val showcaseExamples: List<ShowcaseExample> = listOf(
     ShowcaseExample("EnvironmentBanner", width = 480) {
         EnvironmentBanner(text("Miljø", "staging"))
+    },
+    ShowcaseExample("UsageMeter", width = 600) {
+        val gb = 1024L * 1024 * 1024
+        val used = choice("Brukt", listOf(1.2, 9.6, 10.5), 1.2) { "$it GB" }
+        UsageMeter(
+            label = text("Etikett", "Lagring"),
+            usedBytes = (used * gb).toLong(),
+            limitBytes = (10.5 * gb).toLong(),
+            note = if (toggle("Merknad", false)) text("Merknaden", "Nye opplastinger stoppes.") else null,
+        )
     },
     ShowcaseExample("WebTopBar", "Bred skjerm", width = 1180) {
         ExampleTopBar(context = false)
