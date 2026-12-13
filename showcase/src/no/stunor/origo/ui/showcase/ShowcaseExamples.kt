@@ -25,6 +25,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.datetime.LocalDate
 import no.stunor.origo.ui.components.AccentCard
 import no.stunor.origo.ui.components.AccentCardAction
 import no.stunor.origo.ui.components.AccentCardIcon
@@ -34,6 +35,8 @@ import no.stunor.origo.ui.components.AppButton
 import no.stunor.origo.ui.components.AppOutlinedButton
 import no.stunor.origo.ui.components.BibBadge
 import no.stunor.origo.ui.components.ControlMarkerShape
+import no.stunor.origo.ui.components.DateLeaf
+import no.stunor.origo.ui.components.DayGroup
 import no.stunor.origo.ui.components.EmptyListMessage
 import no.stunor.origo.ui.components.EnvironmentBanner
 import no.stunor.origo.ui.components.ErrorActionBanner
@@ -431,6 +434,21 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             (1L..5L).forEach { PlacementIcon(it) }
         }
     },
+    ShowcaseExample("DateLeaf", width = 300) {
+        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            DateLeaf(LocalDate(2026, 12, 9))
+            DateLeaf(LocalDate(2026, 12, 12))
+            DateLeaf(LocalDate(2027, 1, 3))
+        }
+    },
+    ShowcaseExample("DayGroup", width = 420) {
+        Column(Modifier.padding(16.dp)) {
+            DayGroup(LocalDate(2026, 12, 9)) { ExampleDayRows(text("Første rad", "Kveldstrening") to "Skaret") }
+            DayGroup(LocalDate(2026, 12, 12), Modifier.padding(top = 14.dp)) {
+                ExampleDayRows("Julecup" to "Sentrum", "Nattcup" to "Skogen")
+            }
+        }
+    },
     ShowcaseExample("InitialsAvatar", width = 260) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             listOf(text("Navn", "Ola Nordmann"), "Kari Nordmann", "Bjørn Dæhlie", "Ås IL").forEach { InitialsAvatar(it) }
@@ -513,6 +531,18 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
         }
     },
 )
+
+@Composable
+private fun ExampleDayRows(vararg rows: Pair<String, String>) {
+    rows.forEachIndexed { index, (title, place) ->
+        SectionedListItem(isFirst = index == 0, isLast = index == rows.lastIndex) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
+                ListPrimaryText(title)
+                ListSecondaryText(place)
+            }
+        }
+    }
+}
 
 @Composable
 private fun ExampleTopBar(context: Boolean) {
