@@ -40,8 +40,10 @@ object OriApps {
     val OriGo = OriApp(OriBrand.OriGo, "https://ori-go.app")
     val OriMap = OriApp(OriBrand.OriMap, "https://ori-map.app")
     val OriDrive = OriApp(OriBrand.OriDrive, "https://ori-drive.app")
+    val OriCourse = OriApp(OriBrand.OriCourse, "https://ori-course.app")
 
-    val all = listOf(OriGo, OriMap, OriDrive)
+    /** Alle appene, én per merkevare. */
+    val all = listOf(OriGo, OriMap, OriDrive, OriCourse)
 
     /**
      * Appene sett fra en app som kjører på [host] (`window.location.hostname`): i testmiljøet, der vertsnavnet
