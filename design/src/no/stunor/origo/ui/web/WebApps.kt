@@ -52,8 +52,11 @@ object OriApps {
 
 private const val TEST_PREFIX = "test."
 
-/** Om [host] er et testmiljø: vertsnavnet begynner med «test.», som test.ori-map.app. */
-fun isTestHost(host: String): Boolean = host.trim().lowercase().startsWith(TEST_PREFIX)
+/**
+ * Om [host] er et testmiljø: ett av leddene i vertsnavnet er «test», som test.ori-map.app, eller
+ * admin.test.ori-go.app for en underapp i testmiljøet.
+ */
+fun isTestHost(host: String): Boolean = "test" in host.trim().lowercase().split('.')
 
 /**
  * Adressen til en annen app i samme miljø som appen på [host]. [url] er adressen i produksjon; i testmiljøet
