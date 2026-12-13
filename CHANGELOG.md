@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.0](https://github.com/stunor92/origo-design/compare/0.23.0...0.24.0) (2026-12-13)
+
+
+### Features
+
+* **web:** add OriCourse to the app switcher ([#56](https://github.com/stunor92/origo-design/issues/56)) ([29e68d4](https://github.com/stunor92/origo-design/commit/29e68d4a044e61d31a84c4d23b676a0fcab0d240))
+
 ## [0.23.0](https://github.com/stunor92/origo-design/compare/0.22.0...0.23.0) (2026-12-13)
 
 
