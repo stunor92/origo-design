@@ -54,6 +54,7 @@
     <string name="web_privacy_pending">Personvernerklæringen for %1$s er under arbeid.</string>
     <string name="web_privacy_account">Du logger inn med OriGo-kontoen din, og OriGos personvernerklæring gjelder for den.</string>
     <string name="web_privacy_origo">Les OriGos personvernerklæring</string>
+    <string name="web_test_environment">Testmiljø</string>
     <string name="search_no_hits">Ingen treff</string>
     <string name="search_more">Viser %1$d av %2$d. Skriv mer i søket for å finne resten.</string>
     <string name="search_searching">Søker …</string>
