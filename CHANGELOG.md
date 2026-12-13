@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/stunor92/origo-design/compare/0.20.0...0.21.0) (2026-12-13)
+
+
+### Features
+
+* **web:** give the apps their test address and add OriDrive to the app switcher ([#50](https://github.com/stunor92/origo-design/issues/50)) ([fd618f7](https://github.com/stunor92/origo-design/commit/fd618f7f1d3ddef3bd71ab1012feb8baebad5cfe))
+
 ## [0.20.0](https://github.com/stunor92/origo-design/compare/0.19.0...0.20.0) (2026-12-12)
 
 
