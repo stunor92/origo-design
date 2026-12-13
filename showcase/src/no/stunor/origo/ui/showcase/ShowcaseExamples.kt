@@ -133,6 +133,7 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
         WebPageHeader(
             title = text("Tittel", "Kartarkiv"),
             parent = text("Forelder", "Klubbene dine").ifBlank { null },
+            testEnvironment = toggle("Testmiljø", false),
         )
     },
     ShowcaseExample("OptionSelector", "Segmentert", width = 420) {

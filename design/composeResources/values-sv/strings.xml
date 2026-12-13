@@ -54,6 +54,7 @@
     <string name="web_privacy_pending">Integritetspolicyn för %1$s håller på att skrivas.</string>
     <string name="web_privacy_account">Du loggar in med ditt OriGo-konto, och OriGos integritetspolicy gäller för det.</string>
     <string name="web_privacy_origo">Läs OriGos integritetspolicy</string>
+    <string name="web_test_environment">Testmiljö</string>
     <string name="search_no_hits">Inga träffar</string>
     <string name="search_more">Visar %1$d av %2$d. Skriv mer i sökningen för att hitta resten.</string>
     <string name="search_searching">Söker …</string>

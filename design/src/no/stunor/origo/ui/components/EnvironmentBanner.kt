@@ -39,19 +39,31 @@ const val ENVIRONMENT_BANNER_TAG = "environment-banner"
  */
 @Composable
 fun EnvironmentBanner(label: String, modifier: Modifier = Modifier) {
+    AlertStripe(
+        text = stringResource(Res.string.environment_banner_text, label),
+        modifier = modifier.testTag(ENVIRONMENT_BANNER_TAG),
+        underStatusBar = true,
+    )
+}
+
+/**
+ * Den gule stripa med varseltegnet og [text] midt på, som [EnvironmentBanner] og testmiljøet i
+ * `WebPageHeader` tegner. Med [underStatusBar] tar den statuslinja under seg.
+ */
+@Composable
+internal fun AlertStripe(text: String, modifier: Modifier = Modifier, underStatusBar: Boolean = false) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .background(alertColor())
-            .windowInsetsPadding(WindowInsets.statusBars)
-            .padding(horizontal = 16.dp, vertical = 6.dp)
-            .testTag(ENVIRONMENT_BANNER_TAG),
+            .then(if (underStatusBar) Modifier.windowInsetsPadding(WindowInsets.statusBars) else Modifier)
+            .padding(horizontal = 16.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(OrigoIcons.StatusWarning, contentDescription = null, tint = onAlertColor(), modifier = Modifier.size(18.dp))
         Text(
-            text = stringResource(Res.string.environment_banner_text, label),
+            text = text,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.SemiBold,
             color = onAlertColor(),
