@@ -81,7 +81,8 @@ private val CompactTopBarMaxWidth = 900.dp
  * `OriGoTheme`, så samme meny passer i alle appene.
  *
  * Til venstre står logoen, som også er appvelgeren: den åpner [apps], og [onOpenApp] får den som
- * velges. [currentApp] er appen man er i, som standard hovedappen til merkevaren i temaet; har den en
+ * velges. Standard er adressene i produksjon; gi `OriApps.forHost(window.location.hostname)`, så lenker
+ * appvelgeren i testmiljøet (test.…) til de andre appenes testmiljø. [currentApp] er appen man er i, som standard hovedappen til merkevaren i temaet; har den en
  * `section`, står den i en pille i merkevarens dype farge ved logoen. Sidene ([destinations]) står som knapper i midten. Til høyre står [context] (det appen
  * jobber i, for eksempel en klubb), språkvelgeren, hjelp, personvernerklæringen og temavalget.
  * Språkvelgeren vises med flagget også når appen bare har ett språk, så den er der når flere kommer.
