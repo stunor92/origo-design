@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/stunor92/origo-design/compare/0.22.0...0.23.0) (2026-12-13)
+
+
+### Features
+
+* **components:** add DateLeaf and DayGroup for lists ordered by date ([#54](https://github.com/stunor92/origo-design/issues/54)) ([da2a8ee](https://github.com/stunor92/origo-design/commit/da2a8eef9b1eb5f96ba565bfab7d987b1edf7c6a))
+
 ## [0.22.0](https://github.com/stunor92/origo-design/compare/0.21.0...0.22.0) (2026-12-13)
 
 
