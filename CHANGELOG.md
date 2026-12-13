@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.25.0](https://github.com/stunor92/origo-design/compare/0.24.0...0.25.0) (2026-12-13)
+
+
+### Features
+
+* **components:** add UsageMeter for used space against a limit ([#60](https://github.com/stunor92/origo-design/issues/60)) ([b6e5b08](https://github.com/stunor92/origo-design/commit/b6e5b0809dab8abae218b90beeb6d43747e8e600))
+* **web:** show the test environment strip in WebPageHeader ([#58](https://github.com/stunor92/origo-design/issues/58)) ([0d6dd94](https://github.com/stunor92/origo-design/commit/0d6dd94be2bf4b2598eeff9c261ea6a3475f4e25))
+
 ## [0.24.0](https://github.com/stunor92/origo-design/compare/0.23.0...0.24.0) (2026-12-13)
 
 
