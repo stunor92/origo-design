@@ -10,6 +10,8 @@ dependencies:
   - $compose.foundation
   - $compose.ui
   - org.jetbrains.compose.material3:material3:1.13.0
+  # `LocalDate` i eksemplene på `DateLeaf` og `DayGroup`. Samme versjon som design.
+  - org.jetbrains.kotlinx:kotlinx-datetime:0.8.0-0.6.x-compat
 
 settings:
   kotlin:
