@@ -33,11 +33,37 @@ fun resolveWebLanguage(requested: String?, supported: List<WebLanguage>): WebLan
 data class OriApp(val brand: OriBrand, val url: String, val section: String? = null)
 
 /**
- * Appene appvelgeren tilbyr. OriDrive kommer med når den har en egen adresse; til da ligger den i OriGo.
+ * Appene appvelgeren tilbyr, med adressene i produksjon. I testmiljøet har hver app den samme adressen med
+ * «test.» foran ([forHost]).
  */
 object OriApps {
     val OriGo = OriApp(OriBrand.OriGo, "https://ori-go.app")
     val OriMap = OriApp(OriBrand.OriMap, "https://ori-map.app")
+    val OriDrive = OriApp(OriBrand.OriDrive, "https://ori-drive.app")
 
-    val all = listOf(OriGo, OriMap)
+    val all = listOf(OriGo, OriMap, OriDrive)
+
+    /**
+     * Appene sett fra en app som kjører på [host] (`window.location.hostname`): i testmiljøet, der vertsnavnet
+     * begynner med «test.», lenker de til testmiljøet til de andre appene ([inEnvironmentOf]).
+     */
+    fun forHost(host: String): List<OriApp> = all.map { it.copy(url = inEnvironmentOf(it.url, host)) }
+}
+
+private const val TEST_PREFIX = "test."
+
+/** Om [host] er et testmiljø: vertsnavnet begynner med «test.», som test.ori-map.app. */
+fun isTestHost(host: String): Boolean = host.trim().lowercase().startsWith(TEST_PREFIX)
+
+/**
+ * Adressen til en annen app i samme miljø som appen på [host]. [url] er adressen i produksjon; i testmiljøet
+ * ([isTestHost]) får vertsnavnet «test.» foran: https://ori-map.app/maps/1 → https://test.ori-map.app/maps/1.
+ * En adresse som alt er i testmiljøet, eller som ikke er en http(s)-adresse, blir som den er.
+ */
+fun inEnvironmentOf(url: String, host: String): String {
+    if (!isTestHost(host)) return url
+    val scheme = url.substringBefore("://", missingDelimiterValue = "")
+    if (scheme != "https" && scheme != "http") return url
+    val rest = url.substringAfter("://")
+    return if (rest.lowercase().startsWith(TEST_PREFIX)) url else "$scheme://$TEST_PREFIX$rest"
 }
