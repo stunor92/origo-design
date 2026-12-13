@@ -17,6 +17,15 @@ class WebEnvironmentTest {
     }
 
     @Test
+    fun `a sub-app of a test host is in the test environment too`() {
+        assertTrue(isTestHost("admin.test.ori-go.app"))
+        assertFalse(isTestHost("admin.ori-go.app"))
+        assertFalse(isTestHost("contest.ori-go.app"))
+        assertFalse(isTestHost("drive-app-test.up.railway.app"))
+        assertEquals("https://test.ori-map.app", inEnvironmentOf("https://ori-map.app", "admin.test.ori-go.app"))
+    }
+
+    @Test
     fun `in the test environment the other apps get test in front of their address`() {
         assertEquals("https://test.ori-map.app/maps/1", inEnvironmentOf("https://ori-map.app/maps/1", "test.ori-drive.app"))
         assertEquals("https://test.ori-course.app/?fil=2", inEnvironmentOf("https://ori-course.app/?fil=2", "test.ori-drive.app"))
