@@ -34,11 +34,17 @@ class WebLanguageTest {
     }
 
     @Test
-    fun `the app switcher knows OriGo OriMap and OriDrive by their web address`() {
+    fun `the app switcher knows every app by its web address`() {
         val apps = OriApps.all.associateBy { it.brand }
 
         assertEquals("https://ori-go.app", apps.getValue(OriBrand.OriGo).url)
         assertEquals("https://ori-map.app", apps.getValue(OriBrand.OriMap).url)
         assertEquals("https://ori-drive.app", apps.getValue(OriBrand.OriDrive).url)
+        assertEquals("https://ori-course.app", apps.getValue(OriBrand.OriCourse).url)
+    }
+
+    @Test
+    fun `every brand is in the app switcher`() {
+        assertEquals(OriBrand.entries.toSet(), OriApps.all.map { it.brand }.toSet())
     }
 }
