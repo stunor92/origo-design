@@ -748,9 +748,11 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         ("profil/typografi/", "Typografi", readme("Typografi") + type_section(tokens["type"])),
         ("profil/logoer/", "Logoer", readme("Logo") + logo_section()),
         ("profil/oppsett/", "Oppsett", readme("Oppsett") + space_section(tokens)),
-        ("profil/foto/", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriGo Arkiv")
+        ("profil/foto/", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo")
          + photo("kart.jpg", "Et oppdiktet orienteringskart under arbeid", "OriGo Kart")
-         + photo("loype.jpg", "Et oppdiktet orienteringskart med en løype", "OriGo Løype")),
+         + photo("loype.jpg", "Et oppdiktet orienteringskart med en løype", "OriGo Løype")
+         + photo("arrangor.jpg", "Et oppdiktet orienteringskart med løypene, arenaen og merkingen til start", "OriGo Arrangør")
+         + photo("arkiv.jpg", "En mappe med et møtereferat, en innbydelse og et løypetrykk oppå et orienteringskart", "OriGo Arkiv")),
         ("profil/illustrasjoner/", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()
          + '<p class="see-also">Se også <a href="komponenter/Illustration/"><code>Illustration</code></a> og '
            '<a href="komponenter/EquipmentIllustration/"><code>EquipmentIllustration</code></a>, live.</p>'),
