@@ -235,9 +235,17 @@ def write_font(glyphs):
         metrics[name] = (round(adv), getattr(gl, "xMin", 0))
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=ASC + 40, descent=DESC - 20)
+    # Fullt navn og PostScript-navn krever iOS: uten dem avviser App Store appen (ITMS-90853, «'name'
+    # table usability»).
     fb.setupNameTable({"familyName": "OriGo Grotesk", "styleName": "Bold",
+                       "uniqueFontIdentifier": "OriGo Grotesk Bold",
+                       "fullName": "OriGo Grotesk Bold", "psName": "OriGoGrotesk-Bold",
+                       "version": "Version 1.000",
                        "copyright": "OriGo. Tegnet i scripts/brand-logos.py i stunor92/origo-design."})
-    fb.setupOS2(sTypoAscender=ASC, sTypoDescender=DESC, usWinAscent=ASC + 40, usWinDescent=-(DESC - 20), usWeightClass=700)
+    # Fet, som stilen sier: fsSelection bit 5 og macStyle bit 0.
+    fb.setupOS2(sTypoAscender=ASC, sTypoDescender=DESC, usWinAscent=ASC + 40, usWinDescent=-(DESC - 20), usWeightClass=700,
+                fsSelection=0x20)
+    fb.font["head"].macStyle = 0x01
     fb.setupPost()
     os.makedirs(os.path.dirname(FONT_FILE), exist_ok=True)
     fb.save(FONT_FILE)
