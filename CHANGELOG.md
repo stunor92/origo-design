@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/stunor92/origo-design/compare/1.0.0...1.1.0) (2026-12-14)
+
+
+### Features
+
+* **brand:** add main images for OriGo Arrangør and OriGo Arkiv ([#69](https://github.com/stunor92/origo-design/issues/69)) ([28735ed](https://github.com/stunor92/origo-design/commit/28735edc72d58399f3814df47cbc32c4b551c937))
+
 ## [1.0.0](https://github.com/stunor92/origo-design/compare/0.26.0...1.0.0) (2026-12-14)
 
 
