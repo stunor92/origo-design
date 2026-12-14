@@ -169,7 +169,7 @@ class WebTopBarTest {
     }
 
     private companion object {
-        val organiser = OriApp(OriBrand.OriGo, "https://admin.ori-go.app", section = "Arrangør")
+        val organiser = OriApp(OriBrand.OriGo, "https://results.ori-go.app", section = "Resultater")
         val origoApps = listOf(OriApps.OriGo, organiser, OriApps.Maps)
     }
 }

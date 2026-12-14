@@ -38,10 +38,10 @@ data class OriApp(val brand: OriBrand, val url: String, val section: String? = n
  */
 object OriApps {
     val OriGo = OriApp(OriBrand.OriGo, "https://ori-go.app")
-    val Organiser = OriApp(OriBrand.Organiser, "https://admin.ori-go.app")
-    val Maps = OriApp(OriBrand.Maps, "https://ori-map.app")
-    val Drive = OriApp(OriBrand.Drive, "https://ori-drive.app")
-    val Course = OriApp(OriBrand.Course, "https://ori-course.app")
+    val Organiser = OriApp(OriBrand.Organiser, "https://organiser.ori-go.app")
+    val Maps = OriApp(OriBrand.Maps, "https://maps.ori-go.app")
+    val Drive = OriApp(OriBrand.Drive, "https://drive.ori-go.app")
+    val Course = OriApp(OriBrand.Course, "https://course.ori-go.app")
 
     /** Alle appene, én per merkevare. */
     val all = listOf(OriGo, Organiser, Maps, Drive, Course)
@@ -57,14 +57,14 @@ private const val TEST = "test"
 
 /**
  * Om [host] er et testmiljø: ett av leddene i vertsnavnet er «test», som test.ori-go.app, eller
- * admin.test.ori-go.app for en underapp i testmiljøet.
+ * maps.test.ori-go.app for et verktøy i testmiljøet.
  */
 fun isTestHost(host: String): Boolean = "test" in host.trim().lowercase().split('.')
 
 /**
  * Adressen til en annen app i samme miljø som appen på [host]. [url] er adressen i produksjon; i testmiljøet
- * ([isTestHost]) får domenet «test.» foran: https://ori-go.app/løp/1 → https://test.ori-go.app/løp/1, og en
- * underapp får det mellom underdomenet og domenet: https://admin.ori-go.app → https://admin.test.ori-go.app.
+ * ([isTestHost]) får domenet «test.» foran: https://ori-go.app/løp/1 → https://test.ori-go.app/løp/1, og et
+ * verktøy får det mellom underdomenet og domenet: https://maps.ori-go.app → https://maps.test.ori-go.app.
  * En adresse som alt er i testmiljøet, eller som ikke er en http(s)-adresse, blir som den er.
  */
 fun inEnvironmentOf(url: String, host: String): String {
