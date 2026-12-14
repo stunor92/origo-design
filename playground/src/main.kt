@@ -12,10 +12,11 @@ import no.stunor.origo.ui.theme.OriBrand
  * Tre måter å vise playgrounden på, valgt i adressen:
  *
  * - `lekeplass/app/`: alene, med merkevare og tema øverst.
- * - `lekeplass/app/?innebygd`: hele playgrounden inne i nettsiden, som har merkevare- og temabryteren.
+ * - `lekeplass/app/?innebygd`: hele playgrounden inne i nettsiden, som har temabryteren. Merkevaren er OriGo,
+ *   som siden.
  * - `lekeplass/app/?komponent=AccentCard`: eksemplene på én komponent, på komponentsiden.
  *
- * Inne i nettsiden sender siden merkevaren og temaet når de endres, og playgrounden sender høyden sin
+ * Inne i nettsiden sender siden temaet når det endres, og playgrounden sender høyden sin
  * og eksemplet som er valgt tilbake (site/site.js).
  */
 @OptIn(ExperimentalComposeUiApi::class)
@@ -24,14 +25,11 @@ fun main() {
     val component = queryParameter("komponent")
     val embedded = component != null || queryParameter("innebygd") != null
     ComposeViewport {
-        var brand by remember { mutableStateOf(storedBrand()) }
+        var brand by remember { mutableStateOf(OriBrand.OriGo) }
         var dark by remember { mutableStateOf(storedDark()) }
         remember {
             if (embedded) {
-                listenToSite { brandId, isDark ->
-                    brand = brandOf(brandId)
-                    dark = isDark
-                }
+                listenToSite { dark = it }
             }
         }
         if (component != null) {
@@ -53,16 +51,7 @@ fun main() {
     }
 }
 
-private fun brandOf(id: String?): OriBrand = when (id) {
-    "organiser" -> OriBrand.OriOrganiser
-    "orimap" -> OriBrand.OriMap
-    "drive" -> OriBrand.OriDrive
-    "course" -> OriBrand.OriCourse
-    else -> OriBrand.OriGo
-}
-
-// Nettsiden og playgrounden deler merkevare- og temavalget (site/site.js lagrer det).
-private fun storedBrand(): OriBrand = brandOf(storedItem("origo-site-brand"))
+// Nettsiden og playgrounden deler temavalget (site/site.js lagrer det).
 
 private fun storedDark(): Boolean = when (storedItem("origo-site-theme")) {
     "dark" -> true
@@ -91,11 +80,11 @@ private fun postToSite(kind: String, value: String) {
     js("if (window.parent !== window) window.parent.postMessage({ origo: kind, value: value }, '*')")
 }
 
-/** Merkevaren og temaet nettsiden rundt sender (`{origo: 'theme', brand, dark}`). */
-private fun listenToSite(onTheme: (String, Boolean) -> Unit) {
+/** Temaet nettsiden rundt sender (`{origo: 'theme', dark}`). */
+private fun listenToSite(onDark: (Boolean) -> Unit) {
     js(
         """window.addEventListener('message', function (e) {
-            if (e.source === window.parent && e.data && e.data.origo === 'theme') onTheme(String(e.data.brand), !!e.data.dark);
+            if (e.source === window.parent && e.data && e.data.origo === 'theme') onDark(!!e.data.dark);
         })""",
     )
 }

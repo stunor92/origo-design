@@ -468,8 +468,8 @@ def icon_section(icons: list[dict]) -> str:
     )
 
 
-# Merkevarenes navn i filnavnene ShowcaseTest skriver, mot id-en siden bruker.
-EXAMPLE_BRANDS = {"origo": "origo", "organiser": "oriorganiser", "orimap": "orimap", "drive": "oridrive", "course": "oricourse"}
+# Siden viser alt i OriGo; ShowcaseTest skriver bildene med merkevaren i filnavnet.
+EXAMPLE_BRAND = "origo"
 
 
 def load_examples(folder: Path | None, components: list[dict]) -> dict[str, list[dict]]:
@@ -484,20 +484,19 @@ def load_examples(folder: Path | None, components: list[dict]) -> dict[str, list
     for example in json.loads(manifest.read_text(encoding="utf-8")):
         if example["component"] not in names:
             raise SystemExit(f"Eksemplet {example['file']} hører til {example['component']}, som ikke er en komponent på siden")
-        for brand in EXAMPLE_BRANDS.values():
-            for theme in ("light", "dark"):
-                if not (folder / f"{example['file']}-{brand}-{theme}.png").exists():
-                    raise SystemExit(f"Mangler bildet {example['file']}-{brand}-{theme}.png i {folder}")
+        for theme in ("light", "dark"):
+            if not (folder / f"{example['file']}-{EXAMPLE_BRAND}-{theme}.png").exists():
+                raise SystemExit(f"Mangler bildet {example['file']}-{EXAMPLE_BRAND}-{theme}.png i {folder}")
         by_component.setdefault(example["component"], []).append(example)
     return by_component
 
 
 def example_figure(example: dict) -> str:
-    """Bildene av ett eksempel i alle merkevarene og temaene; CSS viser det som passer bryterne øverst."""
+    """Bildene av ett eksempel i lyst og mørkt tema; CSS viser det som passer bryteren øverst."""
     imgs = "".join(
-        f'<img data-example="{site_brand}-{theme}" src="site/eksempler/{example["file"]}-{file_brand}-{theme}.png" '
+        f'<img data-example="{theme}" src="site/eksempler/{example["file"]}-{EXAMPLE_BRAND}-{theme}.png" '
         f'width="{example["width"]}" alt="" loading="lazy">'
-        for site_brand, file_brand in EXAMPLE_BRANDS.items() for theme in ("light", "dark")
+        for theme in ("light", "dark")
     )
     title = f'<figcaption>{esc(example["title"])}</figcaption>' if example.get("title") else ""
     return f'<figure class="example" style="--example-width:{example["width"]}px">{imgs}{title}</figure>'
@@ -673,8 +672,7 @@ def brand_cards(descriptions: dict) -> str:
             f'<img class="only-light" src="site/logoer/{file_id}-ordmerke-lys.svg" alt="{name}">'
             f'<img class="only-dark" src="site/logoer/{file_id}-ordmerke-mork.svg" alt="{name}">'
             f'<p><strong>{name}</strong> {inline(desc, blob_url("brand/"))}</p>'
-            f'<p class="accent"><span class="dot"></span>Aksent: {accent}</p>'
-            f'<button class="ghost" data-set-brand="{token_id}">Vis siden i {name}</button></article>'
+            f'<p class="accent"><span class="dot"></span>Aksent: {accent}</p></article>'
         )
     return f'<div class="brand-grid">{"".join(cards)}</div>'
 
@@ -738,7 +736,7 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         return f'<div class="prose">{markdown(text, blob_url("brand/"))}</div>' if text else ""
 
     intro_rest = "\n".join(
-        line for line in intro.splitlines() if not line.strip().startswith("- **") and line.strip() != "Fire merkevarer, én profil."
+        line for line in intro.splitlines() if not line.strip().startswith("- **")
     )
 
     # (sti, toppmeny, tittel, innhold); sidene i Profil får menyen sin til venstre.
@@ -778,9 +776,9 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
     )
     home = (
         '<section class="hero"><div class="hero-text">'
-        '<p class="eyebrow">Designsystemet til OriGo, OriMap, OriDrive og OriCourse</p>'
+        '<p class="eyebrow">Designsystemet til OriGo</p>'
         '<h1>Kompass</h1>'
-        '<p>Fire merkevarer, én profil. Farger, typografi, ikoner og komponenter, rett fra kildene i repoet, '
+        '<p>OriGo og verktøyene Arrangør, Kart, Drive og Løype: én profil. Farger, typografi, ikoner og komponenter, rett fra kildene i repoet, '
         'og en lekeplass der du prøver komponentene live.</p>'
         '<div class="hero-actions"><a class="primary" href="kom-i-gang/">Kom i gang</a>'
         '<a class="ghost on-dark" href="lekeplass/">Åpne lekeplassen</a></div>'
@@ -813,11 +811,9 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
     pages.append(("lekeplass/", "lekeplass/", "Lekeplass", playground_page, None))
 
     header_logos = "".join(
-        f'<img class="brand-logo" data-logo="{token_id}-{variant}" src="site/logoer/{file_id}-merke-{variant}.svg" alt="">'
-        for token_id, file_id, _, _ in BRANDS for variant in ("lys", "mork")
+        f'<img class="brand-logo" data-logo="{variant}" src="site/logoer/origo-merke-{variant}.svg" alt="">'
+        for variant in ("lys", "mork")
     )
-    # Velgeren viser produktnavnet alene («Kart»), så de fem får plass på én linje.
-    brand_options = "".join(f'<button data-set-brand="{t}">{n.removeprefix("OriGo ") or n}</button>' for t, _, n, _ in BRANDS)
     theme_icons = "".join(
         f'<span data-theme-icon="{choice}">{icon_svg(icon_by_name[name], " aria-hidden=\"true\"")}</span>'
         for choice, name in (("light", "Sun"), ("dark", "Moon"), ("system", "ThemeSystem"))
@@ -875,10 +871,9 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
             template.replace("{{CSS_VARS}}", css_variables(color_tokens))
             .replace("{{ROOT}}", page_root(path))
             .replace("{{PATH}}", path)
-            .replace("{{TITLE}}", esc("Kompass · designsystemet til OriGo, OriMap, OriDrive og OriCourse" if not path else f"{title} · Kompass"))
+            .replace("{{TITLE}}", esc("Kompass · designsystemet til OriGo" if not path else f"{title} · Kompass"))
             .replace("{{VERSION}}", esc(version))
             .replace("{{HEADER_LOGOS}}", header_logos)
-            .replace("{{BRAND_OPTIONS}}", brand_options)
             .replace("{{THEME_ICONS}}", theme_icons)
             .replace("{{TOPNAV}}", top)
             .replace("{{SIDEBAR}}", side)

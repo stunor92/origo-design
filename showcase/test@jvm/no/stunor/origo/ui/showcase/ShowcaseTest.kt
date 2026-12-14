@@ -26,8 +26,8 @@ import no.stunor.origo.ui.theme.OriGoTheme
  * Tegner eksemplene i [showcaseExamples] til komponentsiden på nettsiden.
  *
  * Uten systemegenskapen `origo.showcase.dir` tegnes hvert eksempel én gang, i OriGo og lyst tema, så en
- * vanlig testkjøring fanger et eksempel som ikke lenger kan tegnes. Med den tegnes alle i hver merkevare
- * og begge temaene, og bildene og `examples.json` skrives dit. `scripts/build-site.py --examples` leser dem:
+ * vanlig testkjøring fanger et eksempel som ikke lenger kan tegnes. Med den tegnes alle i OriGo, som er
+ * merkevaren siden vises i, og i begge temaene, og bildene og `examples.json` skrives dit. `scripts/build-site.py --examples` leser dem:
  *
  *     ./kotlin test -m showcase -p jvm --jvm-args=-Dorigo.showcase.dir=/tmp/eksempler
  */
@@ -38,31 +38,28 @@ class ShowcaseTest {
     fun rendersEveryExample() {
         val out = System.getProperty("origo.showcase.dir")?.takeIf { it.isNotBlank() }?.let(::File)
         out?.mkdirs()
-        val brands = if (out == null) listOf(OriBrand.OriGo) else OriBrand.entries
         val themes = if (out == null) listOf(false) else listOf(false, true)
         // Komponentenes egne tekster på bokmål, som resten av nettsiden. Compose-ressursene slår opp etter JVM-ens språk.
         val locale = Locale.getDefault()
         Locale.setDefault(Locale.forLanguageTag("nb-NO"))
         try {
-            renderAll(out, brands, themes)
+            renderAll(out, themes)
         } finally {
             Locale.setDefault(locale)
         }
     }
 
-    private fun renderAll(out: File?, brands: List<OriBrand>, themes: List<Boolean>) {
+    private fun renderAll(out: File?, themes: List<Boolean>) {
         val manifest = mutableListOf<String>()
         val counters = mutableMapOf<String, Int>()
 
         for (example in showcaseExamples) {
             val index = counters.merge(example.component, 1, Int::plus)!!
             val base = "${example.component}-$index"
-            for (brand in brands) {
-                for (dark in themes) {
-                    val image = render(example, brand, dark)
-                    assertTrue(image.width > 0 && image.height > 0, "$base is empty in $brand")
-                    out?.let { ImageIO.write(image, "png", File(it, "$base-${brand.name.lowercase()}-${if (dark) "dark" else "light"}.png")) }
-                }
+            for (dark in themes) {
+                val image = render(example, OriBrand.OriGo, dark)
+                assertTrue(image.width > 0 && image.height > 0, "$base is empty")
+                out?.let { ImageIO.write(image, "png", File(it, "$base-origo-${if (dark) "dark" else "light"}.png")) }
             }
             manifest += """{"component":${json(example.component)},"title":${example.title?.let(::json) ?: "null"},""" +
                 """"file":${json(base)},"width":${example.width}}"""

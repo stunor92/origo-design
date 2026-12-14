@@ -122,7 +122,7 @@ The web page lives on the `gh-pages` branch, which GitHub Pages serves (Settings
 python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/origo-site
 ```
 
-The component pictures are rendered by `ShowcaseTest` in every brand and theme, from `showcaseExamples` in the
+The component pictures are rendered by `ShowcaseTest` in OriGo, light and dark, from `showcaseExamples` in the
 `showcase` module. The page shows them while the live examples load and in browsers without WasmGC; without them
 and without the playground, the component pages have no examples. With them:
 
@@ -137,7 +137,7 @@ python3 scripts/build-site.py /tmp/origo-site --examples /tmp/origo-examples && 
 The same examples run live in the browser in the playground (`playground`, a Compose wasm app), with brand, theme,
 width and each example's own parameters (`ShowcaseScope`) as controls. The page puts it under `lekeplass/app/`: each
 component page shows its own examples live with their parameters (`?komponent=…`), and «Lekeplass» in the menu shows
-all of them (`?innebygd`). The page's brand and theme switch reaches both. It needs a browser with WasmGC (Chrome,
+all of them (`?innebygd`). The page's theme switch reaches both; the page itself is always OriGo, and the playground on its own page lets you try the other brands. It needs a browser with WasmGC (Chrome,
 Firefox, Safari 18.2 or newer). With it:
 
 ```bash

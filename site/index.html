@@ -1,21 +1,19 @@
 <!DOCTYPE html>
-<html lang="nb" data-theme="light" data-brand="origo">
+<html lang="nb" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Alle lenker på siden går fra roten av utgaven, så samme innhold virker på hvert nivå. -->
 <base href="{{ROOT}}">
 <title>{{TITLE}}</title>
-<meta name="description" content="Kompass: farger, typografi, logoer, ikoner og komponenter i designsystemet til OriGo, OriMap, OriDrive og OriCourse.">
+<meta name="description" content="Kompass: farger, typografi, logoer, ikoner og komponenter i designsystemet til OriGo og verktøyene Arrangør, Kart, Drive og Løype.">
 <link rel="icon" href="site/logoer/origo-merke-lys.svg">
 <style>{{CSS_VARS}}</style>
 <link rel="stylesheet" href="site/style.css">
 <script>
-  // Før første tegning, så siden ikke blinker i feil tema eller merkevare.
+  // Før første tegning, så siden ikke blinker i feil tema.
   (function () {
     var d = document.documentElement;
-    var brand = localStorage.getItem("origo-site-brand");
-    if (["origo", "organiser", "orimap", "drive", "course"].indexOf(brand) >= 0) d.dataset.brand = brand;
     var theme = localStorage.getItem("origo-site-theme") || "system";
     d.dataset.themeChoice = theme;
     if (theme === "system") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -35,7 +33,6 @@
   <nav class="topnav" aria-label="Hovedmeny">{{TOPNAV}}</nav>
   <div class="controls">
     <span class="version" title="Versjonen av biblioteket">v{{VERSION}}</span>
-    <div class="segmented brands" role="group" aria-label="Merkevare">{{BRAND_OPTIONS}}</div>
     <button class="icon-button" id="theme-button" aria-label="Tema">{{THEME_ICONS}}</button>
     <a class="text-link" href="{{REPO_URL}}">GitHub</a>
   </div>
