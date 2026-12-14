@@ -1240,6 +1240,20 @@ object OrigoIcons {
         )
     }
 
+    /**
+     * Kartlag: et lag med ett under. For det som legges over eller under kartet (OpenStreetMap, løypa), der
+     * [Map] er kartet selv.
+     */
+    val Layers: ImageVector by lazy {
+        icon(
+            name = "Layers",
+            strokes = listOf(
+                "M128 40L232 100L128 160L24 100Z",
+                "M24 156L128 216L232 156",
+            ),
+        )
+    }
+
     /** Avlyst: kalenderen med et kryss. */
     val Cancelled: ImageVector by lazy {
         icon(
@@ -1961,7 +1975,7 @@ object OrigoIcons {
             MiddleDistance, LongDistance, UltraLongDistance, Play, Pause, Table, Chart, SwapRunner, RemoveRunner,
             Filter,
             Usb, Bluetooth, Devices, ChipReader, Numpad, QrCode, Camera, Torch, TorchOn, File, Document, ImageFile,
-            CourseFile, MapFile, Map, Image, Link, Upload, Share, Copy, OverviewFilled, CalendarFilled, AccountFilled, ResultsFilled,
+            CourseFile, MapFile, Map, Layers, Image, Link, Upload, Share, Copy, OverviewFilled, CalendarFilled, AccountFilled, ResultsFilled,
             ClubFilled, Sun, Moon, ThemeSystem, Help, Flask, DragHandle, ArenaDisplay, Notice, Fullscreen, StatusIncluded,
             Level, Dot, Bus, Tram, Boat, Forest, FloorPlan, Playground,
         )
