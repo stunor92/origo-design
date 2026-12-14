@@ -48,6 +48,7 @@ import no.stunor.origo.ui.showcase.ShowcaseControl
 import no.stunor.origo.ui.showcase.ShowcaseControls
 import no.stunor.origo.ui.showcase.ShowcaseExample
 import no.stunor.origo.ui.showcase.showcaseExamples
+import no.stunor.origo.ui.components.brandProductName
 import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.OriGoTheme
 
@@ -149,7 +150,8 @@ private fun TopBar(wide: Boolean, brand: OriBrand, onBrand: (OriBrand) -> Unit, 
     }
     val brands = @Composable { modifier: Modifier ->
         OptionSelector(
-            options = OriBrand.entries.map { SelectorOption(it, it.displayName) },
+            // Produktnavnet alene («Kart»), så de fem får plass.
+            options = OriBrand.entries.map { SelectorOption(it, brandProductName(it) ?: it.displayName) },
             selected = brand,
             onSelect = onBrand,
             modifier = modifier,
@@ -170,7 +172,7 @@ private fun TopBar(wide: Boolean, brand: OriBrand, onBrand: (OriBrand) -> Unit, 
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             title(Modifier.weight(1f))
-            brands(Modifier.width(300.dp))
+            brands(Modifier.width(560.dp))
             themes(Modifier.width(200.dp))
         }
     } else {
