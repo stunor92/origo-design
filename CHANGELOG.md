@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.26.0](https://github.com/stunor92/origo-design/compare/0.25.0...0.26.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **web:** WebPrivacyPlaceholder, ORIGO_PRIVACY_URL, WEB_PRIVACY_ORIGO_TAG and the strings web_privacy_pending, web_privacy_account and web_privacy_origo are gone. Use PrivacyPolicyContent from origo-account instead. The «Personvernerklæring» button in WebTopBar stays.
+
+### Features
+
+* **icons:** add a layers icon ([#63](https://github.com/stunor92/origo-design/issues/63)) ([8951a7b](https://github.com/stunor92/origo-design/commit/8951a7b1b4e876ce9035db132e7ac9c227873793))
+* **icons:** add Undo and Redo ([#64](https://github.com/stunor92/origo-design/issues/64)) ([550daf5](https://github.com/stunor92/origo-design/commit/550daf51a5fc9e8921ab8fe89c12f3070804249c))
+* **web:** remove the privacy placeholder now that every app shows the shared policy ([#61](https://github.com/stunor92/origo-design/issues/61)) ([cfdf541](https://github.com/stunor92/origo-design/commit/cfdf541121db1893446f3cc66335862e852672d1))
+
 ## [0.25.0](https://github.com/stunor92/origo-design/compare/0.24.0...0.25.0) (2026-12-13)
 
 
