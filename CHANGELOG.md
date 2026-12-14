@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.0.0](https://github.com/stunor92/origo-design/compare/0.26.0...1.0.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **brand:** OriBrand.OriMap, OriDrive and OriCourse are renamed Maps, Drive and Course, and OriBrand.Organiser is new, so an exhaustive when over OriBrand needs a branch for it; OriApps follows the same names. OriBrand.displayName is «OriGo Kart» etc. The PNG logos in design/composeResources/drawable and brandLogoResource are removed, the files in brand/logoer are renamed origo-*, and the orimap-* tokens are maps-*.
+
+### Features
+
+* **brand:** add the ORIGO wordmark, OriGo Grotesk and OriGo Arrangør ([#65](https://github.com/stunor92/origo-design/issues/65)) ([c28e9a1](https://github.com/stunor92/origo-design/commit/c28e9a1324a75497258859b077e63d4ff087681d))
+* **components:** add BrandScope for an entry to another tool ([#68](https://github.com/stunor92/origo-design/issues/68)) ([e5be58e](https://github.com/stunor92/origo-design/commit/e5be58e82574790e4dead4859599b9afefa503f6))
+
+
+### Bug Fixes
+
+* **web:** open the tools on their ori-go.app subdomains ([#67](https://github.com/stunor92/origo-design/issues/67)) ([079dc4d](https://github.com/stunor92/origo-design/commit/079dc4d1988db90dd67f1e1d92466d93e5548494))
+
 ## [0.26.0](https://github.com/stunor92/origo-design/compare/0.25.0...0.26.0) (2026-12-14)
 
 
