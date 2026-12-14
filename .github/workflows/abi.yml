@@ -1,0 +1,42 @@
+name: ABI
+
+# Feiler når en pull request fjerner eller endrer noe i det binære grensesnittet (design/api/design.klib.api),
+# med mindre den er merket som brytende: «!» etter typen i tittelen («feat!: …», «feat(web)!: …») eller
+# «BREAKING CHANGE» i beskrivelsen. Da lager release-please en ny hovedversjon, og bibliotekene som er bygd mot
+# den gamle (origo-account), må bygges på nytt. Ellers virker de med den nye versjonen uten å røres.
+#
+# Sammenligner bare de innsjekkede filene, så den bygger ingenting og kjører på nytt når tittelen endres.
+# At fila stemmer med koden, sjekker CI (scripts/abi.sh check).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+concurrency:
+  group: abi-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  removed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Check that nothing is removed or changed
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          BREAKING=0
+          if [[ "$TITLE" =~ ^[a-z]+(\([^\)]*\))?!: ]] || [[ "$BODY" == *"BREAKING CHANGE"* ]]; then
+            BREAKING=1
+          fi
+          export BREAKING
+          scripts/abi.sh removed "$BASE"

@@ -73,3 +73,7 @@ jobs:
 
       - name: Compile (iOS)
         run: ./kotlin task :design:compileIosSimulatorArm64Debug
+
+      # Etter iOS-bygget, som henter Kotlin/Native med klib-verktøyet. At ingenting er fjernet, sjekker abi.yml.
+      - name: Check the ABI dump
+        run: scripts/abi.sh check

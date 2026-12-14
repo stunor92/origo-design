@@ -60,6 +60,8 @@ dependencies {
 ```
 
 The versions are the [releases](https://github.com/stunor92/origo-design/releases).
+Within a major version a release only adds (`design/api/design.klib.api` is checked on every pull request), so a
+library built against an older 1.x, such as origo-account, works with a newer 1.x in the same app.
 
 Pick the brand at the root of the app. Everything below follows it: `MaterialTheme.colorScheme`, `primaryColor()`,
 `backgroundOrange()`, `brandSurfaceColor()`, `brandLogoColor()` and `BrandLogo()`.
