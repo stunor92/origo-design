@@ -3,7 +3,7 @@
 Tegner logoene og skriften OriGo Grotesk fra én kilde.
 
 Ordmerket er «ORIGO» i store bokstaver: O-ene og G-en er sirkler med samme mål som kompassmerket, og den
-første O-en er merket, med nålen inni. Produktnavnet («Arrangør», «Kart», «Drive», «Løype» …) står etter i
+første O-en er merket, med nålen inni. Produktnavnet («Arrangør», «Kart», «Arkiv», «Løype» …) står etter i
 OriGo Grotesk. Endene er kuttet på skrå i 45°, samme vinkel som nålen. Alt er bygd av strøk med fast
 tykkelse, slik ikonene er.
 
@@ -44,7 +44,7 @@ BRANDS = [
     ("origo", "#C55C14", None),
     ("origo-organiser", "#5E7F1B", {"nb": "Arrangør", "nn": "Arrangør", "sv": "Arrangör", "en": "Organiser"}),
     ("origo-maps", "#CC0000", {"nb": "Kart", "nn": "Kart", "sv": "Karta", "en": "Maps"}),
-    ("origo-drive", "#048DA4", {"nb": "Drive", "nn": "Drive", "sv": "Drive", "en": "Drive"}),
+    ("origo-drive", "#048DA4", {"nb": "Arkiv", "nn": "Arkiv", "sv": "Arkiv", "en": "Drive"}),
     ("origo-course", "#A0259F", {"nb": "Løype", "nn": "Løype", "sv": "Bana", "en": "Course"}),
 ]
 INK_LIGHT, INK_DARK, DARK_BG = "#111111", "#FFFFFF", "#151515"

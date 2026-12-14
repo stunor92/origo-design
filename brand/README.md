@@ -5,10 +5,10 @@
 - **OriGo** er deltakerappen — påmelding, løpsinformasjon og resultater.
 - **OriGo Arrangør** er arrangørens verktøy: løpet, påmeldingene, startlistene og tidtakingen.
 - **OriGo Kart** er alt av karttjenester: synfaring, karttegning, trykk og kartarkivet.
-- **OriGo Drive** er klubbenes dokumentarkiv: møtereferater, innbydelser og løypefiler, med tilgang styrt fra OriGo.
-- **OriGo Løype** er løypeleggingen: poster, løyper og løypetrykk, lagret som dokumenter i løpets mappe i Drive.
+- **OriGo Arkiv** er klubbenes dokumentarkiv: møtereferater, innbydelser og løypefiler, med tilgang styrt fra OriGo.
+- **OriGo Løype** er løypeleggingen: poster, løyper og løypetrykk, lagret som dokumenter i løpets mappe i Arkiv.
 
-De deler kompassmerket, ordmerket «ORIGO», typografien og hele oppsettet — det eneste som skifter er aksentfargen: **oransje for OriGo, mose for Arrangør, rød for Kart, petrol for Drive og løypelilla for Løype**. OriGo snakker til mange på én gang, Arrangør til dem som setter opp et løp, Kart til den som bestiller, eier eller leter etter et kart, Drive til de som skal få jobben gjort, og Løype til løypeleggeren.
+De deler kompassmerket, ordmerket «ORIGO», typografien og hele oppsettet — det eneste som skifter er aksentfargen: **oransje for OriGo, mose for Arrangør, rød for Kart, petrol for Arkiv og løypelilla for Løype**. OriGo snakker til mange på én gang, Arrangør til dem som setter opp et løp, Kart til den som bestiller, eier eller leter etter et kart, Arkiv til de som skal få jobben gjort, og Løype til løypeleggeren.
 
 I koden er merkevarene `OriBrand.OriGo`, `Organiser`, `Maps`, `Drive` og `Course`, og filene i [`logoer/`](logoer/) heter `origo`, `origo-organiser`, `origo-maps`, `origo-drive` og `origo-course`.
 
@@ -50,7 +50,7 @@ Gradle, versjonene og hvordan siden bygges står i [README-en i repoet](../READM
 ## Prinsipper
 
 - **Skogen er bakgrunnen, ikke mønsteret.** Foto får bære flatene — forsider, seksjonsskiller, hero. Resten av systemet er hvitt, svart og én farge. For Kart er kartutsnittet et like gyldig bakgrunnsmotiv som skogen.
-- **Én farge om gangen.** En flate bruker OriGo-oransje, Arrangør-mose, Kart-rødt, Drive-petrol *eller* Løype-lilla. Aldri to i samme visning, med mindre poenget er å vise at de hører sammen.
+- **Én farge om gangen.** En flate bruker OriGo-oransje, Arrangør-mose, Kart-rødt, Arkiv-petrol *eller* Løype-lilla. Aldri to i samme visning, med mindre poenget er å vise at de hører sammen.
 - **Aksent, ikke flatedekning.** Merkefargen står i tall, titler, aktive tilstander og små flater. Store fargefelt er unntaket.
 - **Svart bærer merket.** Kompass-O-en og «ORIGO» er svarte på lys bunn og hvite på mørk bunn. Nålen i merket beholder merkefargen overalt, også når logoen ellers er i én farge.
 
@@ -114,7 +114,7 @@ En ny tegning lages her, i samme stil: flate former i fargene fra temaet, runde 
 
 ## Foto
 
-Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er hovedbildet i OriGo, Arrangør og Drive: høstskog med en orienteringspost. Kart har kartet under arbeid ([`bilder/kart.jpg`](bilder/kart.jpg)): et oppdiktet orienteringskart der høyre del ennå bare er grunnlaget, med en høydekurve halvveis tegnet. Løype har det samme kartet med en løype i løypelilla ([`bilder/loype.jpg`](bilder/loype.jpg)). Alle brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
+Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er hovedbildet i OriGo, Arrangør og Arkiv: høstskog med en orienteringspost. Kart har kartet under arbeid ([`bilder/kart.jpg`](bilder/kart.jpg)): et oppdiktet orienteringskart der høyre del ennå bare er grunnlaget, med en høydekurve halvveis tegnet. Løype har det samme kartet med en løype i løypelilla ([`bilder/loype.jpg`](bilder/loype.jpg)). Alle brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
 
 ## Oppsett
 

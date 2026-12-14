@@ -1,6 +1,6 @@
 # Designsystemet: tema, merkevarer, farger, typografi, OrigoIcons, logoer og de delte komponentene
 # som ikke vet noe om løp, personer eller Eventor. Publiseres som `no.stunor.origo:origo-design`
-# og brukes av OriGo og verktøyene Arrangør, Kart, Drive og Løype.
+# og brukes av OriGo og verktøyene Arrangør, Kart, Arkiv og Løype.
 product:
   type: kmp/lib
   platforms: [android, iosArm64, iosSimulatorArm64, wasmJs, jvm]
@@ -79,7 +79,7 @@ settings:
     publishSources: true
     pom:
       name: OriGo design
-      description: Designsystemet til OriGo og verktøyene Arrangør, Kart, Drive og Løype, for Compose Multiplatform.
+      description: Designsystemet til OriGo og verktøyene Arrangør, Kart, Arkiv og Løype, for Compose Multiplatform.
       url: https://github.com/stunor92/origo-design
 
 test-dependencies:

@@ -1,6 +1,6 @@
 # Bilder
 
-`skog.jpg` — høstskog med orienteringspost, 1600 × 678. Hovedbildet i OriGo og OriGo Drive, det samme som `forest.jpg` i OriGo-appen.
+`skog.jpg` — høstskog med orienteringspost, 1600 × 678. Hovedbildet i OriGo og OriGo Arkiv, det samme som `forest.jpg` i OriGo-appen.
 
 `kart.jpg` — oppdiktet orienteringskart under arbeid, 1600 × 678. Hovedbildet i OriGo Kart: kartet under arbeid, der høyre del ennå bare er grunnlaget (laserskyggen med det gamle kartet dempet oppå) og en høydekurve er halvveis tegnet, med punktene og pennen i rødt, merkefargen til Kart. Terrenget finnes ikke: kartet er tegnet av `scripts/draw-map.py`, så ingen har rettighetene til det og det kan tegnes på nytt med andre valg.
 
