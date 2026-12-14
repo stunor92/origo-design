@@ -751,8 +751,8 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         ("profil/foto/", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo")
          + photo("kart.jpg", "Et oppdiktet orienteringskart under arbeid", "OriGo Kart")
          + photo("loype.jpg", "Et oppdiktet orienteringskart med en løype", "OriGo Løype")
-         + photo("arrangor.jpg", "Et oppdiktet orienteringskart med løypene, arenaen og merkingen til start", "OriGo Arrangør")
-         + photo("arkiv.jpg", "En mappe med et møtereferat, en innbydelse og et løypetrykk oppå et orienteringskart", "OriGo Arkiv")),
+         + photo("arrangor.jpg", "En arena ved skogkanten med telt og målbue", "OriGo Arrangør")
+         + photo("arkiv.jpg", "En arkivhylle med permer, kartruller og et ark", "OriGo Arkiv")),
         ("profil/illustrasjoner/", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()
          + '<p class="see-also">Se også <a href="komponenter/Illustration/"><code>Illustration</code></a> og '
            '<a href="komponenter/EquipmentIllustration/"><code>EquipmentIllustration</code></a>, live.</p>'),

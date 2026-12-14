@@ -6,10 +6,10 @@
 
 `loype.jpg` — det samme kartet ferdig tegnet, med en løype i løypelilla, 1600 × 678. Hovedbildet i OriGo Løype. Tegnes av det samme skriptet.
 
-`arrangor.jpg` — løpsdagen på det samme kartet, 1600 × 678. Hovedbildet i OriGo Arrangør: alle løypene tynt i løypelilla fra felles start til felles mål, og det arrangøren legger til i mose, merkefargen til Arrangør: arenaen med teltene ved målet, merkingen fra arenaen til start og et skravert sperret område. Tegnes av det samme skriptet.
+`arrangor.jpg` — arenaen på løpsdagen, 1600 × 678. Hovedbildet i OriGo Arrangør: en glenne ved skogkanten med telt og målbue i mose, merkefargen til Arrangør, postflagg i målfållen, en løper på vei inn i mål og tidtakingen under teltet foran. Tegnes av `scripts/draw-scenes.py`.
 
-`arkiv.jpg` — klubbens papirer på kartet, 1600 × 678. Hovedbildet i OriGo Arkiv: en mappe i petrol, merkefargen til Arkiv, med et møtereferat, en innbydelse og løypetrykket, oppå kartet dempet mot `surface-drive`. Teksten på arkene er grå streker, så bildet har ingenting som må oversettes. Tegnes av det samme skriptet.
+`arkiv.jpg` — klubbens arkivhylle, 1600 × 678. Hovedbildet i OriGo Arkiv: permer i petrol, merkefargen til Arkiv, og grått, en arkiveske, kartruller og brettede kart, og et ark som er tatt ut av en åpen perm. Etikettene og arket har grå streker, så bildet har ingenting som må oversettes. Tegnes av det samme skriptet.
 
-Bruk: forsider og seksjonsskiller. Bildene er brede og panoramaformet, så de tåler beskjæring i høyden, men ikke i bredden — posten i skogsbildet, løypa, arenaen, pennen og papirene står til høyre og er motivets tyngdepunkt, og venstre side er fri for tekst.
+Bruk: forsider og seksjonsskiller. Bildene er brede og panoramaformet, så de tåler beskjæring i høyden, men ikke i bredden — posten i skogsbildet, løypa, pennen, arenaen og hylla står til høyre og er motivets tyngdepunkt, og venstre side er fri for tekst.
 
-Legg alltid en mørk gradient over den delen som skal bære tekst, og sjekk at hvit tekst holder 4.5:1 mot de lyseste partiene i bildet. På seksjonsskiller tones hele bildet ned til rundt 30 % lysstyrke. Kartene er lysere enn skogen, så gradienten må være minst like mørk der.
+Legg alltid en mørk gradient over den delen som skal bære tekst, og sjekk at hvit tekst holder 4.5:1 mot de lyseste partiene i bildet. På seksjonsskiller tones hele bildet ned til rundt 30 % lysstyrke. Kartene og de tegnede scenene er lysere enn skogen, så gradienten må være minst like mørk der.
