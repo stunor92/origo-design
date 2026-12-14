@@ -16,7 +16,8 @@ version, so every change here is a change to their look. Read this file before c
   `EquipmentIllustration` are the equipment drawings. `ControlSymbol`/`drawControlSymbol` in `components/` draw an
   orienteering post the same way everywhere.
 - `design/composeResources`: the components' own strings, the logo font OriGo Grotesk (`font/`, generated) and the
-  equipment drawings (`equipment_*.xml`, one light and one `_dark`, generated).
+  equipment drawings (`equipment_*.xml`, one light and one `_dark`, generated). `drawable/brand_photo_*.jpg` are copies of the
+  main images in `brand/bilder/`, which `WebLanding` shows; `WebLandingTest` checks that they match.
 - `scripts/equipment-illustrations.py`: the one source of the equipment drawings. It writes the app drawables
   without text and the SVGs with Norwegian labels in `brand/illustrasjoner/utstyr/`, which OriGo's help pages
   fetch for the version OriGo pins. Change the drawing there and rerun it; never edit the generated files.
@@ -51,7 +52,7 @@ keep them.
   The pieces apps share are the `FormSection`/`FormRow` family and `SectionedListItem`, `FilterCard`,
   `ActionBanner`/`ErrorActionBanner`/`EmptyListMessage`, `AccentCard` (the one coloured card: colour, stripe
   or filled, icons and pictures, subtitle and `AccentCardAction`s are parameters), `OptionSelector`,
-  `ExpandableFab`, `ListDetailLayout`, `BrandScope` (an entry to another tool in that tool's colours), `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`, which draws the test environment strip on the web), `EnvironmentBanner`,
+  `ExpandableFab`, `ListDetailLayout`, `BrandScope` (an entry to another tool in that tool's colours), `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`, which draws the test environment strip on the web, and `WebLanding`, a tool's landing page with its main image), `EnvironmentBanner`,
   `GeoMap` in `components/map/` (the map on the web and desktop: OpenStreetMap tiles, o-map images, lines and post
   symbols; Android and iOS keep their platform maps) and the breakpoints
   `TwoPaneMinWidth` (600 dp) and `SideBySideFiltersMinWidth` (900 dp). Do not hand-roll a segmented button row or
