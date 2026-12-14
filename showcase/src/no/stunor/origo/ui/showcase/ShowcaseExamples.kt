@@ -36,6 +36,8 @@ import no.stunor.origo.ui.components.AppOutlinedButton
 import no.stunor.origo.ui.components.BibBadge
 import no.stunor.origo.ui.components.BrandLogo
 import no.stunor.origo.ui.components.BrandLogoKind
+import no.stunor.origo.ui.components.BrandScope
+import no.stunor.origo.ui.components.brandName
 import no.stunor.origo.ui.components.ControlMarkerShape
 import no.stunor.origo.ui.components.DateLeaf
 import no.stunor.origo.ui.components.DayGroup
@@ -89,9 +91,11 @@ import no.stunor.origo.ui.illustration.EquipmentIllustration
 import no.stunor.origo.ui.illustration.EquipmentScene
 import no.stunor.origo.ui.illustration.Illustration
 import no.stunor.origo.ui.illustration.OrigoIllustration
+import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.enturBackgroundColor
 import no.stunor.origo.ui.theme.enturForegroundColor
 import no.stunor.origo.ui.theme.entryColor
+import no.stunor.origo.ui.theme.primaryColor
 import no.stunor.origo.ui.theme.resultColor
 import no.stunor.origo.ui.theme.startColor
 import no.stunor.origo.ui.theme.weatherColor
@@ -125,6 +129,20 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
         val monochrome = toggle("Ensfarget", false)
         Box(Modifier.padding(24.dp)) {
             BrandLogo(Modifier.height(48.dp), kind = kind, monochrome = monochrome)
+        }
+    },
+    ShowcaseExample("BrandScope", "Inngang til OriGo Arrangør", width = 420) {
+        val brand = choice("Merkevare", OriBrand.entries.filter { it != OriBrand.OriGo }, OriBrand.Organiser) { it.displayName }
+        Box(Modifier.padding(16.dp)) {
+            BrandScope(brand) {
+                AccentCard(
+                    color = primaryColor(),
+                    title = text("Tittel", "Gå til arrangørmodus"),
+                    icons = listOf(AccentCardIcon.Custom { BrandLogo(Modifier.height(22.dp), kind = BrandLogoKind.Mark) }),
+                    subtitle = text("Undertekst", "Du er arrangør i Gneist, IL og kan administrere løpet."),
+                    actions = listOf(AccentCardAction("Åpne i ${brandName(brand)}", OrigoIcons.Stopwatch, onClick = {}, prominent = true)),
+                )
+            }
         }
     },
     ShowcaseExample("EnvironmentBanner", width = 480) {

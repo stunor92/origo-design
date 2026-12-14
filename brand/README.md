@@ -51,6 +51,7 @@ Gradle, versjonene og hvordan siden bygges står i [README-en i repoet](../READM
 
 - **Skogen er bakgrunnen, ikke mønsteret.** Foto får bære flatene — forsider, seksjonsskiller, hero. Resten av systemet er hvitt, svart og én farge. For Kart er kartutsnittet et like gyldig bakgrunnsmotiv som skogen.
 - **Én farge om gangen.** En flate bruker OriGo-oransje, Arrangør-mose, Kart-rødt, Arkiv-petrol *eller* Løype-lilla. Aldri to i samme visning, med mindre poenget er å vise at de hører sammen.
+- **En inngang til et annet verktøy bærer det verktøyets farge og logo.** Knappen i OriGo som åpner løpet i OriGo Arrangør er mosegrønn med Arrangørs merke, selv om resten av siden er oransje, så brukeren ser hvor den fører. I koden: `BrandScope(OriBrand.Organiser) { … }` rundt inngangen. Bare inngangen; resten av visningen har appens egen farge.
 - **Aksent, ikke flatedekning.** Merkefargen står i tall, titler, aktive tilstander og små flater. Store fargefelt er unntaket.
 - **Svart bærer merket.** Kompass-O-en og «ORIGO» er svarte på lys bunn og hvite på mørk bunn. Nålen i merket beholder merkefargen overalt, også når logoen ellers er i én farge.
 
