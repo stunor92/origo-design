@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/stunor92/origo-design/compare/1.1.0...1.2.0) (2026-12-14)
+
+
+### Features
+
+* **web:** add WebLanding, a tool's landing page with its main image ([#71](https://github.com/stunor92/origo-design/issues/71)) ([3575c74](https://github.com/stunor92/origo-design/commit/3575c74d3163bd701db2d010a553e991f0e93cdd))
+
 ## [1.1.0](https://github.com/stunor92/origo-design/compare/1.0.0...1.1.0) (2026-12-14)
 
 
