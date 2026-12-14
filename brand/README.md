@@ -115,7 +115,7 @@ En ny tegning lages her, i samme stil: flate former i fargene fra temaet, runde 
 
 ## Foto
 
-Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er hovedbildet i OriGo, Arrangør og Arkiv: høstskog med en orienteringspost. Kart har kartet under arbeid ([`bilder/kart.jpg`](bilder/kart.jpg)): et oppdiktet orienteringskart der høyre del ennå bare er grunnlaget, med en høydekurve halvveis tegnet. Løype har det samme kartet med en løype i løypelilla ([`bilder/loype.jpg`](bilder/loype.jpg)). Alle brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
+Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er hovedbildet i OriGo: høstskog med en orienteringspost. Kart har kartet under arbeid ([`bilder/kart.jpg`](bilder/kart.jpg)): et oppdiktet orienteringskart der høyre del ennå bare er grunnlaget, med en høydekurve halvveis tegnet. Løype har det samme kartet med en løype i løypelilla ([`bilder/loype.jpg`](bilder/loype.jpg)). Arrangør har arenaen på løpsdagen ([`bilder/arrangor.jpg`](bilder/arrangor.jpg)): telt og målbue i mose i en glenne ved skogkanten. Arkiv har klubbens arkivhylle ([`bilder/arkiv.jpg`](bilder/arkiv.jpg)): permer i petrol og grått, kartruller og et ark som er tatt ut. Alle brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
 
 ## Oppsett
 
