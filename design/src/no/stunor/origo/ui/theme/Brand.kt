@@ -16,10 +16,10 @@ import androidx.compose.ui.graphics.lerp
  */
 enum class OriBrand(val displayName: String) {
     OriGo("OriGo"),
-    OriMap("OriGo Kart"),
-    OriDrive("OriGo Drive"),
-    OriCourse("OriGo Løype"),
-    OriOrganiser("OriGo Arrangør"),
+    Maps("OriGo Kart"),
+    Drive("OriGo Drive"),
+    Course("OriGo Løype"),
+    Organiser("OriGo Arrangør"),
 }
 
 /**
@@ -55,7 +55,7 @@ private val OriGoPalette = BrandPalette(
     surfaceDark = Color(0xFF2A1B11),
 )
 
-private val OriMapPalette = BrandPalette(
+private val MapsPalette = BrandPalette(
     logo = Color(0xFFCC0000),
     primaryLight = Color(0xFFCC0000),
     primaryDark = Color(0xFFFF3B30),
@@ -65,7 +65,7 @@ private val OriMapPalette = BrandPalette(
     surfaceDark = Color(0xFF2A1414),
 )
 
-private val OriDrivePalette = BrandPalette(
+private val DrivePalette = BrandPalette(
     logo = Color(0xFF048DA4),
     primaryLight = Color(0xFF067E93),
     primaryDark = Color(0xFF0DBDDB),
@@ -76,7 +76,7 @@ private val OriDrivePalette = BrandPalette(
 )
 
 /** Løypelilla: fargen løypa trykkes i på et orienteringskart. */
-private val OriCoursePalette = BrandPalette(
+private val CoursePalette = BrandPalette(
     logo = Color(0xFFA0259F),
     primaryLight = Color(0xFF8E1F8D),
     primaryDark = Color(0xFFE870E6),
@@ -87,7 +87,7 @@ private val OriCoursePalette = BrandPalette(
 )
 
 /** Mose: grønn som skog, men gulere og mørkere enn grønnfargene for påmeldt og godkjent. */
-private val OriOrganiserPalette = BrandPalette(
+private val OrganiserPalette = BrandPalette(
     logo = Color(0xFF5E7F1B),
     primaryLight = Color(0xFF4F6B16),
     primaryDark = Color(0xFF9CC54A),
@@ -100,10 +100,10 @@ private val OriOrganiserPalette = BrandPalette(
 val OriBrand.palette: BrandPalette
     get() = when (this) {
         OriBrand.OriGo -> OriGoPalette
-        OriBrand.OriMap -> OriMapPalette
-        OriBrand.OriDrive -> OriDrivePalette
-        OriBrand.OriCourse -> OriCoursePalette
-        OriBrand.OriOrganiser -> OriOrganiserPalette
+        OriBrand.Maps -> MapsPalette
+        OriBrand.Drive -> DrivePalette
+        OriBrand.Course -> CoursePalette
+        OriBrand.Organiser -> OrganiserPalette
     }
 
 /** Merkevaren [OriGoTheme] tegner med. [primaryColor] og [backgroundOrange] følger den. */

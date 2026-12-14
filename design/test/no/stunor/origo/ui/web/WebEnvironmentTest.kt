@@ -47,8 +47,8 @@ class WebEnvironmentTest {
     fun `the app switcher in the test environment opens the test apps`() {
         val apps = OriApps.forHost("test.ori-map.app").associateBy { it.brand }
         assertEquals("https://test.ori-go.app", apps.getValue(OriBrand.OriGo).url)
-        assertEquals("https://test.ori-drive.app", apps.getValue(OriBrand.OriDrive).url)
-        assertEquals("https://admin.test.ori-go.app", apps.getValue(OriBrand.OriOrganiser).url)
+        assertEquals("https://test.ori-drive.app", apps.getValue(OriBrand.Drive).url)
+        assertEquals("https://admin.test.ori-go.app", apps.getValue(OriBrand.Organiser).url)
         assertEquals(OriApps.all, OriApps.forHost("ori-map.app"))
     }
 }

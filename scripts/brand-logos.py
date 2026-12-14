@@ -42,10 +42,10 @@ LOGO_DIR = os.path.join(ROOT, "brand/logoer")
 # `*-brand` i tokens.json og `logo` i Brand.kt, og samme navn som `brand_product_*` i strings.xml.
 BRANDS = [
     ("origo", "#C55C14", None),
-    ("oriorganiser", "#5E7F1B", {"nb": "Arrangør", "nn": "Arrangør", "sv": "Arrangör", "en": "Organiser"}),
-    ("orimap", "#CC0000", {"nb": "Kart", "nn": "Kart", "sv": "Karta", "en": "Maps"}),
-    ("oridrive", "#048DA4", {"nb": "Drive", "nn": "Drive", "sv": "Drive", "en": "Drive"}),
-    ("oricourse", "#A0259F", {"nb": "Løype", "nn": "Løype", "sv": "Bana", "en": "Course"}),
+    ("origo-organiser", "#5E7F1B", {"nb": "Arrangør", "nn": "Arrangør", "sv": "Arrangör", "en": "Organiser"}),
+    ("origo-maps", "#CC0000", {"nb": "Kart", "nn": "Kart", "sv": "Karta", "en": "Maps"}),
+    ("origo-drive", "#048DA4", {"nb": "Drive", "nn": "Drive", "sv": "Drive", "en": "Drive"}),
+    ("origo-course", "#A0259F", {"nb": "Løype", "nn": "Løype", "sv": "Bana", "en": "Course"}),
 ]
 INK_LIGHT, INK_DARK, DARK_BG = "#111111", "#FFFFFF", "#151515"
 

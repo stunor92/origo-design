@@ -1,10 +1,10 @@
 # Bilder
 
-`skog.jpg` — høstskog med orienteringspost, 1600 × 678. Hovedbildet i OriGo og OriDrive, det samme som `forest.jpg` i OriGo-appen.
+`skog.jpg` — høstskog med orienteringspost, 1600 × 678. Hovedbildet i OriGo og OriGo Drive, det samme som `forest.jpg` i OriGo-appen.
 
-`kart.jpg` — oppdiktet orienteringskart under arbeid, 1600 × 678. Hovedbildet i OriMap: kartet under arbeid, der høyre del ennå bare er grunnlaget (laserskyggen med det gamle kartet dempet oppå) og en høydekurve er halvveis tegnet, med punktene og pennen i OriMap-rødt. Terrenget finnes ikke: kartet er tegnet av `scripts/draw-map.py`, så ingen har rettighetene til det og det kan tegnes på nytt med andre valg.
+`kart.jpg` — oppdiktet orienteringskart under arbeid, 1600 × 678. Hovedbildet i OriGo Kart: kartet under arbeid, der høyre del ennå bare er grunnlaget (laserskyggen med det gamle kartet dempet oppå) og en høydekurve er halvveis tegnet, med punktene og pennen i rødt, merkefargen til Kart. Terrenget finnes ikke: kartet er tegnet av `scripts/draw-map.py`, så ingen har rettighetene til det og det kan tegnes på nytt med andre valg.
 
-`loype.jpg` — det samme kartet ferdig tegnet, med en løype i løypelilla, 1600 × 678. Hovedbildet i OriCourse. Tegnes av det samme skriptet.
+`loype.jpg` — det samme kartet ferdig tegnet, med en løype i løypelilla, 1600 × 678. Hovedbildet i OriGo Løype. Tegnes av det samme skriptet.
 
 Bruk: forsider og seksjonsskiller. Bildene er brede og panoramaformet, så de tåler beskjæring i høyden, men ikke i bredden — posten i skogsbildet, løypa og pennen i kartene står til høyre og er motivets tyngdepunkt, og venstre side er fri for tekst.
 

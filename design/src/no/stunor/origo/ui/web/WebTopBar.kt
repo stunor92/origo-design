@@ -76,7 +76,7 @@ fun webDestinationTag(index: Int) = "web-destination-$index"
 private val CompactTopBarMaxWidth = 900.dp
 
 /**
- * Toppmenyen i webappene til OriGo, OriMap og OriDrive. Logoen og fargene kommer fra merkevaren i
+ * Toppmenyen i webappene til OriGo og verktøyene. Logoen og fargene kommer fra merkevaren i
  * `OriGoTheme`, så samme meny passer i alle appene.
  *
  * Til venstre står logoen, som også er appvelgeren: den åpner [apps], og [onOpenApp] får den som

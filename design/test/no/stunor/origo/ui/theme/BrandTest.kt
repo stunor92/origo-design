@@ -12,10 +12,10 @@ class BrandTest {
     @Test
     fun theLogoColoursAreTheOnesInTheBrandTokens() {
         assertEquals(Color(0xFFC55C14), OriBrand.OriGo.palette.logo)
-        assertEquals(Color(0xFFCC0000), OriBrand.OriMap.palette.logo)
-        assertEquals(Color(0xFF048DA4), OriBrand.OriDrive.palette.logo)
-        assertEquals(Color(0xFFA0259F), OriBrand.OriCourse.palette.logo)
-        assertEquals(Color(0xFF5E7F1B), OriBrand.OriOrganiser.palette.logo)
+        assertEquals(Color(0xFFCC0000), OriBrand.Maps.palette.logo)
+        assertEquals(Color(0xFF048DA4), OriBrand.Drive.palette.logo)
+        assertEquals(Color(0xFFA0259F), OriBrand.Course.palette.logo)
+        assertEquals(Color(0xFF5E7F1B), OriBrand.Organiser.palette.logo)
     }
 
     @Test
@@ -38,23 +38,23 @@ class BrandTest {
     @Test
     fun theOtherBrandsGetTheirOwnAccentWhicheverAccentIsAsked() {
         for (accent in OriGoAccent.entries) {
-            assertEquals(Color(0xFFCC0000), origoColorScheme(false, accent, OriBrand.OriMap).primary)
-            assertEquals(Color(0xFFFF3B30), origoColorScheme(true, accent, OriBrand.OriMap).primary)
-            assertEquals(Color(0xFF067E93), origoColorScheme(false, accent, OriBrand.OriDrive).primary)
-            assertEquals(Color(0xFF0DBDDB), origoColorScheme(true, accent, OriBrand.OriDrive).primary)
-            assertEquals(Color(0xFF8E1F8D), origoColorScheme(false, accent, OriBrand.OriCourse).primary)
-            assertEquals(Color(0xFFE870E6), origoColorScheme(true, accent, OriBrand.OriCourse).primary)
-            assertEquals(Color(0xFF4F6B16), origoColorScheme(false, accent, OriBrand.OriOrganiser).primary)
-            assertEquals(Color(0xFF9CC54A), origoColorScheme(true, accent, OriBrand.OriOrganiser).primary)
+            assertEquals(Color(0xFFCC0000), origoColorScheme(false, accent, OriBrand.Maps).primary)
+            assertEquals(Color(0xFFFF3B30), origoColorScheme(true, accent, OriBrand.Maps).primary)
+            assertEquals(Color(0xFF067E93), origoColorScheme(false, accent, OriBrand.Drive).primary)
+            assertEquals(Color(0xFF0DBDDB), origoColorScheme(true, accent, OriBrand.Drive).primary)
+            assertEquals(Color(0xFF8E1F8D), origoColorScheme(false, accent, OriBrand.Course).primary)
+            assertEquals(Color(0xFFE870E6), origoColorScheme(true, accent, OriBrand.Course).primary)
+            assertEquals(Color(0xFF4F6B16), origoColorScheme(false, accent, OriBrand.Organiser).primary)
+            assertEquals(Color(0xFF9CC54A), origoColorScheme(true, accent, OriBrand.Organiser).primary)
         }
     }
 
     @Test
     fun theTintedPanelOfAnotherBrandIsItsOwnSurfaceToken() {
-        assertEquals(Color(0xFFFBE7E7), origoColorScheme(false, brand = OriBrand.OriMap).surfaceContainer)
-        assertEquals(Color(0xFFE2F4F8), origoColorScheme(false, brand = OriBrand.OriDrive).surfaceContainer)
-        assertEquals(Color(0xFFF8E6F8), origoColorScheme(false, brand = OriBrand.OriCourse).surfaceContainer)
-        assertEquals(Color(0xFFEEF3E2), origoColorScheme(false, brand = OriBrand.OriOrganiser).surfaceContainer)
+        assertEquals(Color(0xFFFBE7E7), origoColorScheme(false, brand = OriBrand.Maps).surfaceContainer)
+        assertEquals(Color(0xFFE2F4F8), origoColorScheme(false, brand = OriBrand.Drive).surfaceContainer)
+        assertEquals(Color(0xFFF8E6F8), origoColorScheme(false, brand = OriBrand.Course).surfaceContainer)
+        assertEquals(Color(0xFFEEF3E2), origoColorScheme(false, brand = OriBrand.Organiser).surfaceContainer)
     }
 
     @Test

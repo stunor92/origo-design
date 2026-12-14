@@ -10,7 +10,7 @@
 
 De deler kompassmerket, ordmerket «ORIGO», typografien og hele oppsettet — det eneste som skifter er aksentfargen: **oransje for OriGo, mose for Arrangør, rød for Kart, petrol for Drive og løypelilla for Løype**. OriGo snakker til mange på én gang, Arrangør til dem som setter opp et løp, Kart til den som bestiller, eier eller leter etter et kart, Drive til de som skal få jobben gjort, og Løype til løypeleggeren.
 
-I koden er merkevarene `OriBrand.OriGo`, `OriOrganiser`, `OriMap`, `OriDrive` og `OriCourse`, og filene i [`logoer/`](logoer/) heter det samme.
+I koden er merkevarene `OriBrand.OriGo`, `Organiser`, `Maps`, `Drive` og `Course`, og filene i [`logoer/`](logoer/) heter `origo`, `origo-organiser`, `origo-maps`, `origo-drive` og `origo-course`.
 
 Mose er skoggrønn, gulere og mørkere enn grønnfargene for påmeldt og godkjent (`entry-green`, `success`), så den ikke leses som en status. Den ligger lengst unna oransje, rød, petrol og lilla av fargene vi prøvde.
 
@@ -40,7 +40,7 @@ dependencies:
 Velg merkevaren i roten av appen. Alt under følger den: `MaterialTheme.colorScheme`, `primaryColor()`, `brandSurfaceColor()` og `BrandLogo()`.
 
 ```kotlin
-OriGoTheme(darkTheme = isSystemInDarkTheme(), brand = OriBrand.OriMap) {
+OriGoTheme(darkTheme = isSystemInDarkTheme(), brand = OriBrand.Maps) {
     BrandLogo(Modifier.height(32.dp))
 }
 ```
@@ -58,9 +58,9 @@ Gradle, versjonene og hvordan siden bygges står i [README-en i repoet](../READM
 
 Tokenene ligger i [`tokens.json`](tokens.json) med bruksnotat på hver enkelt. I appen velger `OriGoTheme(brand = …)` merkevaren, og `primaryColor()`, `backgroundOrange()`, `brandSurfaceColor()` og `brandLogoColor()` følger den. Kort fortalt:
 
-- `surface-100` er standardflaten. `surface-origo` / `surface-organiser` / `surface-orimap` / `surface-drive` / `surface-course` er den tonede flaten du bruker til kort, sitater og fremhevede blokker — med `ink` som tekst.
-- `origo-primary` / `organiser-primary` / `orimap-primary` / `drive-primary` / `course-primary` er grensesnittfargen: knapper, lenker, tall, aktiv tilstand. Den er mørkere i lyst tema og lysere i mørkt, slik at kontrasten holder begge veier.
-- `origo-brand` (#C55C14), `organiser-brand` (#5E7F1B), `orimap-brand` (#CC0000), `drive-brand` (#048DA4) og `course-brand` (#A0259F) er *logofargene*. De skifter ikke mellom temaene og brukes bare i logo og ikon.
+- `surface-100` er standardflaten. `surface-origo` / `surface-organiser` / `surface-maps` / `surface-drive` / `surface-course` er den tonede flaten du bruker til kort, sitater og fremhevede blokker — med `ink` som tekst.
+- `origo-primary` / `organiser-primary` / `maps-primary` / `drive-primary` / `course-primary` er grensesnittfargen: knapper, lenker, tall, aktiv tilstand. Den er mørkere i lyst tema og lysere i mørkt, slik at kontrasten holder begge veier.
+- `origo-brand` (#C55C14), `organiser-brand` (#5E7F1B), `maps-brand` (#CC0000), `drive-brand` (#048DA4) og `course-brand` (#A0259F) er *logofargene*. De skifter ikke mellom temaene og brukes bare i logo og ikon.
 - Kart- og løypefargene (`start-red`, `result-blue`, `entry-green`) er funksjonelle og hører til kartgrafikken. De er ikke merkefarger og skal ikke brukes dekorativt. Merk at Kart-rødt ligger nær ISOM-rødt i kartet — legg aldri merkefargen oppå et kartutsnitt der den kan forveksles med løypepåtegning.
 - `weather-blue` er fargen til værkortet (`weatherColor()`), himmelblå så den ikke forveksles med `result-blue`.
 - `alert` er en flatefarge. Gul tekst leses ikke. Tekst og ikoner oppå `alert` er svarte i begge temaene (`onAlertColor()`).
@@ -119,10 +119,10 @@ Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er hovedbildet i OriGo, Arran
 ## Oppsett
 
 - Sidemarg `space-8`, avstand mellom blokker `space-5`.
-- Kort får `surface-origo` / `surface-orimap` / `surface-drive` / `surface-course` og `radius-md`. Ingen ramme og ingen skygge på toppen av det.
+- Kort får `surface-origo` / `surface-organiser` / `surface-maps` / `surface-drive` / `surface-course` og `radius-md`. Ingen ramme og ingen skygge på toppen av det.
 - Ikke sett fargede striper langs kanten av kort eller slides — flaten gjør jobben.
 - Tabeller: overskriftsrad i merkefargen med `ink-inverse` tekst, annenhver rad i `surface-200`, hårstrek i `border`.
 
 ## PowerPoint-maler
 
-Profilen finnes som ferdige PowerPoint-maler (`OriGo-presentasjonsmal` og `OriMap-presentasjonsmal`) med elleve oppsett: forside, seksjon, tittel og innhold, to kolonner, tekst og bilde, tabell, diagram, app-skjermbilder, team, sitat og avslutning. De bruker tokenene på denne siden, med Calibri som font. Eksempelinnholdet er skrevet for hver sin virkelighet: OriGo-malen viser et produkt for arrangører og løpere, OriMap-malen et karttilbud fra synfaring til trykk.
+Profilen finnes som ferdige PowerPoint-maler (én for OriGo og én for OriGo Kart) med elleve oppsett: forside, seksjon, tittel og innhold, to kolonner, tekst og bilde, tabell, diagram, app-skjermbilder, team, sitat og avslutning. De bruker tokenene på denne siden, med Calibri som font. Eksempelinnholdet er skrevet for hver sin virkelighet: OriGo-malen viser et produkt for arrangører og løpere, Kart-malen et karttilbud fra synfaring til trykk.

@@ -75,7 +75,7 @@ fun UsageMeter(
 ) {
     val level = usageLevel(usedBytes, limitBytes)
     val color = when (level) {
-        // Nøytral til vanlig: merkefargen er rød i OriMap og ville lest som en advarsel.
+        // Nøytral til vanlig: merkefargen er rød i Kart og ville lest som en advarsel.
         UsageLevel.Normal -> MaterialTheme.colorScheme.onSurfaceVariant
         UsageLevel.Warning -> alertTextColor()
         UsageLevel.Full -> errorRed()

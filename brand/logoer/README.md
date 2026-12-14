@@ -2,7 +2,7 @@
 
 Logoene til de fem merkevarene, tegnet av `scripts/brand-logos.py`. Rediger dem aldri for hånd: endre formene i skriptet og kjør det igjen. `BrandLogo` tegner de samme formene i appen.
 
-Filene heter `<merkevare>-<slag>-<bunn>`, der merkevaren er `origo`, `oriorganiser` (Arrangør), `orimap` (Kart), `oridrive` (Drive) eller `oricourse` (Løype), og bunnen `lys` eller `mork`. Alle finnes som SVG; merkene, app-ikonene og de bokmålske ordmerkene også som PNG.
+Filene heter `<merkevare>-<slag>-<bunn>`, der merkevaren er `origo`, `origo-organiser` (Arrangør), `origo-maps` (Kart), `origo-drive` (Drive) eller `origo-course` (Løype), og bunnen `lys` eller `mork`. Alle finnes som SVG; merkene, app-ikonene og de bokmålske ordmerkene også som PNG.
 
 | Slag | Bruk |
 | --- | --- |

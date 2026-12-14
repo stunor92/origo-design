@@ -38,10 +38,10 @@ class WebLanguageTest {
         val apps = OriApps.all.associateBy { it.brand }
 
         assertEquals("https://ori-go.app", apps.getValue(OriBrand.OriGo).url)
-        assertEquals("https://ori-map.app", apps.getValue(OriBrand.OriMap).url)
-        assertEquals("https://ori-drive.app", apps.getValue(OriBrand.OriDrive).url)
-        assertEquals("https://ori-course.app", apps.getValue(OriBrand.OriCourse).url)
-        assertEquals("https://admin.ori-go.app", apps.getValue(OriBrand.OriOrganiser).url)
+        assertEquals("https://ori-map.app", apps.getValue(OriBrand.Maps).url)
+        assertEquals("https://ori-drive.app", apps.getValue(OriBrand.Drive).url)
+        assertEquals("https://ori-course.app", apps.getValue(OriBrand.Course).url)
+        assertEquals("https://admin.ori-go.app", apps.getValue(OriBrand.Organiser).url)
     }
 
     @Test

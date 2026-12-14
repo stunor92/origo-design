@@ -51,10 +51,10 @@ enum class BrandLogoKind { Wordmark, Mark }
 @Composable
 fun brandProductName(brand: OriBrand = LocalOriBrand.current): String? = when (brand) {
     OriBrand.OriGo -> null
-    OriBrand.OriOrganiser -> stringResource(Res.string.brand_product_organiser)
-    OriBrand.OriMap -> stringResource(Res.string.brand_product_map)
-    OriBrand.OriDrive -> stringResource(Res.string.brand_product_drive)
-    OriBrand.OriCourse -> stringResource(Res.string.brand_product_course)
+    OriBrand.Organiser -> stringResource(Res.string.brand_product_organiser)
+    OriBrand.Maps -> stringResource(Res.string.brand_product_map)
+    OriBrand.Drive -> stringResource(Res.string.brand_product_drive)
+    OriBrand.Course -> stringResource(Res.string.brand_product_course)
 }
 
 /** Hele navnet til [brand] på brukerens språk: «OriGo», «OriGo Kart», «OriGo Maps» … */

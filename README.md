@@ -65,7 +65,7 @@ Pick the brand at the root of the app. Everything below follows it: `MaterialThe
 `backgroundOrange()`, `brandSurfaceColor()`, `brandLogoColor()` and `BrandLogo()`.
 
 ```kotlin
-OriGoTheme(darkTheme = isSystemInDarkTheme(), brand = OriBrand.OriMap) {
+OriGoTheme(darkTheme = isSystemInDarkTheme(), brand = OriBrand.Maps) {
     BrandLogo(Modifier.height(32.dp))
     // …
 }

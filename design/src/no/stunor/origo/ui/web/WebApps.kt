@@ -38,13 +38,13 @@ data class OriApp(val brand: OriBrand, val url: String, val section: String? = n
  */
 object OriApps {
     val OriGo = OriApp(OriBrand.OriGo, "https://ori-go.app")
-    val OriOrganiser = OriApp(OriBrand.OriOrganiser, "https://admin.ori-go.app")
-    val OriMap = OriApp(OriBrand.OriMap, "https://ori-map.app")
-    val OriDrive = OriApp(OriBrand.OriDrive, "https://ori-drive.app")
-    val OriCourse = OriApp(OriBrand.OriCourse, "https://ori-course.app")
+    val Organiser = OriApp(OriBrand.Organiser, "https://admin.ori-go.app")
+    val Maps = OriApp(OriBrand.Maps, "https://ori-map.app")
+    val Drive = OriApp(OriBrand.Drive, "https://ori-drive.app")
+    val Course = OriApp(OriBrand.Course, "https://ori-course.app")
 
     /** Alle appene, én per merkevare. */
-    val all = listOf(OriGo, OriOrganiser, OriMap, OriDrive, OriCourse)
+    val all = listOf(OriGo, Organiser, Maps, Drive, Course)
 
     /**
      * Appene sett fra en app som kjører på [host] (`window.location.hostname`): i testmiljøet, der vertsnavnet
@@ -56,14 +56,14 @@ object OriApps {
 private const val TEST = "test"
 
 /**
- * Om [host] er et testmiljø: ett av leddene i vertsnavnet er «test», som test.ori-map.app, eller
+ * Om [host] er et testmiljø: ett av leddene i vertsnavnet er «test», som test.ori-go.app, eller
  * admin.test.ori-go.app for en underapp i testmiljøet.
  */
 fun isTestHost(host: String): Boolean = "test" in host.trim().lowercase().split('.')
 
 /**
  * Adressen til en annen app i samme miljø som appen på [host]. [url] er adressen i produksjon; i testmiljøet
- * ([isTestHost]) får domenet «test.» foran: https://ori-map.app/maps/1 → https://test.ori-map.app/maps/1, og en
+ * ([isTestHost]) får domenet «test.» foran: https://ori-go.app/løp/1 → https://test.ori-go.app/løp/1, og en
  * underapp får det mellom underdomenet og domenet: https://admin.ori-go.app → https://admin.test.ori-go.app.
  * En adresse som alt er i testmiljøet, eller som ikke er en http(s)-adresse, blir som den er.
  */

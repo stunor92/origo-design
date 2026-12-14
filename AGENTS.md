@@ -1,7 +1,7 @@
 # Agent Instructions for origo-design
 
 This repository is the design system of OriGo and its tools for clubs and organisers (OriGo Arrangør, Kart, Drive and
-Løype; in code `OriOrganiser`, `OriMap`, `OriDrive` and `OriCourse`). It is a public library that other apps pin by
+Løype; in code `OriBrand.Organiser`, `Maps`, `Drive` and `Course`). It is a public library that other apps pin by
 version, so every change here is a change to their look. Read this file before changing anything.
 
 ## What lives here

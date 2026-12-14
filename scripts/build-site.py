@@ -63,10 +63,10 @@ def blob_url(path: str = "") -> str:
 BRANDS = [
     # id i tokens.json, id i filnavn, navn, aksent
     ("origo", "origo", "OriGo", "oransje"),
-    ("organiser", "oriorganiser", "OriGo Arrangør", "mose"),
-    ("orimap", "orimap", "OriGo Kart", "rød"),
-    ("drive", "oridrive", "OriGo Drive", "petrol"),
-    ("course", "oricourse", "OriGo Løype", "løypelilla"),
+    ("organiser", "origo-organiser", "OriGo Arrangør", "mose"),
+    ("maps", "origo-maps", "OriGo Kart", "rød"),
+    ("drive", "origo-drive", "OriGo Drive", "petrol"),
+    ("course", "origo-course", "OriGo Løype", "løypelilla"),
 ]
 
 
@@ -169,7 +169,7 @@ def readme_sections(path: Path) -> tuple[str, dict[str, str]]:
 
 
 def brand_descriptions(intro: str) -> dict[str, str]:
-    """«- **OriMap** er …»-linjene i innledningen, så merkevarene beskrives ett sted."""
+    """«- **OriGo Kart** er …»-linjene i innledningen, så merkevarene beskrives ett sted."""
     found = {}
     for line in intro.splitlines():
         m = re.match(r"^- \*\*(Ori[^*]+)\*\*\s+(.*)$", line.strip())
@@ -286,7 +286,7 @@ COLOR_GROUPS = [
     ("Flater og tekst", lambda n: n in {"surface-100", "surface-200", "ink", "ink-muted", "ink-inverse", "border"}),
     ("OriGo", lambda n: n.startswith("origo-") or n == "surface-origo"),
     ("Arrangør", lambda n: n.startswith("organiser-") or n == "surface-organiser"),
-    ("Kart", lambda n: n.startswith("orimap-") or n == "surface-orimap"),
+    ("Kart", lambda n: n.startswith("maps-") or n == "surface-maps"),
     ("Drive", lambda n: n.startswith("drive-") or n == "surface-drive"),
     ("Løype", lambda n: n.startswith("course-") or n == "surface-course"),
     ("Status", lambda n: n.startswith(("success", "error", "alert"))),
@@ -748,9 +748,9 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         ("profil/typografi/", "Typografi", readme("Typografi") + type_section(tokens["type"])),
         ("profil/logoer/", "Logoer", readme("Logo") + logo_section()),
         ("profil/oppsett/", "Oppsett", readme("Oppsett") + space_section(tokens)),
-        ("profil/foto/", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriDrive")
-         + photo("kart.jpg", "Et oppdiktet orienteringskart under arbeid", "OriMap")
-         + photo("loype.jpg", "Et oppdiktet orienteringskart med en løype", "OriCourse")),
+        ("profil/foto/", "Foto", readme("Foto") + photo("skog.jpg", "Høstskog med en orienteringspost", "OriGo og OriGo Drive")
+         + photo("kart.jpg", "Et oppdiktet orienteringskart under arbeid", "OriGo Kart")
+         + photo("loype.jpg", "Et oppdiktet orienteringskart med en løype", "OriGo Løype")),
         ("profil/illustrasjoner/", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()
          + '<p class="see-also">Se også <a href="komponenter/Illustration/"><code>Illustration</code></a> og '
            '<a href="komponenter/EquipmentIllustration/"><code>EquipmentIllustration</code></a>, live.</p>'),
