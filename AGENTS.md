@@ -124,7 +124,30 @@ release-please turns them into versions, so the type matters:
 - `fix`: a bug fix with the same API.
 - `feat`: a new component, parameter, icon or brand.
 - A removed or renamed public declaration, a changed default, or a changed signature is a breaking change: write
-  `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer. Prefer adding a parameter with a default over changing one.
+  `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer. It gives a new major version.
+
+### Keep the binary interface within a major version
+
+origo-account and the apps are built against the signatures of the version they were compiled with. As long as a
+release only adds, a library built against 1.0 links with every later 1.x, so origo-account does not have to be
+released again for a change here. A removed or changed signature breaks that: on wasm and iOS the app no longer
+builds, on Android and the desktop it crashes when the code runs.
+
+`design/api/design.klib.api` is that interface (the wasm klib, dumped by `klib dump-abi`). After changing a public
+declaration, run `scripts/abi.sh update` and commit the file; CI fails if it is out of date. The ABI workflow fails
+a pull request that removes or changes a line in it, unless its title has the `!`.
+
+Adding a parameter, even one with a default, changes the signature. Keep the old one instead:
+
+- **A function or composable:** add the new parameter, and keep the old signature as an overload that calls the
+  new one, marked `@Deprecated("…", level = DeprecationLevel.HIDDEN)`. Hidden, it is left out of code completion
+  and overload resolution, so new code only sees the new one.
+- **A data class:** add the property last, with a default, and keep a hidden secondary constructor and a hidden
+  `copy` with the old parameters.
+- **A renamed function:** add the new name, and keep the old one hidden, calling the new. A class or an enum
+  entry cannot be renamed that way: that waits for a major version.
+
+Hidden declarations go when the next major version is made anyway.
 
 Apps pick up a change only when they bump the version they pin, so a change made for OriGo is followed by a bump
-in OriGo.
+in OriGo. origo-account is bumped only for a new major version, or when it uses something new itself.
