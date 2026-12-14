@@ -5,9 +5,6 @@
  */
 
 :root { --primary: var(--origo-primary); --deep: var(--origo-deep); --surface-brand: var(--surface-origo); --logo: var(--origo-brand); }
-:root[data-brand=orimap] { --primary: var(--orimap-primary); --deep: var(--orimap-deep); --surface-brand: var(--surface-orimap); --logo: var(--orimap-brand); }
-:root[data-brand=drive] { --primary: var(--drive-primary); --deep: var(--drive-deep); --surface-brand: var(--surface-drive); --logo: var(--drive-brand); }
-:root[data-brand=course] { --primary: var(--course-primary); --deep: var(--course-deep); --surface-brand: var(--surface-course); --logo: var(--course-brand); }
 :root { --on-primary: #fff; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --sidebar: 264px; --topbar: 64px; --content: 920px; }
 :root[data-theme=dark] { --on-primary: #000; }
 
@@ -53,14 +50,8 @@ button { font: inherit; color: inherit; }
 .home { display: flex; align-items: center; gap: 10px; height: 32px; color: var(--ink); text-decoration: none; flex: none; }
 .wordmark { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
 .brand-logo { height: 30px; width: 30px; display: none; }
-:root[data-brand=origo][data-theme=light] [data-logo=origo-lys],
-:root[data-brand=origo][data-theme=dark] [data-logo=origo-mork],
-:root[data-brand=orimap][data-theme=light] [data-logo=orimap-lys],
-:root[data-brand=orimap][data-theme=dark] [data-logo=orimap-mork],
-:root[data-brand=drive][data-theme=light] [data-logo=drive-lys],
-:root[data-brand=drive][data-theme=dark] [data-logo=drive-mork],
-:root[data-brand=course][data-theme=light] [data-logo=course-lys],
-:root[data-brand=course][data-theme=dark] [data-logo=course-mork] { display: block; }
+:root[data-theme=light] [data-logo=lys],
+:root[data-theme=dark] [data-logo=mork] { display: block; }
 
 .topnav { display: flex; align-self: stretch; gap: 4px; }
 .topnav a {
@@ -146,12 +137,6 @@ pre.code code { background: none; padding: 0; font-size: 13px; }
   border-radius: var(--radius-lg); overflow: hidden; color: #fff; min-height: 420px; display: flex; align-items: flex-end;
   background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/skog.jpg) center right / cover;
 }
-:root[data-brand=orimap] .hero {
-  background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/kart.jpg) center right / cover;
-}
-:root[data-brand=course] .hero {
-  background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 80%), url(bilder/loype.jpg) center right / cover;
-}
 .hero-text { padding: 56px; max-width: 600px; }
 .eyebrow { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; opacity: .85; margin: 0 0 8px; }
 .hero h1 { font-size: 64px; line-height: 68px; margin-bottom: 16px; letter-spacing: -.02em; }
@@ -177,11 +162,10 @@ h2.section-title { margin-top: 56px; }
 
 .brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .brand-card { background: var(--card-surface); border-radius: var(--radius-md); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-.brand-card img { height: 48px; width: auto; align-self: flex-start; }
+.brand-card img { height: 40px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; align-self: flex-start; }
 .brand-card p { margin: 0; }
 .brand-card .accent { display: flex; align-items: center; gap: 8px; color: var(--ink-muted); font-size: 14px; }
 .brand-card .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--card-primary); }
-.brand-card button { margin-top: auto; align-self: flex-start; }
 
 /* ------------------------------------------------------------ farger */
 
@@ -226,6 +210,7 @@ h2.section-title { margin-top: 56px; }
 .logo-card.mork .logo-stage { background: #121212; }
 .logo-stage img { max-width: 100%; max-height: 100%; }
 .logo-card.merke .logo-stage img { max-height: 72px; }
+.logo-card.ikon .logo-stage img { max-height: 110px; }
 .logo-card figcaption { padding: 10px 12px; font-size: 14px; display: flex; flex-direction: column; }
 .logo-card figcaption a { font-size: 13px; }
 .photo { margin: 24px 0 0; }
@@ -292,17 +277,11 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
 #icon-dialog-name { margin: 0 0 8px; }
 .dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 
-/* Et eksempel tegnet av ShowcaseTest: ett bilde per merkevare og tema, og bare det som passer bryterne vises. */
+/* Et eksempel tegnet av ShowcaseTest: ett bilde per tema, og bare det som passer bryteren vises. */
 .example { margin: 4px 0 12px; }
 .example img { display: none; width: min(100%, var(--example-width)); height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
-:root[data-brand=origo][data-theme=light] .example [data-example=origo-light],
-:root[data-brand=origo][data-theme=dark] .example [data-example=origo-dark],
-:root[data-brand=orimap][data-theme=light] .example [data-example=orimap-light],
-:root[data-brand=orimap][data-theme=dark] .example [data-example=orimap-dark],
-:root[data-brand=drive][data-theme=light] .example [data-example=drive-light],
-:root[data-brand=drive][data-theme=dark] .example [data-example=drive-dark],
-:root[data-brand=course][data-theme=light] .example [data-example=course-light],
-:root[data-brand=course][data-theme=dark] .example [data-example=course-dark] { display: block; }
+:root[data-theme=light] .example [data-example=light],
+:root[data-theme=dark] .example [data-example=dark] { display: block; }
 .example figcaption { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
 
 /* ------------------------------------------------------------ komponenter */
@@ -388,7 +367,6 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
   .topbar { gap: 8px; padding: 0 12px; }
   .controls { gap: 8px; }
   .wordmark, span.version, select.version { display: none; }
-  .segmented button { padding: 4px 7px; font-size: 13px; }
   main { padding: 20px 16px 40px; }
   h1 { font-size: 32px; line-height: 38px; }
   .hero { min-height: 0; }
@@ -399,10 +377,7 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
   .space-row > span:last-child { grid-column: 1 / -1; color: var(--ink-muted); }
   .pager { grid-template-columns: 1fr; }
 }
-/* Fire merkevarer får plass på den smaleste telefonen. */
 @media (max-width: 420px) {
-  .segmented { padding: 2px; }
-  .segmented button { padding: 4px 6px; font-size: 12px; }
   .icon-button { width: 32px; height: 32px; }
   .menu-button { padding: 6px; margin-left: -6px; }
 }

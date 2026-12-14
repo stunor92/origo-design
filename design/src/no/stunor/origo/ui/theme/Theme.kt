@@ -91,7 +91,7 @@ private val OrganiserDarkColorScheme = DarkColorScheme.copy(primary = lightOrang
 
 /**
  * Appens fargesett for [darkTheme] — for flater som tegner sitt eget tema, som arena-skjermen.
- * [brand] velger aksentfargen: OriGo har sitt eget oppsett med [accent], OriMap, OriDrive og OriCourse
+ * [brand] velger aksentfargen: OriGo har sitt eget oppsett med [accent], verktøyene
  * bruker merkevarens grensesnittfarge for begge aksentene (se [brandColorScheme]).
  */
 fun origoColorScheme(

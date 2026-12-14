@@ -27,8 +27,8 @@ fun resolveWebLanguage(requested: String?, supported: List<WebLanguage>): WebLan
 
 /**
  * En av appene i appvelgeren: merkevaren, som gir logo og navn, og adressen den åpnes på. Har én merkevare
- * flere apper, er [section] navnet på den andre (i OriGo: «Arrangør»), allerede oversatt. Appvelgeren
- * viser den i en pille ved logoen og som «OriGo Arrangør» i menyen. Hovedappen har ingen.
+ * flere apper, er [section] navnet på den andre, allerede oversatt. Appvelgeren viser den i en pille ved
+ * logoen og etter logoen i menyen. Hovedappen har ingen.
  */
 data class OriApp(val brand: OriBrand, val url: String, val section: String? = null)
 
@@ -38,12 +38,13 @@ data class OriApp(val brand: OriBrand, val url: String, val section: String? = n
  */
 object OriApps {
     val OriGo = OriApp(OriBrand.OriGo, "https://ori-go.app")
-    val OriMap = OriApp(OriBrand.OriMap, "https://ori-map.app")
-    val OriDrive = OriApp(OriBrand.OriDrive, "https://ori-drive.app")
-    val OriCourse = OriApp(OriBrand.OriCourse, "https://ori-course.app")
+    val Organiser = OriApp(OriBrand.Organiser, "https://admin.ori-go.app")
+    val Maps = OriApp(OriBrand.Maps, "https://ori-map.app")
+    val Drive = OriApp(OriBrand.Drive, "https://ori-drive.app")
+    val Course = OriApp(OriBrand.Course, "https://ori-course.app")
 
     /** Alle appene, én per merkevare. */
-    val all = listOf(OriGo, OriMap, OriDrive, OriCourse)
+    val all = listOf(OriGo, Organiser, Maps, Drive, Course)
 
     /**
      * Appene sett fra en app som kjører på [host] (`window.location.hostname`): i testmiljøet, der vertsnavnet
@@ -52,17 +53,18 @@ object OriApps {
     fun forHost(host: String): List<OriApp> = all.map { it.copy(url = inEnvironmentOf(it.url, host)) }
 }
 
-private const val TEST_PREFIX = "test."
+private const val TEST = "test"
 
 /**
- * Om [host] er et testmiljø: ett av leddene i vertsnavnet er «test», som test.ori-map.app, eller
+ * Om [host] er et testmiljø: ett av leddene i vertsnavnet er «test», som test.ori-go.app, eller
  * admin.test.ori-go.app for en underapp i testmiljøet.
  */
 fun isTestHost(host: String): Boolean = "test" in host.trim().lowercase().split('.')
 
 /**
  * Adressen til en annen app i samme miljø som appen på [host]. [url] er adressen i produksjon; i testmiljøet
- * ([isTestHost]) får vertsnavnet «test.» foran: https://ori-map.app/maps/1 → https://test.ori-map.app/maps/1.
+ * ([isTestHost]) får domenet «test.» foran: https://ori-go.app/løp/1 → https://test.ori-go.app/løp/1, og en
+ * underapp får det mellom underdomenet og domenet: https://admin.ori-go.app → https://admin.test.ori-go.app.
  * En adresse som alt er i testmiljøet, eller som ikke er en http(s)-adresse, blir som den er.
  */
 fun inEnvironmentOf(url: String, host: String): String {
@@ -70,5 +72,9 @@ fun inEnvironmentOf(url: String, host: String): String {
     val scheme = url.substringBefore("://", missingDelimiterValue = "")
     if (scheme != "https" && scheme != "http") return url
     val rest = url.substringAfter("://")
-    return if (rest.lowercase().startsWith(TEST_PREFIX)) url else "$scheme://$TEST_PREFIX$rest"
+    val urlHost = rest.substringBefore('/').substringBefore(':')
+    if (isTestHost(urlHost)) return url
+    val labels = urlHost.split('.')
+    val testHost = if (labels.size > 2) (listOf(labels.first(), TEST) + labels.drop(1)).joinToString(".") else "$TEST.$urlHost"
+    return "$scheme://$testHost${rest.removePrefix(urlHost)}"
 }

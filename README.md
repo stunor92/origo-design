@@ -1,17 +1,18 @@
 # origo-design
 
-The design system shared by **OriGo**, **OriMap**, **OriDrive** and **OriCourse**: one profile, four accent colours.
+The design system shared by **OriGo** and its tools **OriGo Arrangør**, **Kart**, **Arkiv** and **Løype**: one profile,
+five accent colours.
 
 - [`design/`](design/) is a Compose Multiplatform library (Android, iOS, web/wasm, desktop JVM) published as
   `no.stunor.origo:origo-design`. It holds the theme and brand palettes, typography, `OrigoIcons`, the brand logos
   and the components that know nothing about races, persons or Eventor (form rows and sections, buttons, text
   fields, filter panels, banners, pickers, the adaptive list/detail layout, the photo crop sheet, …).
-- [`brand/`](brand/) is the profile outside code: the tokens (`tokens.json`), the logos as PNG, the forest photo and
+- [`brand/`](brand/) is the profile outside code: the tokens (`tokens.json`), the logos as SVG and PNG (drawn by `scripts/brand-logos.py`), the forest photo and
   the guide to colours, type and logo use (in Norwegian).
 - [`site/`](site/) and [`scripts/build-site.py`](scripts/build-site.py) make the design system's web page,
   **Kompass**, at <https://stunor92.github.io/origo-design/>: getting started, the profile (colours, type, logos,
   layout, photo), icons, a page per component with its examples live, and the playground, all read from the sources
-  above, with a switch between the four brands and light and dark.
+  above, with a switch between the five brands and light and dark.
 
 ## Use it
 
@@ -64,7 +65,7 @@ Pick the brand at the root of the app. Everything below follows it: `MaterialThe
 `backgroundOrange()`, `brandSurfaceColor()`, `brandLogoColor()` and `BrandLogo()`.
 
 ```kotlin
-OriGoTheme(darkTheme = isSystemInDarkTheme(), brand = OriBrand.OriMap) {
+OriGoTheme(darkTheme = isSystemInDarkTheme(), brand = OriBrand.Maps) {
     BrandLogo(Modifier.height(32.dp))
     // …
 }
@@ -121,7 +122,7 @@ The web page lives on the `gh-pages` branch, which GitHub Pages serves (Settings
 python3 scripts/build-site.py /tmp/origo-site && python3 -m http.server -d /tmp/origo-site
 ```
 
-The component pictures are rendered by `ShowcaseTest` in every brand and theme, from `showcaseExamples` in the
+The component pictures are rendered by `ShowcaseTest` in OriGo, light and dark, from `showcaseExamples` in the
 `showcase` module. The page shows them while the live examples load and in browsers without WasmGC; without them
 and without the playground, the component pages have no examples. With them:
 
@@ -136,7 +137,7 @@ python3 scripts/build-site.py /tmp/origo-site --examples /tmp/origo-examples && 
 The same examples run live in the browser in the playground (`playground`, a Compose wasm app), with brand, theme,
 width and each example's own parameters (`ShowcaseScope`) as controls. The page puts it under `lekeplass/app/`: each
 component page shows its own examples live with their parameters (`?komponent=…`), and «Lekeplass» in the menu shows
-all of them (`?innebygd`). The page's brand and theme switch reaches both. It needs a browser with WasmGC (Chrome,
+all of them (`?innebygd`). The page's theme switch reaches both; the page itself is always OriGo, and the playground on its own page lets you try the other brands. It needs a browser with WasmGC (Chrome,
 Firefox, Safari 18.2 or newer). With it:
 
 ```bash

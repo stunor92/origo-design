@@ -1245,7 +1245,7 @@ object OrigoIcons {
     }
 
     /**
-     * Kart: et brettet kart. For et orienteringskart som ting (et kart i OriMap, mappen med kartet i OriDrive),
+     * Kart: et brettet kart. For et orienteringskart som ting (et kart i Kart, mappen med kartet i Arkiv),
      * der [Area] er et sted.
      */
     val Map: ImageVector by lazy {

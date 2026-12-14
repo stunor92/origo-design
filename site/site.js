@@ -35,8 +35,6 @@
 
   // ---------------------------------------------------------------- merkevare og tema
 
-  var favicon = document.querySelector("link[rel=icon]");
-  var faviconFile = { origo: "origo", orimap: "orimap", drive: "oridrive", course: "oricourse" };
   var themeNames = { light: "Lyst tema", dark: "Mørkt tema", system: "Tema som systemet" };
   var themeOrder = ["light", "dark", "system"];
   var dark = matchMedia("(prefers-color-scheme: dark)");
@@ -46,19 +44,15 @@
   // Lekeplassen i rammene følger bryterne her (playground/src/main.kt).
   function tellFrames() {
     frames().forEach(function (f) {
-      if (f.contentWindow) f.contentWindow.postMessage({ origo: "theme", brand: root.dataset.brand, dark: root.dataset.theme === "dark" }, "*");
+      if (f.contentWindow) f.contentWindow.postMessage({ origo: "theme", dark: root.dataset.theme === "dark" }, "*");
     });
   }
 
   function markPressed() {
-    document.querySelectorAll("[data-set-brand]").forEach(function (b) {
-      if (b.closest(".segmented")) b.setAttribute("aria-pressed", String(b.dataset.setBrand === root.dataset.brand));
-    });
     var choice = root.dataset.themeChoice || "system";
     var button = document.getElementById("theme-button");
     button.setAttribute("aria-label", themeNames[choice] + ". Trykk for å bytte.");
     button.title = themeNames[choice];
-    favicon.href = "site/logoer/" + faviconFile[root.dataset.brand] + "-merke-lys.png";
   }
 
   function applyTheme() {
@@ -78,15 +72,6 @@
   });
 
   document.addEventListener("click", function (e) {
-    var brand = e.target.closest("[data-set-brand]");
-    if (brand) {
-      root.dataset.brand = brand.dataset.setBrand;
-      localStorage.setItem("origo-site-brand", root.dataset.brand);
-      markPressed();
-      tellFrames();
-      if (!brand.closest(".segmented")) window.scrollTo({ top: 0 });
-      return;
-    }
     var copyable = e.target.closest("[data-copy]");
     if (copyable) copy(copyable.dataset.copy);
     // Ankere på samme side, som <base> ellers ville sendt til forsiden.

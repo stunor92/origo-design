@@ -6,16 +6,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 
 /**
- * Merkevarene i profilen. De deler kompassmerket, ordmerket, typografien og oppsettet, og det eneste
- * som skifter er aksentfargen: oransje for OriGo, rød for OriMap, petrol for OriDrive og løypelilla for
- * OriCourse.
+ * Merkevarene i profilen: OriGo, deltakerappen alle løpere begynner i, og verktøyene for klubber og
+ * arrangører, som heter «OriGo» og et produktnavn. De deler kompassmerket, ordmerket «ORIGO», typografien og
+ * oppsettet, og det eneste som skifter er aksentfargen: oransje for OriGo, mose for Arrangør, rød for Kart,
+ * petrol for Arkiv og løypelilla for Løype.
  * Fargene er de samme som i `brand/tokens.json`.
+ *
+ * [displayName] er navnet på bokmål. Navnet på brukerens språk gir [brandName].
  */
 enum class OriBrand(val displayName: String) {
     OriGo("OriGo"),
-    OriMap("OriMap"),
-    OriDrive("OriDrive"),
-    OriCourse("OriCourse"),
+    Maps("OriGo Kart"),
+    Drive("OriGo Arkiv"),
+    Course("OriGo Løype"),
+    Organiser("OriGo Arrangør"),
 }
 
 /**
@@ -51,7 +55,7 @@ private val OriGoPalette = BrandPalette(
     surfaceDark = Color(0xFF2A1B11),
 )
 
-private val OriMapPalette = BrandPalette(
+private val MapsPalette = BrandPalette(
     logo = Color(0xFFCC0000),
     primaryLight = Color(0xFFCC0000),
     primaryDark = Color(0xFFFF3B30),
@@ -61,7 +65,7 @@ private val OriMapPalette = BrandPalette(
     surfaceDark = Color(0xFF2A1414),
 )
 
-private val OriDrivePalette = BrandPalette(
+private val DrivePalette = BrandPalette(
     logo = Color(0xFF048DA4),
     primaryLight = Color(0xFF067E93),
     primaryDark = Color(0xFF0DBDDB),
@@ -72,7 +76,7 @@ private val OriDrivePalette = BrandPalette(
 )
 
 /** Løypelilla: fargen løypa trykkes i på et orienteringskart. */
-private val OriCoursePalette = BrandPalette(
+private val CoursePalette = BrandPalette(
     logo = Color(0xFFA0259F),
     primaryLight = Color(0xFF8E1F8D),
     primaryDark = Color(0xFFE870E6),
@@ -82,12 +86,24 @@ private val OriCoursePalette = BrandPalette(
     surfaceDark = Color(0xFF241225),
 )
 
+/** Mose: grønn som skog, men gulere og mørkere enn grønnfargene for påmeldt og godkjent. */
+private val OrganiserPalette = BrandPalette(
+    logo = Color(0xFF5E7F1B),
+    primaryLight = Color(0xFF4F6B16),
+    primaryDark = Color(0xFF9CC54A),
+    deepLight = Color(0xFF2A3A0A),
+    deepDark = Color(0xFFCFE6A0),
+    surfaceLight = Color(0xFFEEF3E2),
+    surfaceDark = Color(0xFF1B2210),
+)
+
 val OriBrand.palette: BrandPalette
     get() = when (this) {
         OriBrand.OriGo -> OriGoPalette
-        OriBrand.OriMap -> OriMapPalette
-        OriBrand.OriDrive -> OriDrivePalette
-        OriBrand.OriCourse -> OriCoursePalette
+        OriBrand.Maps -> MapsPalette
+        OriBrand.Drive -> DrivePalette
+        OriBrand.Course -> CoursePalette
+        OriBrand.Organiser -> OrganiserPalette
     }
 
 /** Merkevaren [OriGoTheme] tegner med. [primaryColor] og [backgroundOrange] følger den. */
@@ -105,7 +121,7 @@ fun brandSurfaceColor(
 ): Color = brand.palette.surface(darkTheme)
 
 /**
- * Fargesettet for OriMap, OriDrive og OriCourse, avledet av OriGos: samme roller, med merkevarens grensesnittfarge
+ * Fargesettet for de andre merkevarene enn OriGo, avledet av OriGos: samme roller, med merkevarens grensesnittfarge
  * der OriGo har oransje, og flatene tonet mot merkevarens flate i stedet for mot fersken. Forholdene er
  * de samme som mellom OriGos egne flater, så kontrastene holder på samme måte.
  */

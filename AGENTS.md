@@ -1,11 +1,12 @@
 # Agent Instructions for origo-design
 
-This repository is the design system of OriGo, OriMap, OriDrive and OriCourse. It is a public library that other apps pin by
+This repository is the design system of OriGo and its tools for clubs and organisers (OriGo Arrangør, Kart, Arkiv and
+Løype; in code `OriBrand.Organiser`, `Maps`, `Drive` and `Course`). It is a public library that other apps pin by
 version, so every change here is a change to their look. Read this file before changing anything.
 
 ## What lives here
 
-- `design/src/no/stunor/origo/ui/theme`: `OriGoTheme`, the colour schemes, `Brand.kt` (the four brands and their
+- `design/src/no/stunor/origo/ui/theme`: `OriGoTheme`, the colour schemes, `Brand.kt` (the five brands and their
   palettes), `Color.kt` (the colour helpers) and `Type.kt`.
 - `design/src/no/stunor/origo/ui/icons/OrigoIcons.kt`: the whole icon set.
 - `design/src/no/stunor/origo/ui/components/**`: the generic components (`form/` for the inset grouped form rows,
@@ -14,8 +15,8 @@ version, so every change here is a change to their look. Read this file before c
   scenes (300 × 160, one five-second loop) drawn in code with `IllustrationScope`; `EquipmentScene` +
   `EquipmentIllustration` are the equipment drawings. `ControlSymbol`/`drawControlSymbol` in `components/` draw an
   orienteering post the same way everywhere.
-- `design/composeResources`: the components' own strings, the brand logos and the equipment drawings
-  (`equipment_*.xml`, one light and one `_dark`, generated).
+- `design/composeResources`: the components' own strings, the logo font OriGo Grotesk (`font/`, generated) and the
+  equipment drawings (`equipment_*.xml`, one light and one `_dark`, generated).
 - `scripts/equipment-illustrations.py`: the one source of the equipment drawings. It writes the app drawables
   without text and the SVGs with Norwegian labels in `brand/illustrasjoner/utstyr/`, which OriGo's help pages
   fetch for the version OriGo pins. Change the drawing there and rerun it; never edit the generated files.
@@ -24,8 +25,7 @@ version, so every change here is a change to their look. Read this file before c
   defaults for the page. Not published.
 - `playground/`: a Compose wasm app that shows each example live, with brand, theme, width and its parameters as
   controls. The page puts it under `lekeplass/app/`: whole as the «Lekeplass» page (`?innebygd`) and one
-  component's examples on that component's page (`?komponent=Name`), both following the page's brand and theme
-  switch. Not published.
+  component's examples on that component's page (`?komponent=Name`), both following the page's theme switch; the page is always OriGo, and only the whole playground switches brand. Not published.
 - `brand/`: the profile outside code. `tokens.json` and `README.md` describe the same colours as `Brand.kt` and
   `Color.kt`: change one, change the other in the same commit.
 - `site/` and `scripts/build-site.py`: the web page on GitHub Pages, **Kompass**: Kom i gang, Profil, Ikoner,
@@ -35,7 +35,7 @@ version, so every change here is a change to their look. Read this file before c
   logos and photo from `brand/`, the icons from the paths and KDoc in `OrigoIcons.kt` (grouped by `ICON_GROUPS` in
   `build-site.py`, with each `…Filled` beside its symbol), the components from the KDoc of the public `@Composable`
   functions in `components/` and `web/`, their live examples from `playground/` (with the pictures `ShowcaseTest`
-  renders of `showcaseExamples` in every brand and theme while they load and in browsers without WasmGC). So a change there shows on the page under `next/`
+  renders of `showcaseExamples` in OriGo, light and dark, while they load and in browsers without WasmGC). So a change there shows on the page under `next/`
   after the next push to `main` and in its root with the next release, and the page is fixed in those sources, not
   in `site/`. CI builds it; render it (see `README.md`) after a visual change.
 
@@ -74,8 +74,12 @@ keep them.
   (`IllustrationPoster`), which is what a still drawing, reduced motion and screenshots show. The ids of
   `OrigoIllustration` are sent between apps and platforms, so never change one; add a new entry instead. A new
   drawing gets a place in the `Illustration` or `EquipmentIllustration` example in `showcaseExamples`.
-- **Brand logos** are the PNGs in `design/composeResources/drawable/` (shown by `BrandLogo`) and the originals in
-  `brand/logoer/`. Do not recolour or redraw them.
+- **Brand logos** come from `scripts/brand-logos.py`, the one source of the wordmark «ORIGO», the compass mark, the
+  app icons and the font OriGo Grotesk the product names are set in. It writes the font, `BrandLogoShapes.kt`
+  (which `BrandLogo` draws in code, with the product name from `brand_product_*` in the user's language) and the
+  files in `brand/logoer/`. Change the shapes there and rerun it; never edit the generated files. The needle always
+  has the brand colour, also in the one-colour logos. A logo change is chosen with the owner, like an icon. A
+  product name with a letter the font lacks needs the letter drawn first (`BrandTest` checks the names).
 - **Strings.** A component that shows text takes it as a parameter where the caller knows better, and otherwise
   uses a string from `design/composeResources/values/strings.xml`, added to `values-nb`, `values-nn` and `values-sv`
   in the same change. No hardcoded display text.

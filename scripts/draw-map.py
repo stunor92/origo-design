@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Tegner hovedbildene til OriCourse og OriMap: et oppdiktet orienteringskart.
+"""Tegner hovedbildene til OriGo Løype og OriGo Kart: et oppdiktet orienteringskart.
 
-    loype.jpg  OriCourse: kartet med en løype i løypelilla (oricourse-brand), slik løypetrykket står på
+    loype.jpg  OriGo Løype: kartet med en løype i løypelilla (course-brand), slik løypetrykket står på
                et o-kart.
-    kart.jpg   OriMap: det samme kartet under arbeid. Til venstre er det ferdig tegnet, til høyre er det
+    kart.jpg   OriGo Kart: det samme kartet under arbeid. Til venstre er det ferdig tegnet, til høyre er det
                grunnlaget: laserskyggen og grunnkurvene med det gamle kartet dempet oppå, og en høydekurve er halvveis tegnet, med punktene og
-               pennen i OriMaps merkefarge (orimap-brand).
+               pennen i merkefargen til OriGo Kart (maps-brand).
 
 Terrenget finnes ikke. Høydekurvene, vegetasjonen, vannet og stiene er laget av støy med et fast
 frø, så bildene blir like hver gang og ingen har rettighetene til et ekte kart. Fargene er
@@ -39,8 +39,8 @@ BROWN = (196, 104, 40)
 WATER = (140, 212, 242)
 WATER_LINE = (0, 150, 220)
 BLACK = (30, 30, 30)
-COURSE = (160, 37, 159)  # oricourse-brand, løypelilla
-EDIT = (204, 0, 0)  # orimap-brand
+COURSE = (160, 37, 159)  # course-brand, løypelilla
+EDIT = (204, 0, 0)  # maps-brand
 
 rng = np.random.default_rng(SEED)
 w, h = W * S, H * S

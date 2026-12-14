@@ -35,7 +35,7 @@ class WebTopBarTest {
         languages: List<WebLanguage>,
         account: Boolean = true,
         width: Dp = 1000.dp,
-        brand: OriBrand = OriBrand.OriMap,
+        brand: OriBrand = OriBrand.Maps,
         apps: List<OriApp> = OriApps.all,
         currentApp: OriApp? = null,
     ) = setContent {
@@ -142,7 +142,7 @@ class WebTopBarTest {
         onNodeWithTag(WEB_APP_SWITCHER_TAG).performClick()
         waitForIdle()
         onNodeWithTag(webAppItemTag(OriBrand.OriGo)).assertIsDisplayed()
-        onNodeWithTag(webAppItemTag(OriBrand.OriMap)).assertIsDisplayed()
+        onNodeWithTag(webAppItemTag(OriBrand.Maps)).assertIsDisplayed()
         onNodeWithTag(webAppItemTag(OriBrand.OriGo, section = true)).performClick()
         waitForIdle()
         assertEquals(organiser, openedApp)
@@ -170,6 +170,6 @@ class WebTopBarTest {
 
     private companion object {
         val organiser = OriApp(OriBrand.OriGo, "https://admin.ori-go.app", section = "Arrangør")
-        val origoApps = listOf(OriApps.OriGo, organiser, OriApps.OriMap)
+        val origoApps = listOf(OriApps.OriGo, organiser, OriApps.Maps)
     }
 }
