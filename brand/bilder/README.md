@@ -13,3 +13,5 @@
 Bruk: forsider og seksjonsskiller. Bildene er brede og panoramaformet, så de tåler beskjæring i høyden, men ikke i bredden — posten i skogsbildet, løypa, pennen, arenaen og hylla står til høyre og er motivets tyngdepunkt, og venstre side er fri for tekst.
 
 Legg alltid en mørk gradient over den delen som skal bære tekst, og sjekk at hvit tekst holder 4.5:1 mot de lyseste partiene i bildet. På seksjonsskiller tones hele bildet ned til rundt 30 % lysstyrke. Kartene og de tegnede scenene er lysere enn skogen, så gradienten må være minst like mørk der.
+
+I appene: `design/composeResources/drawable/brand_photo_<merkevare>.jpg` er kopier av bildene her, som `brandPhoto` gir og landingssiden på web (`WebLanding`) viser med toningen beskrevet over. Endres et bilde her, kopieres det dit i samme endring; `WebLandingTest` feiler ellers.

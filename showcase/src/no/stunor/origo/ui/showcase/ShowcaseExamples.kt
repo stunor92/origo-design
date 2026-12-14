@@ -102,6 +102,8 @@ import no.stunor.origo.ui.theme.weatherColor
 import no.stunor.origo.ui.web.WebContextPill
 import no.stunor.origo.ui.web.WebDestination
 import no.stunor.origo.ui.web.WebLanguages
+import no.stunor.origo.ui.web.WebLanding
+import no.stunor.origo.ui.web.WebLandingFeature
 import no.stunor.origo.ui.web.WebPageHeader
 import no.stunor.origo.ui.web.WebTopBar
 
@@ -166,6 +168,12 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     },
     ShowcaseExample("WebContextPill") {
         Box(Modifier.padding(16.dp)) { ExamplePill() }
+    },
+    ShowcaseExample("WebLanding", "Bred skjerm", width = 1180) {
+        Box(Modifier.height(820.dp)) { ExampleLanding() }
+    },
+    ShowcaseExample("WebLanding", "Smal skjerm", width = 390) {
+        Box(Modifier.height(1100.dp)) { ExampleLanding() }
     },
     ShowcaseExample("WebPageHeader", width = 520) {
         WebPageHeader(
@@ -715,3 +723,21 @@ private fun ExamplePickerForm(open: Boolean) {
  */
 @Composable
 internal expect fun ExamplePickerOverlay(anchor: Rect, people: List<Pair<String, String>>, modifier: Modifier)
+
+/** Landingssiden med eksempeltekst; bildet følger merkevaren som er valgt. */
+@Composable
+private fun ShowcaseScope.ExampleLanding() {
+    WebLanding(
+        title = text("Tittel", "Arranger løp med OriGo"),
+        intro = text("Intro", "For klubbene som arrangerer løp og treninger."),
+        features = listOf(
+            WebLandingFeature(OrigoIcons.Event, "Løpet fra Eventor", "Klasser og startlister hentes fra Eventor."),
+            WebLandingFeature(OrigoIcons.Registration, "Påmelding på arenaen", "Etteranmeldte og leiebrikker."),
+            WebLandingFeature(OrigoIcons.ChipReader, "Brikkelesing i mål", "Resultatet står klart med en gang."),
+            WebLandingFeature(OrigoIcons.QuickTraining, "Lyntrening", "Ingen påmelding på forhånd."),
+        ),
+        signInTitle = text("Innlogging", "Logg inn med OriGo-kontoen din"),
+        signIn = { AppButton(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Logg inn") } },
+        testEnvironment = toggle("Testmiljø", false),
+    )
+}
