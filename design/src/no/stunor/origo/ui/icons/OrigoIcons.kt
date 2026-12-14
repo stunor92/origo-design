@@ -387,6 +387,25 @@ object OrigoIcons {
         )
     }
 
+    /**
+     * Angre: en pil som snur og går tilbake til venstre. En U-sving og ikke en krok som [RentedOut], som er
+     * «lever tilbake», og ikke en sirkel som [Refresh]. [Redo] er speilbildet.
+     */
+    val Undo: ImageVector by lazy {
+        icon(
+            name = "Undo",
+            strokes = listOf("M96 56L48 104L96 152", "M48 104H156a52 52 0 0 1 52 52V208"),
+        )
+    }
+
+    /** Gjør om: [Undo] speilet, en pil som snur og går videre til høyre. */
+    val Redo: ImageVector by lazy {
+        icon(
+            name = "Redo",
+            strokes = listOf("M160 56L208 104L160 152", "M208 104H100a52 52 0 0 0 -52 52V208"),
+        )
+    }
+
     /** Minus: mindre (zoom ut, kortere tidsvindu). Like bred som [Plus]. */
     val Minus: ImageVector by lazy {
         icon(
@@ -1964,7 +1983,7 @@ object OrigoIcons {
         listOf(
             Chip, RentedOut, LiveStation, AccessControl, Fees, Parking, Envelope, Lock, SignOut, Plus, Trash, Shield,
             Training, QuickTraining, Globe, Runner, Team, Participants, CaretDown, CaretUp, CaretLeft,
-            CaretRight, ArrowRight, ArrowUp, ArrowDown, Close, Check, Menu, Search, Edit, Refresh, Minus,
+            CaretRight, ArrowRight, ArrowUp, ArrowDown, Close, Check, Menu, Search, Edit, Refresh, Undo, Redo, Minus,
             More, Clear, StatusNotStarted, StatusDone, StatusMinus, StatusError, StatusWarning, StatusInfo,
             Overview, SetupWizard, Classes, Courses, Control, TimingStation, Registration, CallUp, Start, Finish,
             ChipCheck, StartTimes, CourseAssignment, Publish, RedZone, Speaker, Display, Podium, Stopwatch, Printer,

@@ -371,7 +371,7 @@ ICON_GROUPS = [
      ["Overview", "Calendar", "Results", "Account", "Club", "NoClub", "Event", "Area", "Map"]),
     ("Navigasjon", "", ["CaretLeft", "CaretRight", "CaretUp", "CaretDown", "ArrowRight", "ArrowUp", "ArrowDown",
                         "Menu", "More", "Close", "Fullscreen", "DragHandle"]),
-    ("Handlinger", "", ["Plus", "Minus", "Check", "Edit", "Trash", "Search", "Filter", "Clear", "Refresh", "Copy",
+    ("Handlinger", "", ["Plus", "Minus", "Check", "Edit", "Trash", "Search", "Filter", "Clear", "Refresh", "Undo", "Redo", "Copy",
                         "Share", "Link", "Upload", "Printer", "Play", "Pause"]),
     ("Status", "Fylte merker med tegnet som hull, like store, så de kan stå i samme kolonne.",
      ["StatusNotStarted", "StatusIncluded", "StatusDone", "StatusMinus", "StatusError", "StatusWarning",
