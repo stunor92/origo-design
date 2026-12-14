@@ -5,6 +5,7 @@
  */
 
 :root { --primary: var(--origo-primary); --deep: var(--origo-deep); --surface-brand: var(--surface-origo); --logo: var(--origo-brand); }
+:root[data-brand=organiser] { --primary: var(--organiser-primary); --deep: var(--organiser-deep); --surface-brand: var(--surface-organiser); --logo: var(--organiser-brand); }
 :root[data-brand=orimap] { --primary: var(--orimap-primary); --deep: var(--orimap-deep); --surface-brand: var(--surface-orimap); --logo: var(--orimap-brand); }
 :root[data-brand=drive] { --primary: var(--drive-primary); --deep: var(--drive-deep); --surface-brand: var(--surface-drive); --logo: var(--drive-brand); }
 :root[data-brand=course] { --primary: var(--course-primary); --deep: var(--course-deep); --surface-brand: var(--surface-course); --logo: var(--course-brand); }
@@ -55,6 +56,8 @@ button { font: inherit; color: inherit; }
 .brand-logo { height: 30px; width: 30px; display: none; }
 :root[data-brand=origo][data-theme=light] [data-logo=origo-lys],
 :root[data-brand=origo][data-theme=dark] [data-logo=origo-mork],
+:root[data-brand=organiser][data-theme=light] [data-logo=organiser-lys],
+:root[data-brand=organiser][data-theme=dark] [data-logo=organiser-mork],
 :root[data-brand=orimap][data-theme=light] [data-logo=orimap-lys],
 :root[data-brand=orimap][data-theme=dark] [data-logo=orimap-mork],
 :root[data-brand=drive][data-theme=light] [data-logo=drive-lys],
@@ -177,7 +180,7 @@ h2.section-title { margin-top: 56px; }
 
 .brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .brand-card { background: var(--card-surface); border-radius: var(--radius-md); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-.brand-card img { height: 48px; width: auto; align-self: flex-start; }
+.brand-card img { height: 40px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; align-self: flex-start; }
 .brand-card p { margin: 0; }
 .brand-card .accent { display: flex; align-items: center; gap: 8px; color: var(--ink-muted); font-size: 14px; }
 .brand-card .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--card-primary); }
@@ -226,6 +229,7 @@ h2.section-title { margin-top: 56px; }
 .logo-card.mork .logo-stage { background: #121212; }
 .logo-stage img { max-width: 100%; max-height: 100%; }
 .logo-card.merke .logo-stage img { max-height: 72px; }
+.logo-card.ikon .logo-stage img { max-height: 110px; }
 .logo-card figcaption { padding: 10px 12px; font-size: 14px; display: flex; flex-direction: column; }
 .logo-card figcaption a { font-size: 13px; }
 .photo { margin: 24px 0 0; }
@@ -297,6 +301,8 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
 .example img { display: none; width: min(100%, var(--example-width)); height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
 :root[data-brand=origo][data-theme=light] .example [data-example=origo-light],
 :root[data-brand=origo][data-theme=dark] .example [data-example=origo-dark],
+:root[data-brand=organiser][data-theme=light] .example [data-example=organiser-light],
+:root[data-brand=organiser][data-theme=dark] .example [data-example=organiser-dark],
 :root[data-brand=orimap][data-theme=light] .example [data-example=orimap-light],
 :root[data-brand=orimap][data-theme=dark] .example [data-example=orimap-dark],
 :root[data-brand=drive][data-theme=light] .example [data-example=drive-light],

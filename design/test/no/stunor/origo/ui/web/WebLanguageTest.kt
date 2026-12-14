@@ -41,6 +41,7 @@ class WebLanguageTest {
         assertEquals("https://ori-map.app", apps.getValue(OriBrand.OriMap).url)
         assertEquals("https://ori-drive.app", apps.getValue(OriBrand.OriDrive).url)
         assertEquals("https://ori-course.app", apps.getValue(OriBrand.OriCourse).url)
+        assertEquals("https://admin.ori-go.app", apps.getValue(OriBrand.OriOrganiser).url)
     }
 
     @Test

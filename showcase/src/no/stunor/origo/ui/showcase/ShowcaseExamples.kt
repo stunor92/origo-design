@@ -34,6 +34,8 @@ import no.stunor.origo.ui.components.ActionBanner
 import no.stunor.origo.ui.components.AppButton
 import no.stunor.origo.ui.components.AppOutlinedButton
 import no.stunor.origo.ui.components.BibBadge
+import no.stunor.origo.ui.components.BrandLogo
+import no.stunor.origo.ui.components.BrandLogoKind
 import no.stunor.origo.ui.components.ControlMarkerShape
 import no.stunor.origo.ui.components.DateLeaf
 import no.stunor.origo.ui.components.DayGroup
@@ -118,6 +120,13 @@ class ShowcaseExample(
  * det som er verdt å prøve som parametere ([ShowcaseScope]).
  */
 val showcaseExamples: List<ShowcaseExample> = listOf(
+    ShowcaseExample("BrandLogo", width = 420) {
+        val kind = choice("Del", BrandLogoKind.entries, BrandLogoKind.Wordmark) { if (it == BrandLogoKind.Wordmark) "Ordmerke" else "Merke" }
+        val monochrome = toggle("Ensfarget", false)
+        Box(Modifier.padding(24.dp)) {
+            BrandLogo(Modifier.height(48.dp), kind = kind, monochrome = monochrome)
+        }
+    },
     ShowcaseExample("EnvironmentBanner", width = 480) {
         EnvironmentBanner(text("Miljø", "staging"))
     },

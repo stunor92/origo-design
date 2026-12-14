@@ -6,6 +6,10 @@
     <string name="admin_save_error">Could not save the change</string>
     <string name="admin_select_item">Select an item from the list</string>
     <string name="back">Back</string>
+    <string name="brand_product_course">Course</string>
+    <string name="brand_product_drive">Drive</string>
+    <string name="brand_product_map">Maps</string>
+    <string name="brand_product_organiser">Organiser</string>
     <string name="cancelled">Cancelled</string>
     <string name="circle">Circle</string>
     <string name="confirm">Confirm</string>

@@ -36,7 +36,7 @@
   // ---------------------------------------------------------------- merkevare og tema
 
   var favicon = document.querySelector("link[rel=icon]");
-  var faviconFile = { origo: "origo", orimap: "orimap", drive: "oridrive", course: "oricourse" };
+  var faviconFile = { origo: "origo", organiser: "oriorganiser", orimap: "orimap", drive: "oridrive", course: "oricourse" };
   var themeNames = { light: "Lyst tema", dark: "Mørkt tema", system: "Tema som systemet" };
   var themeOrder = ["light", "dark", "system"];
   var dark = matchMedia("(prefers-color-scheme: dark)");
@@ -58,7 +58,7 @@
     var button = document.getElementById("theme-button");
     button.setAttribute("aria-label", themeNames[choice] + ". Trykk for å bytte.");
     button.title = themeNames[choice];
-    favicon.href = "site/logoer/" + faviconFile[root.dataset.brand] + "-merke-lys.png";
+    favicon.href = "site/logoer/" + faviconFile[root.dataset.brand] + "-merke-lys.svg";
   }
 
   function applyTheme() {

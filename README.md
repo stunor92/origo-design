@@ -1,17 +1,18 @@
 # origo-design
 
-The design system shared by **OriGo**, **OriMap**, **OriDrive** and **OriCourse**: one profile, four accent colours.
+The design system shared by **OriGo** and its tools **OriGo Arrangør**, **Kart**, **Drive** and **Løype**: one profile,
+five accent colours.
 
 - [`design/`](design/) is a Compose Multiplatform library (Android, iOS, web/wasm, desktop JVM) published as
   `no.stunor.origo:origo-design`. It holds the theme and brand palettes, typography, `OrigoIcons`, the brand logos
   and the components that know nothing about races, persons or Eventor (form rows and sections, buttons, text
   fields, filter panels, banners, pickers, the adaptive list/detail layout, the photo crop sheet, …).
-- [`brand/`](brand/) is the profile outside code: the tokens (`tokens.json`), the logos as PNG, the forest photo and
+- [`brand/`](brand/) is the profile outside code: the tokens (`tokens.json`), the logos as SVG and PNG (drawn by `scripts/brand-logos.py`), the forest photo and
   the guide to colours, type and logo use (in Norwegian).
 - [`site/`](site/) and [`scripts/build-site.py`](scripts/build-site.py) make the design system's web page,
   **Kompass**, at <https://stunor92.github.io/origo-design/>: getting started, the profile (colours, type, logos,
   layout, photo), icons, a page per component with its examples live, and the playground, all read from the sources
-  above, with a switch between the four brands and light and dark.
+  above, with a switch between the five brands and light and dark.
 
 ## Use it
 

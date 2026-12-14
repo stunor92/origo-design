@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import no.stunor.origo.ui.components.BrandLogo
-import no.stunor.origo.ui.components.BrandLogoKind
 import no.stunor.origo.ui.components.Flag
 import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.theme.LocalOriBrand
@@ -215,10 +214,13 @@ private fun CenteredBeforeTrailing(modifier: Modifier, content: @Composable () -
     }
 }
 
+/** Høyden på logoene i appvelgerens meny: «ORIGO» blir omtrent like høy som teksten i en menyrad. */
+private val APP_MENU_LOGO_HEIGHT = 22.dp
+
 /**
  * Logoen til appen man er i, med en pil: trykk for å bytte til en av de andre. Er man i en annen del enn
- * hovedappen ([OriApp.section]), står den i en pille mellom logoen og pila. Appen man er i står med hake
- * og åpner ingenting.
+ * hovedappen ([OriApp.section]), står den i en pille mellom logoen og pila. Menyen viser logoene til appene;
+ * appen man er i står med hake og åpner ingenting.
  */
 @Composable
 private fun AppSwitcher(
@@ -251,12 +253,14 @@ private fun AppSwitcher(
             apps.forEach { app ->
                 DropdownMenuItem(
                     modifier = Modifier.testTag(webAppItemTag(app.brand, section = app.section != null)),
-                    leadingIcon = { BrandLogo(Modifier.size(24.dp), brand = app.brand, kind = BrandLogoKind.Mark) },
                     text = {
-                        Text(
-                            listOfNotNull(app.brand.displayName, app.section).joinToString(" "),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            BrandLogo(Modifier.height(APP_MENU_LOGO_HEIGHT), brand = app.brand)
+                            app.section?.let { section ->
+                                Spacer(Modifier.width(8.dp))
+                                Text(section, style = MaterialTheme.typography.labelLarge)
+                            }
+                        }
                     },
                     trailingIcon = if (app == current) {
                         { Icon(OrigoIcons.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }

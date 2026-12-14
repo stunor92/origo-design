@@ -1,11 +1,11 @@
 package no.stunor.origo.ui.theme
 
 import androidx.compose.ui.graphics.Color
-import no.stunor.origo.ui.components.BrandLogoKind
-import no.stunor.origo.ui.components.brandLogoResource
+import no.stunor.origo.ui.components.BrandLogoShapes
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 
 class BrandTest {
 
@@ -15,6 +15,7 @@ class BrandTest {
         assertEquals(Color(0xFFCC0000), OriBrand.OriMap.palette.logo)
         assertEquals(Color(0xFF048DA4), OriBrand.OriDrive.palette.logo)
         assertEquals(Color(0xFFA0259F), OriBrand.OriCourse.palette.logo)
+        assertEquals(Color(0xFF5E7F1B), OriBrand.OriOrganiser.palette.logo)
     }
 
     @Test
@@ -43,6 +44,8 @@ class BrandTest {
             assertEquals(Color(0xFF0DBDDB), origoColorScheme(true, accent, OriBrand.OriDrive).primary)
             assertEquals(Color(0xFF8E1F8D), origoColorScheme(false, accent, OriBrand.OriCourse).primary)
             assertEquals(Color(0xFFE870E6), origoColorScheme(true, accent, OriBrand.OriCourse).primary)
+            assertEquals(Color(0xFF4F6B16), origoColorScheme(false, accent, OriBrand.OriOrganiser).primary)
+            assertEquals(Color(0xFF9CC54A), origoColorScheme(true, accent, OriBrand.OriOrganiser).primary)
         }
     }
 
@@ -51,6 +54,7 @@ class BrandTest {
         assertEquals(Color(0xFFFBE7E7), origoColorScheme(false, brand = OriBrand.OriMap).surfaceContainer)
         assertEquals(Color(0xFFE2F4F8), origoColorScheme(false, brand = OriBrand.OriDrive).surfaceContainer)
         assertEquals(Color(0xFFF8E6F8), origoColorScheme(false, brand = OriBrand.OriCourse).surfaceContainer)
+        assertEquals(Color(0xFFEEF3E2), origoColorScheme(false, brand = OriBrand.OriOrganiser).surfaceContainer)
     }
 
     @Test
@@ -68,12 +72,9 @@ class BrandTest {
     }
 
     @Test
-    fun everyBrandKindAndBackgroundHasItsOwnLogoFile() {
-        val files = OriBrand.entries.flatMap { brand ->
-            BrandLogoKind.entries.flatMap { kind ->
-                listOf(false, true).map { onDark -> brandLogoResource(brand, kind, onDark) }
-            }
-        }
-        assertEquals(OriBrand.entries.size * 4, files.toSet().size)
+    fun theLogoFontHasEveryLetterOfTheProductNames() {
+        // Samme navn som brand_product_* i strings.xml på de fire språkene.
+        val names = listOf("Arrangør", "Arrangör", "Organiser", "Kart", "Karta", "Maps", "Drive", "Løype", "Bana", "Course")
+        names.flatMap { it.toList() }.forEach { assertTrue(it in BrandLogoShapes.FONT_CHARACTERS, "OriGo Grotesk mangler «$it»") }
     }
 }

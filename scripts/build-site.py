@@ -63,9 +63,10 @@ def blob_url(path: str = "") -> str:
 BRANDS = [
     # id i tokens.json, id i filnavn, navn, aksent
     ("origo", "origo", "OriGo", "oransje"),
-    ("orimap", "orimap", "OriMap", "rød"),
-    ("drive", "oridrive", "OriDrive", "petrol"),
-    ("course", "oricourse", "OriCourse", "løypelilla"),
+    ("organiser", "oriorganiser", "OriGo Arrangør", "mose"),
+    ("orimap", "orimap", "OriGo Kart", "rød"),
+    ("drive", "oridrive", "OriGo Drive", "petrol"),
+    ("course", "oricourse", "OriGo Løype", "løypelilla"),
 ]
 
 
@@ -171,7 +172,7 @@ def brand_descriptions(intro: str) -> dict[str, str]:
     """«- **OriMap** er …»-linjene i innledningen, så merkevarene beskrives ett sted."""
     found = {}
     for line in intro.splitlines():
-        m = re.match(r"^- \*\*(Ori\w+)\*\*\s+(.*)$", line.strip())
+        m = re.match(r"^- \*\*(Ori[^*]+)\*\*\s+(.*)$", line.strip())
         if m:
             found[m.group(1)] = m.group(2)
     return found
@@ -284,9 +285,10 @@ def contrast(a: str, b: str) -> float:
 COLOR_GROUPS = [
     ("Flater og tekst", lambda n: n in {"surface-100", "surface-200", "ink", "ink-muted", "ink-inverse", "border"}),
     ("OriGo", lambda n: n.startswith("origo-") or n == "surface-origo"),
-    ("OriMap", lambda n: n.startswith("orimap-") or n == "surface-orimap"),
-    ("OriDrive", lambda n: n.startswith("drive-") or n == "surface-drive"),
-    ("OriCourse", lambda n: n.startswith("course-") or n == "surface-course"),
+    ("Arrangør", lambda n: n.startswith("organiser-") or n == "surface-organiser"),
+    ("Kart", lambda n: n.startswith("orimap-") or n == "surface-orimap"),
+    ("Drive", lambda n: n.startswith("drive-") or n == "surface-drive"),
+    ("Løype", lambda n: n.startswith("course-") or n == "surface-course"),
     ("Status", lambda n: n.startswith(("success", "error", "alert"))),
     ("Kart og løype", lambda n: n in {"result-blue", "start-red", "entry-green"}),
 ]
@@ -350,12 +352,13 @@ def photo(name, alt, brands):
 
 def logo_section() -> str:
     cards = []
+    kinds = (("ordmerke", "Ordmerke"), ("ordmerke-ensfarget", "Ensfarget"), ("merke", "Merke"), ("ikon", "App-ikon"))
     for _, file_id, name, _ in BRANDS:
-        for kind, kind_label in (("ordmerke", "Ordmerke"), ("merke", "Merke")):
+        for kind, kind_label in kinds:
             for variant, variant_label in (("lys", "lys bunn"), ("mork", "mørk bunn")):
-                file = f"{file_id}-{kind}-{variant}.png"
+                file = f"{file_id}-{kind}-{variant}.svg"
                 cards.append(
-                    f'<figure class="logo-card {variant} {kind}">'
+                    f'<figure class="logo-card {variant} {kind.split("-")[0]}">'
                     f'<div class="logo-stage"><img src="site/logoer/{file}" alt="{name} {kind_label.lower()}, {variant_label}" loading="lazy"></div>'
                     f'<figcaption><strong>{name}</strong> {kind_label.lower()}, {variant_label}'
                     f'<a href="site/logoer/{file}" download>{file}</a></figcaption></figure>'
@@ -466,7 +469,7 @@ def icon_section(icons: list[dict]) -> str:
 
 
 # Merkevarenes navn i filnavnene ShowcaseTest skriver, mot id-en siden bruker.
-EXAMPLE_BRANDS = {"origo": "origo", "orimap": "orimap", "drive": "oridrive", "course": "oricourse"}
+EXAMPLE_BRANDS = {"origo": "origo", "organiser": "oriorganiser", "orimap": "orimap", "drive": "oridrive", "course": "oricourse"}
 
 
 def load_examples(folder: Path | None, components: list[dict]) -> dict[str, list[dict]]:
@@ -667,8 +670,8 @@ def brand_cards(descriptions: dict) -> str:
         cards.append(
             f'<article class="brand-card" data-brand-card="{token_id}" style="--card-surface:var(--surface-{token_id});'
             f'--card-primary:var(--{token_id}-primary)">'
-            f'<img class="only-light" src="site/logoer/{file_id}-ordmerke-lys.png" alt="{name}">'
-            f'<img class="only-dark" src="site/logoer/{file_id}-ordmerke-mork.png" alt="{name}">'
+            f'<img class="only-light" src="site/logoer/{file_id}-ordmerke-lys.svg" alt="{name}">'
+            f'<img class="only-dark" src="site/logoer/{file_id}-ordmerke-mork.svg" alt="{name}">'
             f'<p><strong>{name}</strong> {inline(desc, blob_url("brand/"))}</p>'
             f'<p class="accent"><span class="dot"></span>Aksent: {accent}</p>'
             f'<button class="ghost" data-set-brand="{token_id}">Vis siden i {name}</button></article>'
@@ -810,10 +813,11 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
     pages.append(("lekeplass/", "lekeplass/", "Lekeplass", playground_page, None))
 
     header_logos = "".join(
-        f'<img class="brand-logo" data-logo="{token_id}-{variant}" src="site/logoer/{file_id}-merke-{variant}.png" alt="">'
+        f'<img class="brand-logo" data-logo="{token_id}-{variant}" src="site/logoer/{file_id}-merke-{variant}.svg" alt="">'
         for token_id, file_id, _, _ in BRANDS for variant in ("lys", "mork")
     )
-    brand_options = "".join(f'<button data-set-brand="{t}">{n}</button>' for t, _, n, _ in BRANDS)
+    # Velgeren viser produktnavnet alene («Kart»), så de fem får plass på én linje.
+    brand_options = "".join(f'<button data-set-brand="{t}">{n.removeprefix("OriGo ") or n}</button>' for t, _, n, _ in BRANDS)
     theme_icons = "".join(
         f'<span data-theme-icon="{choice}">{icon_svg(icon_by_name[name], " aria-hidden=\"true\"")}</span>'
         for choice, name in (("light", "Sun"), ("dark", "Moon"), ("system", "ThemeSystem"))
