@@ -2,9 +2,9 @@
 # Det binære grensesnittet (ABI) til biblioteket, slik appene og origo-account lenkes mot det.
 #
 # Et bibliotek som bruker designsystemet (origo-account, og appene selv), er bygd mot signaturene i
-# versjonen det ble kompilert med. Forsvinner eller endres en av dem, feiler lenkingen i appen som
-# tar inn en nyere versjon: på wasm og iOS stopper bygget, på Android og JVM krasjer det når koden kjøres. Så lenge en
-# versjon bare legger til, virker alt som ble bygd mot en eldre versjon med samme hovedversjon.
+# versjonen det ble kompilert med. Forsvinner eller endres en av dem, stopper bygget av appen som tar
+# inn en nyere versjon, eller den krasjer når koden kjøres. Så lenge en versjon bare legger til, virker
+# alt som ble bygd mot en eldre versjon med samme hovedversjon.
 #
 # design/api/design.klib.api er ABI-en til wasm-klibben (felles kode og det som bare finnes på web),
 # skrevet av `klib dump-abi` fra Kotlin/Native. Den sjekkes inn, så en endring i den vises i PR-en.

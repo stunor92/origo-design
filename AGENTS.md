@@ -130,8 +130,8 @@ release-please turns them into versions, so the type matters:
 
 origo-account and the apps are built against the signatures of the version they were compiled with. As long as a
 release only adds, a library built against 1.0 links with every later 1.x, so origo-account does not have to be
-released again for a change here. A removed or changed signature breaks that: on wasm and iOS the app no longer
-builds, on Android and the desktop it crashes when the code runs.
+released again for a change here. A removed or changed signature breaks that: the app either fails to link
+(OriGo's web build treats it as an error) or crashes when the code runs.
 
 `design/api/design.klib.api` is that interface (the wasm klib, dumped by `klib dump-abi`). After changing a public
 declaration, run `scripts/abi.sh update` and commit the file; CI fails if it is out of date. The ABI workflow fails
