@@ -1,11 +1,14 @@
 package no.stunor.origo.ui.components.map
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -43,6 +46,40 @@ class GeoMapTest {
         val state = GeoMapState(bergen, 18.0)
         setContent { OriGoTheme(darkTheme = false) { GeoMap(state, Modifier.size(400.dp, 300.dp), maxZoom = 18.0) } }
         onNodeWithTag(GeoMapTags.ZOOM_IN).assertIsNotEnabled()
+    }
+
+    @Test
+    fun fitCentresInThePartNotCoveredByTheContentPadding() = runComposeUiTest {
+        val state = GeoMapState(bergen, 4.0)
+        val bounds = GeoBounds(north = 60.40, south = 60.38, west = 5.30, east = 5.34)
+        setContent {
+            OriGoTheme(darkTheme = false) {
+                // I en Box: vinduet ville ellers strukket kartet til sin egen størrelse.
+                Box { GeoMap(state, Modifier.size(400.dp, 300.dp), contentPadding = PaddingValues(end = 200.dp)) }
+            }
+        }
+        state.fit(bounds, padding = 0.dp)
+        waitForIdle()
+        val viewport = state.viewport!!
+        val (x, y) = viewport.toScreen(bounds.center)
+        // Midt i de 200 dp til venstre, og midt i høyden.
+        assertTrue(abs(x - viewport.width / 4) < 1.0, "x $x av ${viewport.width}")
+        assertTrue(abs(y - viewport.height / 2) < 1.0, "y $y av ${viewport.height}")
+        val (east, _) = viewport.toScreen(GeoPoint(bounds.center.lat, bounds.east))
+        assertTrue(east <= viewport.width / 2 + 1.0, "østkanten $east")
+    }
+
+    @Test
+    fun zoomButtonsMoveInsideTheContentPadding() = runComposeUiTest {
+        val state = GeoMapState(bergen, 10.0)
+        setContent {
+            OriGoTheme(darkTheme = false) {
+                // I en Box: vinduet ville ellers strukket kartet til sin egen størrelse.
+                Box { GeoMap(state, Modifier.size(400.dp, 300.dp), contentPadding = PaddingValues(end = 200.dp)) }
+            }
+        }
+        val button = onNodeWithTag(GeoMapTags.ZOOM_IN).getBoundsInRoot()
+        assertTrue(button.right <= 200.dp, "knappen slutter ved ${button.right}")
     }
 
     @Test

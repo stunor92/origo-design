@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -15,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -100,10 +103,13 @@ import no.stunor.origo.ui.theme.resultColor
 import no.stunor.origo.ui.theme.startColor
 import no.stunor.origo.ui.theme.weatherColor
 import no.stunor.origo.ui.web.WebContextPill
+import no.stunor.origo.ui.web.PlatformLogo
 import no.stunor.origo.ui.web.WebDestination
 import no.stunor.origo.ui.web.WebLanguages
 import no.stunor.origo.ui.web.WebLanding
 import no.stunor.origo.ui.web.WebLandingFeature
+import no.stunor.origo.ui.web.WebLandingLink
+import no.stunor.origo.ui.web.vector
 import no.stunor.origo.ui.web.WebPageHeader
 import no.stunor.origo.ui.web.WebTopBar
 
@@ -170,10 +176,22 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
         Box(Modifier.padding(16.dp)) { ExamplePill() }
     },
     ShowcaseExample("WebLanding", "Bred skjerm", width = 1180) {
-        Box(Modifier.height(820.dp)) { ExampleLanding() }
+        Box(Modifier.height(980.dp)) { ExampleLanding(signedIn = false) }
+    },
+    ShowcaseExample("WebLanding", "Bred skjerm, innlogget", width = 1180) {
+        Box(Modifier.height(640.dp)) { ExampleLanding(signedIn = true) }
+    },
+    ShowcaseExample("WebLanding", "Bred skjerm, kart bak", width = 1180) {
+        Box(Modifier.height(980.dp)) { ExampleLanding(signedIn = false, map = true) }
+    },
+    ShowcaseExample("WebLanding", "Bred skjerm, innlogget, kart bak", width = 1180) {
+        Box(Modifier.height(640.dp)) { ExampleLanding(signedIn = true, map = true) }
     },
     ShowcaseExample("WebLanding", "Smal skjerm", width = 390) {
-        Box(Modifier.height(1100.dp)) { ExampleLanding() }
+        Box(Modifier.height(1500.dp)) { ExampleLanding(signedIn = false) }
+    },
+    ShowcaseExample("WebLanding", "Smal skjerm, innlogget", width = 390) {
+        Box(Modifier.height(900.dp)) { ExampleLanding(signedIn = true) }
     },
     ShowcaseExample("WebPageHeader", width = 520) {
         WebPageHeader(
@@ -724,20 +742,82 @@ private fun ExamplePickerForm(open: Boolean) {
 @Composable
 internal expect fun ExamplePickerOverlay(anchor: Rect, people: List<Pair<String, String>>, modifier: Modifier)
 
-/** Landingssiden med eksempeltekst; bildet følger merkevaren som er valgt. */
+/**
+ * Forsiden med eksempeltekst, før og etter innlogging; bildet følger merkevaren som er valgt. Kortet holder
+ * innloggingen eller det som er brukerens eget, og lista under står der i begge.
+ */
 @Composable
-private fun ShowcaseScope.ExampleLanding() {
+private fun ShowcaseScope.ExampleLanding(signedIn: Boolean, map: Boolean = false) {
+    val loggedIn = toggle("Innlogget", signedIn)
+    val backdrop = toggle("Kart bak", map)
     WebLanding(
-        title = text("Tittel", "Arranger løp med OriGo"),
-        intro = text("Intro", "For klubbene som arrangerer løp og treninger."),
-        features = listOf(
-            WebLandingFeature(OrigoIcons.Event, "Løpet fra Eventor", "Klasser og startlister hentes fra Eventor."),
-            WebLandingFeature(OrigoIcons.Registration, "Påmelding på arenaen", "Etteranmeldte og leiebrikker."),
-            WebLandingFeature(OrigoIcons.ChipReader, "Brikkelesing i mål", "Resultatet står klart med en gang."),
-            WebLandingFeature(OrigoIcons.QuickTraining, "Lyntrening", "Ingen påmelding på forhånd."),
-        ),
-        signInTitle = text("Innlogging", "Logg inn med OriGo-kontoen din"),
-        signIn = { AppButton(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Logg inn") } },
+        title = text("Tittel", "Følg løpene dine"),
+        intro = text("Intro", "Startlister og resultater fra alle Eventor-systemene."),
+        features = if (toggle("Punkter", true)) {
+            listOf(
+                WebLandingFeature(OrigoIcons.Event, "Løpet fra Eventor", "Klasser og startlister hentes fra Eventor."),
+                WebLandingFeature(OrigoIcons.Results, "Resultatene live", "Rett fra brikkelesingen i mål."),
+            )
+        } else {
+            emptyList()
+        },
+        panelTitle = text("Kort", "Mine løp"),
+        panel = {
+            if (loggedIn) {
+                ExampleLandingRows(listOf("Nattcup E1" to "I dag", "Kretsløp" to "Lørdag", "KM sprint" to "12. jan."))
+            } else {
+                AppButton(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Logg inn") }
+            }
+        },
         testEnvironment = toggle("Testmiljø", false),
+        signedIn = loggedIn,
+        links = if (toggle("Lenker", true)) {
+            listOf(
+                WebLandingLink("App Store", {}, PlatformLogo.AppStore.vector),
+                WebLandingLink("Google Play", {}, PlatformLogo.GooglePlay.vector),
+            )
+        } else {
+            emptyList()
+        },
+        extra = if (backdrop) {
+            null
+        } else {
+            {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(text("Liste", "Alle løp i dag"), style = MaterialTheme.typography.titleLarge)
+                    ExampleLandingRows(listOf("Tiomilacupen #12" to "OK Eken", "Nattcup i samarbeid" to "Gamleby OK", "SAIK nattcup E1" to "Sävedalens AIK"))
+                }
+            }
+        },
+        backdrop = if (backdrop) ({ padding -> ExampleLandingMap(padding) }) else null,
     )
+}
+
+/** Kartet bak, som de offentlige kartene i OriGo Kart: løypa midt i det som ikke ligger under noe. */
+@Composable
+private fun ExampleLandingMap(contentPadding: PaddingValues) {
+    val state = remember { GeoMapState(ExampleCourse.first(), 14.0) }
+    LaunchedEffect(contentPadding) { state.fit(GeoBounds.of(ExampleCourse)!!, padding = 32.dp) }
+    GeoMap(
+        state = state,
+        markers = ExampleCourse.mapIndexed { i, point -> GeoMarker("post-$i", point) },
+        lines = listOf(GeoLine(ExampleCourse, MaterialTheme.colorScheme.primary)),
+        wheelZoom = false,
+        contentPadding = contentPadding,
+        modifier = Modifier.fillMaxSize(),
+    )
+}
+
+@Composable
+private fun ExampleLandingRows(rows: List<Pair<String, String>>) {
+    Column {
+        rows.forEachIndexed { index, (title, detail) ->
+            SectionedListItem(isFirst = index == 0, isLast = index == rows.lastIndex) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Text(title, style = MaterialTheme.typography.bodyLarge)
+                    Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
 }

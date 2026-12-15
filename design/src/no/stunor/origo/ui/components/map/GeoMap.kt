@@ -13,6 +13,7 @@ import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -56,6 +57,7 @@ import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.platform.testTag
@@ -164,6 +166,9 @@ object GeoMapTags {
  * selv tegner, som et o-kart alene. [drawLayer] tegner appens eget lag over [overlays] og under [lines] og
  * [markers], med [GeoViewport.toScreen] for å finne fram. [onHover] får punktet på skjermen der musa står
  * over kartet, og `null` når den går ut eller en knapp holdes nede, så appen kan vise hva som er der.
+ *
+ * [contentPadding] er det som ligger over kartet langs kantene, som et kort: knappene, målestokken og
+ * kildehenvisningen rykker inn forbi det, og [GeoMapState.fit] legger utsnittet midt i resten.
  */
 @Composable
 fun GeoMap(
@@ -184,7 +189,17 @@ fun GeoMap(
     showTiles: Boolean = true,
     drawLayer: (DrawScope.(GeoViewport) -> Unit)? = null,
     onHover: ((Offset?) -> Unit)? = null,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
 ) {
+    val layoutDirection = LocalLayoutDirection.current
+    state.insets = with(LocalDensity.current) {
+        Insets(
+            contentPadding.calculateLeftPadding(layoutDirection).toPx().toDouble(),
+            contentPadding.calculateTopPadding().toPx().toDouble(),
+            contentPadding.calculateRightPadding(layoutDirection).toPx().toDouble(),
+            contentPadding.calculateBottomPadding().toPx().toDouble(),
+        )
+    }
     state.minZoom = tiles.minZoom.toDouble()
     state.maxZoom = maxOf(maxZoom, state.minZoom)
     val colors = MaterialTheme.colorScheme
@@ -437,18 +452,43 @@ fun GeoMap(
                 canZoomIn = state.zoom < state.maxZoom - 0.001,
                 canZoomOut = state.zoom > state.lowestZoom + 0.001,
                 onZoom = { delta -> state.animateZoomBy(scope, delta, Offset(viewport.width.toFloat() / 2, viewport.height.toFloat() / 2), smooth) },
-                modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
+                modifier = Modifier.align(Alignment.TopEnd).padding(contentPadding).padding(8.dp),
             )
         }
         if (scaleBar) {
             ScaleBarView(
                 ScaleBar.fitting(viewport.metersPerPixel, with(density) { ScaleBarMaxWidth.toPx() }.toDouble()),
-                modifier = Modifier.align(Alignment.BottomStart).padding(8.dp),
+                modifier = Modifier.align(Alignment.BottomStart).padding(contentPadding).padding(8.dp),
             )
         }
-        if (showTiles) Attribution(tiles, Modifier.align(Alignment.BottomEnd))
+        if (showTiles) Attribution(tiles, Modifier.align(Alignment.BottomEnd).padding(contentPadding))
     }
 }
+
+/** Kartet fra 1.2, uten [contentPadding]. */
+@Deprecated("Har fått contentPadding.", level = DeprecationLevel.HIDDEN)
+@Composable
+fun GeoMap(
+    state: GeoMapState,
+    modifier: Modifier = Modifier,
+    overlays: List<GeoImageOverlay> = emptyList(),
+    lines: List<GeoLine> = emptyList(),
+    markers: List<GeoMarker> = emptyList(),
+    tiles: TileSource = TileSource.OpenStreetMap,
+    maxZoom: Double = 20.0,
+    wheelZoom: Boolean = true,
+    zoomButtons: Boolean = true,
+    scaleBar: Boolean = true,
+    onOverlayClick: (id: String) -> Unit = {},
+    onMarkerClick: (id: String) -> Unit = {},
+    onMapClick: ((GeoPoint) -> Unit)? = null,
+    showTiles: Boolean = true,
+    drawLayer: (DrawScope.(GeoViewport) -> Unit)? = null,
+    onHover: ((Offset?) -> Unit)? = null,
+) = GeoMap(
+    state, modifier, overlays, lines, markers, tiles, maxZoom, wheelZoom, zoomButtons, scaleBar,
+    onOverlayClick, onMarkerClick, onMapClick, showTiles, drawLayer, onHover, PaddingValues(0.dp),
+)
 
 /** Under denne farten (dp per sekund) stopper kartet der fingeren slipper. */
 private const val FlingMinVelocity = 300f
