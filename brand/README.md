@@ -72,7 +72,7 @@ Kontrast: `ink-muted` på `surface-100` er ~5:1, `origo-primary` og `drive-prima
 
 Skjermflatene bruker systemfonten (`sans`), presentasjoner bruker Calibri (`deck`), som følger med Office på både Mac og Windows og dermed ser lik ut hos alle mottakere.
 
-Logoen har sin egen skrift, **OriGo Grotesk**, tegnet her (`scripts/brand-logos.py`) og eid av OriGo, så det er ingen lisens å ta hensyn til. Den er bygd av strøk med fast tykkelse, som ikonene, med endene kuttet på skrå i 45° — samme vinkel som nålen — og O-en er kompassringen. Foreløpig har den bare tegnene produktnavnene trenger på bokmål, nynorsk, svensk og engelsk, og brukes bare i logoen. `BrandLogo` skriver produktnavnet med den (`design/composeResources/font/origo_grotesk.ttf`).
+Logoen har sin egen skrift, **OriGo Grotesk**, tegnet her (`scripts/brand-logos.py`) og eid av OriGo, så det er ingen lisens å ta hensyn til. Den er bygd av strøk med fast tykkelse, som ikonene, med endene kuttet på skrå i 45° — samme vinkel som nålen — og O-en er kompassringen. Den har de latinske bokstavene norsk, dansk, svensk, finsk, islandsk, færøysk, samisk og engelsk bruker (også med akutt, grav, cirkumfleks og trema), sifre med lik bredde og vanlig tegnsetting, men foreløpig ingen kerning. Den brukes bare i logoen. `BrandLogo` skriver produktnavnet med den (`design/composeResources/font/origo_grotesk.ttf`).
 
 Hold deg til skalaen i `tokens.json`. Titler i halvfet, brødtekst i vanlig vekt, bildetekst i `ink-muted`. Ingen understreking av titler, ingen fargede streker under overskrifter.
 
