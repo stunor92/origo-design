@@ -118,7 +118,7 @@ fun OriGoTheme(
     CompositionLocalProvider(LocalOriGoDarkTheme provides darkTheme, LocalOriBrand provides brand) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = Typography,
+            typography = origoTypography(),
         ) {
             // Apply background color and content color to entire composition
             // This ensures all text without explicit colors uses the correct theme-aware color
