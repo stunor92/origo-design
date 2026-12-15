@@ -65,7 +65,7 @@ BRANDS = [
     ("origo", "origo", "OriGo", "oransje"),
     ("organiser", "origo-organiser", "OriGo Arrangør", "mose"),
     ("maps", "origo-maps", "OriGo Kart", "rød"),
-    ("drive", "origo-drive", "OriGo Arkiv", "petrol"),
+    ("drive", "origo-drive", "OriGo Filer", "petrol"),
     ("course", "origo-course", "OriGo Løype", "løypelilla"),
 ]
 
@@ -287,7 +287,7 @@ COLOR_GROUPS = [
     ("OriGo", lambda n: n.startswith("origo-") or n == "surface-origo"),
     ("Arrangør", lambda n: n.startswith("organiser-") or n == "surface-organiser"),
     ("Kart", lambda n: n.startswith("maps-") or n == "surface-maps"),
-    ("Arkiv", lambda n: n.startswith("drive-") or n == "surface-drive"),
+    ("Filer", lambda n: n.startswith("drive-") or n == "surface-drive"),
     ("Løype", lambda n: n.startswith("course-") or n == "surface-course"),
     ("Status", lambda n: n.startswith(("success", "error", "alert"))),
     ("Kart og løype", lambda n: n in {"result-blue", "start-red", "entry-green"}),
@@ -752,7 +752,7 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
          + photo("kart.jpg", "Et oppdiktet orienteringskart under arbeid", "OriGo Kart")
          + photo("loype.jpg", "Et oppdiktet orienteringskart med en løype", "OriGo Løype")
          + photo("arrangor.jpg", "En arena ved skogkanten med telt og målbue", "OriGo Arrangør")
-         + photo("arkiv.jpg", "En arkivhylle med permer, kartruller og et ark", "OriGo Arkiv")),
+         + photo("arkiv.jpg", "En arkivhylle med permer, kartruller og et ark", "OriGo Filer")),
         ("profil/illustrasjoner/", "Illustrasjoner", readme("Illustrasjoner") + equipment_section()
          + '<p class="see-also">Se også <a href="komponenter/Illustration/"><code>Illustration</code></a> og '
            '<a href="komponenter/EquipmentIllustration/"><code>EquipmentIllustration</code></a>, live.</p>'),
@@ -780,7 +780,7 @@ def build(out: Path, examples_dir: Path | None = None, playground_dir: Path | No
         '<section class="hero"><div class="hero-text">'
         '<p class="eyebrow">Designsystemet til OriGo</p>'
         '<h1>Kompass</h1>'
-        '<p>OriGo og verktøyene Arrangør, Kart, Arkiv og Løype: én profil. Farger, typografi, ikoner og komponenter, rett fra kildene i repoet, '
+        '<p>OriGo og verktøyene Arrangør, Kart, Filer og Løype: én profil. Farger, typografi, ikoner og komponenter, rett fra kildene i repoet, '
         'og en lekeplass der du prøver komponentene live.</p>'
         '<div class="hero-actions"><a class="primary" href="kom-i-gang/">Kom i gang</a>'
         '<a class="ghost on-dark" href="lekeplass/">Åpne lekeplassen</a></div>'

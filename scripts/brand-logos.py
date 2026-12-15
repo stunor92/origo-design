@@ -3,7 +3,7 @@
 Tegner logoene og skriften OriGo Grotesk fra én kilde.
 
 Ordmerket er «ORIGO» i store bokstaver: O-ene og G-en er sirkler med samme mål som kompassmerket, og den
-første O-en er merket, med nålen inni. Produktnavnet («Arrangør», «Kart», «Arkiv», «Løype» …) står etter i
+første O-en er merket, med nålen inni. Produktnavnet («Arrangør», «Kart», «Filer», «Løype» …) står etter i
 OriGo Grotesk. Endene er kuttet på skrå i 45°, samme vinkel som nålen. Alt er bygd av strøk med fast
 tykkelse, slik ikonene er.
 
@@ -44,7 +44,7 @@ BRANDS = [
     ("origo", "#C55C14", None),
     ("origo-organiser", "#5E7F1B", {"nb": "Arrangør", "nn": "Arrangør", "sv": "Arrangör", "en": "Organiser"}),
     ("origo-maps", "#CC0000", {"nb": "Kart", "nn": "Kart", "sv": "Karta", "en": "Maps"}),
-    ("origo-drive", "#048DA4", {"nb": "Arkiv", "nn": "Arkiv", "sv": "Arkiv", "en": "Drive"}),
+    ("origo-drive", "#048DA4", {"nb": "Filer", "nn": "Filer", "sv": "Filer", "en": "Drive"}),
     ("origo-course", "#A0259F", {"nb": "Løype", "nn": "Løype", "sv": "Bana", "en": "Course"}),
 ]
 INK_LIGHT, INK_DARK, DARK_BG = "#111111", "#FFFFFF", "#151515"
@@ -219,6 +219,7 @@ def grotesk(w=GROTESK_W):
     g["G"] = (unary_union([s(arc(380, C / 2, 271, C / 2 - w / 2, 44, 350), cut0=True),
                            s([(420, 320), (651 + w / 2, 320)]), s([(651, 320), (651, 120)])]), 730)
     g["K"] = (unary_union([s([(L, 0), (L, C)]), clipy(arm_leg((600, C + 60), (140, 230), (300, 380), (640, -60), w, L), 0, C)]), 650)
+    g["F"] = (unary_union([s([(L, 0), (L, C)]), s([(L, C - w / 2), (520, C - w / 2)]), s([(L, 394), (470, 394)])]), 550)
     g["L"] = (unary_union([s([(L, 0), (L, C)]), s([(L, w / 2), (530, w / 2)])]), 560)
     g["M"] = (unary_union([s([(L, 0), (L, C)]), s([(731, 0), (731, C)]),
                            clipy(sharp([(L, C), (420, 210), (731, C)], w), 0, C)]), 840)
@@ -271,8 +272,7 @@ def more_glyphs(g, w):
 
     # Store bokstaver
     stem = s([(L, 0), (L, C)])
-    g["E"] = (unary_union([stem, s([(L, T), (520, T)]), s([(L, 380), (470, 380)]), s([(L, B), (530, B)])]), 590)
-    g["F"] = (unary_union([stem, s([(L, T), (520, T)]), s([(L, 360), (470, 360)])]), 560)
+    g["E"] = (unary_union([stem, s([(L, T), (520, T)]), s([(L, 394), (470, 394)]), s([(L, B), (530, B)])]), 590)
     g["H"] = (unary_union([stem, s([(621, 0), (621, C)]), s([(L, 370), (621, 370)])]), 720)
     g["I"] = (stem, 218)
     g["J"] = (s(path([(430, C), (430, 250)], arc(250, 250, 180, 196, 0, -165)), cut1=True), 540)
@@ -429,7 +429,7 @@ def more_glyphs(g, w):
 
 # Tegnene skriften har, og navnene på formene deres.
 CHARS = {**{c: c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"},
-         " ": "space", " ": "space",
+         " ": "space", "\u00A0": "space",
          "æ": "ae", "ø": "oslash", "å": "aring", "ä": "adieresis", "ö": "odieresis",
          "Æ": "AE", "Ø": "Oslash", "Å": "Aring", "Ä": "Adieresis", "Ö": "Odieresis",
          "ü": "udieresis", "Ü": "Udieresis", "ë": "edieresis", "Ë": "Edieresis", "ï": "idieresis", "Ï": "Idieresis",
@@ -441,7 +441,7 @@ CHARS = {**{c: c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
          **{ch: base + "circumflex" for ch, base in zip("âêîôûÂÊÎÔÛ", "aeiouAEIOU")},
          **dict(zip("0123456789", ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"])),
          ".": "period", ",": "comma", ":": "colon", ";": "semicolon", "!": "exclam", "?": "question",
-         "-": "hyphen", "‐": "hyphen", "‑": "hyphen", "–": "endash", "—": "emdash", "_": "underscore",
+         "-": "hyphen", "\u2010": "hyphen", "\u2011": "hyphen", "–": "endash", "—": "emdash", "_": "underscore",
          "'": "quotesingle", '"': "quotedbl", "’": "quoteright", "‘": "quoteleft", "”": "quotedblright",
          "“": "quotedblleft", "‚": "quotesinglbase", "„": "quotedblbase", "«": "guillemotleft",
          "»": "guillemotright", "‹": "guilsinglleft", "›": "guilsinglright", "(": "parenleft", ")": "parenright",
