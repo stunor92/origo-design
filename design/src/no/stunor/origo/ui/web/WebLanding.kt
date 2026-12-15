@@ -72,7 +72,7 @@ data class WebLandingFeature(val icon: ImageVector, val title: String, val text:
 
 /**
  * Hovedbildet til en merkevare, det samme som i `brand/bilder/`: skogen for OriGo, arenaen for Arrangør,
- * kartet under arbeid for Kart, kartet med løype for Løype og arkivhylla for Arkiv.
+ * kartet under arbeid for Kart, kartet med løype for Løype og arkivhylla for Filer.
  */
 fun brandPhoto(brand: OriBrand): DrawableResource = when (brand) {
     OriBrand.OriGo -> Res.drawable.brand_photo_origo

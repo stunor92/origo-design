@@ -8,7 +8,7 @@
 
 `arrangor.jpg` — arenaen på løpsdagen, 1600 × 678. Hovedbildet i OriGo Arrangør: en glenne ved skogkanten med telt og målbue i mose, merkefargen til Arrangør, postflagg i målfållen, en løper på vei inn i mål og tidtakingen under teltet foran. Tegnes av `scripts/draw-scenes.py`.
 
-`arkiv.jpg` — klubbens arkivhylle, 1600 × 678. Hovedbildet i OriGo Arkiv: permer i petrol, merkefargen til Arkiv, og grått, en arkiveske, kartruller og brettede kart, og et ark som er tatt ut av en åpen perm. Etikettene og arket har grå streker, så bildet har ingenting som må oversettes. Tegnes av det samme skriptet.
+`arkiv.jpg` — klubbens arkivhylle, 1600 × 678. Hovedbildet i OriGo Filer: permer i petrol, merkefargen til Filer, og grått, en arkiveske, kartruller og brettede kart, og et ark som er tatt ut av en åpen perm. Etikettene og arket har grå streker, så bildet har ingenting som må oversettes. Tegnes av det samme skriptet.
 
 Bruk: forsider og seksjonsskiller. Bildene er brede og panoramaformet, så de tåler beskjæring i høyden, men ikke i bredden — posten i skogsbildet, løypa, pennen, arenaen og hylla står til høyre og er motivets tyngdepunkt, og venstre side er fri for tekst.
 

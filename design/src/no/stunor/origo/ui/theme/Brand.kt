@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.lerp
  * Merkevarene i profilen: OriGo, deltakerappen alle løpere begynner i, og verktøyene for klubber og
  * arrangører, som heter «OriGo» og et produktnavn. De deler kompassmerket, ordmerket «ORIGO», typografien og
  * oppsettet, og det eneste som skifter er aksentfargen: oransje for OriGo, mose for Arrangør, rød for Kart,
- * petrol for Arkiv og løypelilla for Løype.
+ * petrol for Filer og løypelilla for Løype.
  * Fargene er de samme som i `brand/tokens.json`.
  *
  * [displayName] er navnet på bokmål. Navnet på brukerens språk gir [brandName].
@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.lerp
 enum class OriBrand(val displayName: String) {
     OriGo("OriGo"),
     Maps("OriGo Kart"),
-    Drive("OriGo Arkiv"),
+    Drive("OriGo Filer"),
     Course("OriGo Løype"),
     Organiser("OriGo Arrangør"),
 }
