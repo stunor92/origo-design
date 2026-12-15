@@ -52,7 +52,7 @@ keep them.
   The pieces apps share are the `FormSection`/`FormRow` family and `SectionedListItem`, `FilterCard`,
   `ActionBanner`/`ErrorActionBanner`/`EmptyListMessage`, `AccentCard` (the one coloured card: colour, stripe
   or filled, icons and pictures, subtitle and `AccentCardAction`s are parameters), `OptionSelector`,
-  `ExpandableFab`, `ListDetailLayout`, `BrandScope` (an entry to another tool in that tool's colours), `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`, which draws the test environment strip on the web, and `WebLanding`, a tool's landing page with its main image), `EnvironmentBanner`,
+  `ExpandableFab`, `ListDetailLayout`, `BrandScope` (an entry to another tool in that tool's colours), `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`, which draws the test environment strip on the web, and `WebLanding`, a tool's front page with its main image, the same before and after signing in: the card beside it holds the sign-in or the user's own things, and the store links in the image carry a `PlatformLogo`), `EnvironmentBanner`,
   `GeoMap` in `components/map/` (the map on the web and desktop: OpenStreetMap tiles, o-map images, lines and post
   symbols; Android and iOS keep their platform maps) and the breakpoints
   `TwoPaneMinWidth` (600 dp) and `SideBySideFiltersMinWidth` (900 dp). Do not hand-roll a segmented button row or

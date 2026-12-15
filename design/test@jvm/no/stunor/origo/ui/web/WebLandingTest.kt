@@ -20,11 +20,11 @@ import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.OriGoTheme
 
-/** Landingssiden: bildet, punktene og innloggingen, på bred og smal skjerm. Tag-påstander, aldri tekst. */
+/** Forsiden: bildet, punktene og kortet, før og etter innlogging, på bred og smal skjerm. Tag-påstander, aldri tekst. */
 @OptIn(ExperimentalTestApi::class)
 class WebLandingTest {
 
-    private fun ComposeUiTest.show(width: Dp, testEnvironment: Boolean = false) = setContent {
+    private fun ComposeUiTest.show(width: Dp, testEnvironment: Boolean = false, signedIn: Boolean = false) = setContent {
         OriGoTheme(darkTheme = false, brand = OriBrand.Maps) {
             // requiredWidth: testvinduet (1024 px) ville ellers strukket en vanlig width. Høyden er vinduets.
             Box(Modifier.requiredWidth(width)) {
@@ -36,9 +36,11 @@ class WebLandingTest {
                         WebLandingFeature(OrigoIcons.Lock, "Sjekk ut og inn", "Ingen tegner over hverandre."),
                         WebLandingFeature(OrigoIcons.Shield, "Daglig backup", "En kopi hos en annen leverandør."),
                     ),
-                    signInTitle = "Logg inn",
-                    signIn = { Text("Innlogging") },
+                    panelTitle = "Logg inn",
+                    panel = { Text("Innlogging") },
                     testEnvironment = testEnvironment,
+                    signedIn = signedIn,
+                    links = listOf(WebLandingLink("App Store", {})),
                 )
             }
         }
@@ -59,6 +61,41 @@ class WebLandingTest {
         onNodeWithTag(WEB_LANDING_HERO_TAG).assertIsDisplayed()
         onNodeWithTag(WEB_LANDING_LOGO_TAG).assertDoesNotExist()
         onNodeWithTag(WEB_LANDING_SIGN_IN_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun foerInnloggingViserIntroenOgPunktene() = runComposeUiTest {
+        show(width = 1000.dp)
+        onNodeWithTag(WEB_LANDING_INTRO_TAG).assertIsDisplayed()
+        onNodeWithTag(WEB_LANDING_LINK_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun innloggetErBildetLavtUtenIntroOgPunkter() = runComposeUiTest {
+        show(width = 1000.dp, signedIn = true)
+        onNodeWithTag(WEB_LANDING_HERO_TAG).assertIsDisplayed()
+        onNodeWithTag(WEB_LANDING_LOGO_TAG).assertIsDisplayed()
+        onNodeWithTag(WEB_LANDING_INTRO_TAG).assertDoesNotExist()
+        onAllNodesWithTag(WEB_LANDING_FEATURE_TAG).assertCountEquals(0)
+        onNodeWithTag(WEB_LANDING_LINK_TAG).assertIsDisplayed()
+        onNodeWithTag(WEB_LANDING_SIGN_IN_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun allePlattformmerkeneKanTegnes() = runComposeUiTest {
+        setContent {
+            OriGoTheme(darkTheme = false) {
+                WebLanding(
+                    title = "Tittel",
+                    intro = "Intro",
+                    features = emptyList(),
+                    panelTitle = "Kort",
+                    panel = {},
+                    links = PlatformLogo.entries.map { WebLandingLink(it.name, {}, it.vector) },
+                )
+            }
+        }
+        onAllNodesWithTag(WEB_LANDING_LINK_TAG).assertCountEquals(PlatformLogo.entries.size)
     }
 
     @Test
