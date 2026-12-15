@@ -74,7 +74,15 @@ class BrandTest {
     @Test
     fun theLogoFontHasEveryLetterOfTheProductNames() {
         // Samme navn som brand_product_* i strings.xml på de fire språkene.
-        val names = listOf("Arrangør", "Arrangör", "Organiser", "Kart", "Karta", "Maps", "Arkiv", "Drive", "Løype", "Bana", "Course")
+        val names = listOf("Arrangør", "Arrangör", "Organiser", "Kart", "Karta", "Maps", "Filer", "Drive", "Løype", "Bana", "Course")
         names.flatMap { it.toList() }.forEach { assertTrue(it in BrandLogoShapes.FONT_CHARACTERS, "OriGo Grotesk mangler «$it»") }
+    }
+
+    @Test
+    fun theLogoFontHasTheNordicAlphabetsDigitsAndPunctuation() {
+        val letters = ('A'..'Z').joinToString("") + ('a'..'z').joinToString("") +
+            "ÆØÅÄÖæøåäöÁÉÍÓÚÝáéíóúýÐðÞþČčĐđŊŋŠšŦŧŽž"
+        val digitsAndPunctuation = "0123456789.,:;!?-–—'’‘\"”“«»()/&+%@…"
+        (letters + digitsAndPunctuation).forEach { assertTrue(it in BrandLogoShapes.FONT_CHARACTERS, "OriGo Grotesk mangler «$it»") }
     }
 }

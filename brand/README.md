@@ -5,10 +5,10 @@
 - **OriGo** er deltakerappen — påmelding, løpsinformasjon og resultater.
 - **OriGo Arrangør** er arrangørens verktøy: løpet, påmeldingene, startlistene og tidtakingen.
 - **OriGo Kart** er alt av karttjenester: synfaring, karttegning, trykk og kartarkivet.
-- **OriGo Arkiv** er klubbenes dokumentarkiv: møtereferater, innbydelser og løypefiler, med tilgang styrt fra OriGo.
-- **OriGo Løype** er løypeleggingen: poster, løyper og løypetrykk, lagret som dokumenter i løpets mappe i Arkiv.
+- **OriGo Filer** er klubbenes filer: møtereferater, innbydelser og løypefiler, med tilgang styrt fra OriGo.
+- **OriGo Løype** er løypeleggingen: poster, løyper og løypetrykk, lagret som dokumenter i løpets mappe i Filer.
 
-De deler kompassmerket, ordmerket «ORIGO», typografien og hele oppsettet — det eneste som skifter er aksentfargen: **oransje for OriGo, mose for Arrangør, rød for Kart, petrol for Arkiv og løypelilla for Løype**. OriGo snakker til mange på én gang, Arrangør til dem som setter opp et løp, Kart til den som bestiller, eier eller leter etter et kart, Arkiv til de som skal få jobben gjort, og Løype til løypeleggeren.
+De deler kompassmerket, ordmerket «ORIGO», typografien og hele oppsettet — det eneste som skifter er aksentfargen: **oransje for OriGo, mose for Arrangør, rød for Kart, petrol for Filer og løypelilla for Løype**. OriGo snakker til mange på én gang, Arrangør til dem som setter opp et løp, Kart til den som bestiller, eier eller leter etter et kart, Filer til de som skal få jobben gjort, og Løype til løypeleggeren.
 
 I koden er merkevarene `OriBrand.OriGo`, `Organiser`, `Maps`, `Drive` og `Course`, og filene i [`logoer/`](logoer/) heter `origo`, `origo-organiser`, `origo-maps`, `origo-drive` og `origo-course`.
 
@@ -50,7 +50,7 @@ Gradle, versjonene og hvordan siden bygges står i [README-en i repoet](../READM
 ## Prinsipper
 
 - **Skogen er bakgrunnen, ikke mønsteret.** Foto får bære flatene — forsider, seksjonsskiller, hero. Resten av systemet er hvitt, svart og én farge. For Kart er kartutsnittet et like gyldig bakgrunnsmotiv som skogen.
-- **Én farge om gangen.** En flate bruker OriGo-oransje, Arrangør-mose, Kart-rødt, Arkiv-petrol *eller* Løype-lilla. Aldri to i samme visning, med mindre poenget er å vise at de hører sammen.
+- **Én farge om gangen.** En flate bruker OriGo-oransje, Arrangør-mose, Kart-rødt, Filer-petrol *eller* Løype-lilla. Aldri to i samme visning, med mindre poenget er å vise at de hører sammen.
 - **En inngang til et annet verktøy bærer det verktøyets farge og logo.** Knappen i OriGo som åpner løpet i OriGo Arrangør er mosegrønn med Arrangørs merke, selv om resten av siden er oransje, så brukeren ser hvor den fører. I koden: `BrandScope(OriBrand.Organiser) { … }` rundt inngangen. Bare inngangen; resten av visningen har appens egen farge.
 - **Aksent, ikke flatedekning.** Merkefargen står i tall, titler, aktive tilstander og små flater. Store fargefelt er unntaket.
 - **Svart bærer merket.** Kompass-O-en og «ORIGO» er svarte på lys bunn og hvite på mørk bunn. Nålen i merket beholder merkefargen overalt, også når logoen ellers er i én farge.
@@ -72,7 +72,7 @@ Kontrast: `ink-muted` på `surface-100` er ~5:1, `origo-primary` og `drive-prima
 
 Skjermflatene bruker systemfonten (`sans`), presentasjoner bruker Calibri (`deck`), som følger med Office på både Mac og Windows og dermed ser lik ut hos alle mottakere.
 
-Logoen har sin egen skrift, **OriGo Grotesk**, tegnet her (`scripts/brand-logos.py`) og eid av OriGo, så det er ingen lisens å ta hensyn til. Den er bygd av strøk med fast tykkelse, som ikonene, med endene kuttet på skrå i 45° — samme vinkel som nålen — og O-en er kompassringen. Foreløpig har den bare tegnene produktnavnene trenger på bokmål, nynorsk, svensk og engelsk, og brukes bare i logoen. `BrandLogo` skriver produktnavnet med den (`design/composeResources/font/origo_grotesk.ttf`).
+Logoen har sin egen skrift, **OriGo Grotesk**, tegnet her (`scripts/brand-logos.py`) og eid av OriGo, så det er ingen lisens å ta hensyn til. Den er bygd av strøk med fast tykkelse, som ikonene, med endene kuttet på skrå i 45° — samme vinkel som nålen — og O-en er kompassringen. Den har de latinske bokstavene norsk, dansk, svensk, finsk, islandsk, færøysk, samisk og engelsk bruker (også med akutt, grav, cirkumfleks og trema), sifre med lik bredde og vanlig tegnsetting, men foreløpig ingen kerning. Den brukes bare i logoen. `BrandLogo` skriver produktnavnet med den (`design/composeResources/font/origo_grotesk.ttf`).
 
 Hold deg til skalaen i `tokens.json`. Titler i halvfet, brødtekst i vanlig vekt, bildetekst i `ink-muted`. Ingen understreking av titler, ingen fargede streker under overskrifter.
 
@@ -115,7 +115,7 @@ En ny tegning lages her, i samme stil: flate former i fargene fra temaet, runde 
 
 ## Foto
 
-Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er hovedbildet i OriGo: høstskog med en orienteringspost. Kart har kartet under arbeid ([`bilder/kart.jpg`](bilder/kart.jpg)): et oppdiktet orienteringskart der høyre del ennå bare er grunnlaget, med en høydekurve halvveis tegnet. Løype har det samme kartet med en løype i løypelilla ([`bilder/loype.jpg`](bilder/loype.jpg)). Arrangør har arenaen på løpsdagen ([`bilder/arrangor.jpg`](bilder/arrangor.jpg)): telt og målbue i mose i en glenne ved skogkanten. Arkiv har klubbens arkivhylle ([`bilder/arkiv.jpg`](bilder/arkiv.jpg)): permer i petrol og grått, kartruller og et ark som er tatt ut. Alle brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
+Skogsbildet ([`bilder/skog.jpg`](bilder/skog.jpg)) er hovedbildet i OriGo: høstskog med en orienteringspost. Kart har kartet under arbeid ([`bilder/kart.jpg`](bilder/kart.jpg)): et oppdiktet orienteringskart der høyre del ennå bare er grunnlaget, med en høydekurve halvveis tegnet. Løype har det samme kartet med en løype i løypelilla ([`bilder/loype.jpg`](bilder/loype.jpg)). Arrangør har arenaen på løpsdagen ([`bilder/arrangor.jpg`](bilder/arrangor.jpg)): telt og målbue i mose i en glenne ved skogkanten. Filer har klubbens arkivhylle ([`bilder/arkiv.jpg`](bilder/arkiv.jpg)): permer i petrol og grått, kartruller og et ark som er tatt ut. Alle brukes på forsider og seksjonsskiller, alltid med en mørk gradient over den halvdelen som skal bære tekst. Egne bilder skal ha samme karakter — dagslys, skog eller terreng, mennesker i bevegelse, ingen oppstilte gruppebilder.
 
 ## Oppsett
 

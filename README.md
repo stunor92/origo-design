@@ -1,6 +1,6 @@
 # origo-design
 
-The design system shared by **OriGo** and its tools **OriGo Arrangør**, **Kart**, **Arkiv** and **Løype**: one profile,
+The design system shared by **OriGo** and its tools **OriGo Arrangør**, **Kart**, **Filer** and **Løype**: one profile,
 five accent colours.
 
 - [`design/`](design/) is a Compose Multiplatform library (Android, iOS, web/wasm, desktop JVM) published as
