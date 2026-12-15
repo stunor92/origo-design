@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.3.0](https://github.com/stunor92/origo-design/compare/1.2.0...1.3.0) (2026-12-15)
+
+
+### Features
+
+* **brand:** complete OriGo Grotesk with the Nordic alphabets, digits and punctuation ([#78](https://github.com/stunor92/origo-design/issues/78)) ([7883a96](https://github.com/stunor92/origo-design/commit/7883a96550d8b76b1d7fc6f956e5c950e751a04e))
+* **brand:** rename OriGo Arkiv to OriGo Filer ([#76](https://github.com/stunor92/origo-design/issues/76)) ([9960dc8](https://github.com/stunor92/origo-design/commit/9960dc81b1c2cce4531566bb9b36c27d59e86c25))
+* **theme:** set the titles in OriGo Grotesk ([#79](https://github.com/stunor92/origo-design/issues/79)) ([3ee51c2](https://github.com/stunor92/origo-design/commit/3ee51c297fe38cb32e734fd7a86760d3559ec045))
+* **web:** use WebLanding as the front page before and after signing in ([#80](https://github.com/stunor92/origo-design/issues/80)) ([beb05a7](https://github.com/stunor92/origo-design/commit/beb05a7ad533f1add2e384982c62ce0290c6982d))
+
+
+### Bug Fixes
+
+* **brand:** give OriGo Grotesk the full and PostScript names iOS requires ([#75](https://github.com/stunor92/origo-design/issues/75)) ([92c9a3c](https://github.com/stunor92/origo-design/commit/92c9a3ca2c3f9171852f4be5093b67727bf0555d))
+
 ## [1.2.0](https://github.com/stunor92/origo-design/compare/1.1.0...1.2.0) (2026-12-14)
 
 
