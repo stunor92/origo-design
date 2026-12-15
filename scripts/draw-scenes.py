@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Tegner hovedbildene til OriGo Arrangør og OriGo Arkiv: to flate scener i stil med tegningene.
+"""Tegner hovedbildene til OriGo Arrangør og OriGo Filer: to flate scener i stil med tegningene.
 
     arrangor.jpg  OriGo Arrangør: arenaen på løpsdagen, i en glenne ved skogkanten. Teltene og
                   målbuen er i mose (organiser-brand), med postflagg i målfållen, tidtakingen og
                   funksjonærer i vester.
-    arkiv.jpg     OriGo Arkiv: klubbens arkivhylle, med permer i petrol (drive-brand) og grått,
+    arkiv.jpg     OriGo Filer: klubbens arkivhylle, med permer i petrol (drive-brand) og grått,
                   arkivesker, kartruller og en åpen perm med et ark.
 
 Flate former og runde kanter, ingen tekst: etikettene og arkene har grå streker. Motivet står til

@@ -3,7 +3,7 @@
 Tegner logoene og skriften OriGo Grotesk fra én kilde.
 
 Ordmerket er «ORIGO» i store bokstaver: O-ene og G-en er sirkler med samme mål som kompassmerket, og den
-første O-en er merket, med nålen inni. Produktnavnet («Arrangør», «Kart», «Arkiv», «Løype» …) står etter i
+første O-en er merket, med nålen inni. Produktnavnet («Arrangør», «Kart», «Filer», «Løype» …) står etter i
 OriGo Grotesk. Endene er kuttet på skrå i 45°, samme vinkel som nålen. Alt er bygd av strøk med fast
 tykkelse, slik ikonene er.
 
@@ -44,7 +44,7 @@ BRANDS = [
     ("origo", "#C55C14", None),
     ("origo-organiser", "#5E7F1B", {"nb": "Arrangør", "nn": "Arrangør", "sv": "Arrangör", "en": "Organiser"}),
     ("origo-maps", "#CC0000", {"nb": "Kart", "nn": "Kart", "sv": "Karta", "en": "Maps"}),
-    ("origo-drive", "#048DA4", {"nb": "Arkiv", "nn": "Arkiv", "sv": "Arkiv", "en": "Drive"}),
+    ("origo-drive", "#048DA4", {"nb": "Filer", "nn": "Filer", "sv": "Filer", "en": "Drive"}),
     ("origo-course", "#A0259F", {"nb": "Løype", "nn": "Løype", "sv": "Bana", "en": "Course"}),
 ]
 INK_LIGHT, INK_DARK, DARK_BG = "#111111", "#FFFFFF", "#151515"
@@ -195,13 +195,14 @@ def grotesk(w=GROTESK_W):
                            s([(420, 320), (651 + w / 2, 320)]), s([(651, 320), (651, 120)])]), 730)
     g["K"] = (unary_union([s([(L, 0), (L, C)]),
                            clipy(unary_union([s([(600, C + 60), (140, 230)]), s([(300, 380), (640, -60)])]), 0, C)]), 650)
+    g["F"] = (unary_union([s([(L, 0), (L, C)]), s([(L, C - w / 2), (520, C - w / 2)]), s([(L, 394), (470, 394)])]), 550)
     g["L"] = (unary_union([s([(L, 0), (L, C)]), s([(L, w / 2), (530, w / 2)])]), 560)
     g["M"] = (unary_union([s([(L, 0), (L, C)]), s([(731, 0), (731, C)]),
                            clipy(unary_union([s([(L, C), (420, 160)]), s([(731, C), (420, 160)])]), 0, C)]), 840)
     return g
 
 
-CMAP = {**{ord(c): c for c in "abcdegiklmnoprstuvyABCDGKLMO"},
+CMAP = {**{ord(c): c for c in "abcdegiklmnoprstuvyABCDFGKLMO"},
         0x20: "space", 0xF8: "oslash", 0xE4: "adieresis", 0xF6: "odieresis", 0xE5: "aring"}
 
 
