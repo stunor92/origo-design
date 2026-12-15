@@ -15,7 +15,7 @@ version, so every change here is a change to their look. Read this file before c
   scenes (300 × 160, one five-second loop) drawn in code with `IllustrationScope`; `EquipmentScene` +
   `EquipmentIllustration` are the equipment drawings. `ControlSymbol`/`drawControlSymbol` in `components/` draw an
   orienteering post the same way everywhere.
-- `design/composeResources`: the components' own strings, the logo font OriGo Grotesk (`font/`, generated) and the
+- `design/composeResources`: the components' own strings, the logo font OriGo Grotesk (`font/`, generated; `OriGoTheme` also sets the titles in it: `titleLarge`, `headline*` and `display*`) and the
   equipment drawings (`equipment_*.xml`, one light and one `_dark`, generated). `drawable/brand_photo_*.jpg` are copies of the
   main images in `brand/bilder/`, which `WebLanding` shows; `WebLandingTest` checks that they match.
 - `scripts/equipment-illustrations.py`: the one source of the equipment drawings. It writes the app drawables
