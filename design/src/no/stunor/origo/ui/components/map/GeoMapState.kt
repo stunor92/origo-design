@@ -44,6 +44,12 @@ class GeoMapState(center: GeoPoint, zoom: Double) {
     internal var maxZoom = 20.0
 
     private var pendingFit: Pair<GeoBounds, Dp>? = null
+
+    /**
+     * Det som ligger over kartet langs kantene (venstre, topp, høyre, bunn, i piksler), fra
+     * `GeoMap(contentPadding)`: [fit] legger utsnittet i resten.
+     */
+    internal var insets = Insets.Zero
     private var animation: Job? = null
     private var zoomTarget: Double? = null
     private var zoomAnchor = Offset.Zero
@@ -53,7 +59,10 @@ class GeoMapState(center: GeoPoint, zoom: Double) {
         get() = size.takeIf { it.width > 0 && it.height > 0 }
             ?.let { GeoViewport(center, zoom, it.width.toDouble(), it.height.toDouble(), tileSize) }
 
-    /** Viser hele [bounds] med [padding] fri rundt. Venter til kartet har fått en størrelse. */
+    /**
+     * Viser hele [bounds] med [padding] fri rundt, i den delen av kartet som ikke ligger under noe (se
+     * `contentPadding` i `GeoMap`). Venter til kartet har fått en størrelse.
+     */
     fun fit(bounds: GeoBounds, padding: Dp = 24.dp) {
         stopAnimation()
         pendingFit = bounds to padding
@@ -78,14 +87,18 @@ class GeoMapState(center: GeoPoint, zoom: Double) {
         val (bounds, padding) = pendingFit ?: return
         if (size.width <= 0 || size.height <= 0) return
         pendingFit = null
+        val width = size.width.toDouble()
+        val height = size.height.toDouble()
+        val (left, top, right, bottom) = insets
         val fitted = WebMercator.zoomToFit(
             bounds,
-            size.width.toDouble(),
-            size.height.toDouble(),
+            (width - left - right).coerceAtLeast(1.0),
+            (height - top - bottom).coerceAtLeast(1.0),
             padding = padding.value * density.toDouble(),
             tileSize = tileSize,
         )
-        set(GeoViewport(bounds.center, fitted, size.width.toDouble(), size.height.toDouble(), tileSize))
+        // Midt i den frie delen: flyttet med halve forskjellen mellom kantene.
+        set(GeoViewport(bounds.center, fitted, width, height, tileSize).panBy((left - right) / 2, (top - bottom) / 2))
     }
 
     /** Det minste nivået: verden fyller minst høyden av vinduet, så det blir ingen tomme felt over og under. */
@@ -175,3 +188,10 @@ class GeoMapState(center: GeoPoint, zoom: Double) {
 @Composable
 fun rememberGeoMapState(center: GeoPoint = GeoPoint(64.5, 12.0), zoom: Double = 4.0): GeoMapState =
     remember { GeoMapState(center, zoom) }
+
+/** Kantene [GeoMapState.fit] holder fri, i piksler. */
+internal data class Insets(val left: Double, val top: Double, val right: Double, val bottom: Double) {
+    companion object {
+        val Zero = Insets(0.0, 0.0, 0.0, 0.0)
+    }
+}

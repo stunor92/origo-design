@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -15,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -177,6 +180,12 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     },
     ShowcaseExample("WebLanding", "Bred skjerm, innlogget", width = 1180) {
         Box(Modifier.height(640.dp)) { ExampleLanding(signedIn = true) }
+    },
+    ShowcaseExample("WebLanding", "Bred skjerm, kart bak", width = 1180) {
+        Box(Modifier.height(980.dp)) { ExampleLanding(signedIn = false, map = true) }
+    },
+    ShowcaseExample("WebLanding", "Bred skjerm, innlogget, kart bak", width = 1180) {
+        Box(Modifier.height(640.dp)) { ExampleLanding(signedIn = true, map = true) }
     },
     ShowcaseExample("WebLanding", "Smal skjerm", width = 390) {
         Box(Modifier.height(1500.dp)) { ExampleLanding(signedIn = false) }
@@ -738,8 +747,9 @@ internal expect fun ExamplePickerOverlay(anchor: Rect, people: List<Pair<String,
  * innloggingen eller det som er brukerens eget, og lista under står der i begge.
  */
 @Composable
-private fun ShowcaseScope.ExampleLanding(signedIn: Boolean) {
+private fun ShowcaseScope.ExampleLanding(signedIn: Boolean, map: Boolean = false) {
     val loggedIn = toggle("Innlogget", signedIn)
+    val backdrop = toggle("Kart bak", map)
     WebLanding(
         title = text("Tittel", "Følg løpene dine"),
         intro = text("Intro", "Startlister og resultater fra alle Eventor-systemene."),
@@ -769,12 +779,32 @@ private fun ShowcaseScope.ExampleLanding(signedIn: Boolean) {
         } else {
             emptyList()
         },
-        extra = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(text("Liste", "Alle løp i dag"), style = MaterialTheme.typography.titleLarge)
-                ExampleLandingRows(listOf("Tiomilacupen #12" to "OK Eken", "Nattcup i samarbeid" to "Gamleby OK", "SAIK nattcup E1" to "Sävedalens AIK"))
+        extra = if (backdrop) {
+            null
+        } else {
+            {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(text("Liste", "Alle løp i dag"), style = MaterialTheme.typography.titleLarge)
+                    ExampleLandingRows(listOf("Tiomilacupen #12" to "OK Eken", "Nattcup i samarbeid" to "Gamleby OK", "SAIK nattcup E1" to "Sävedalens AIK"))
+                }
             }
         },
+        backdrop = if (backdrop) ({ padding -> ExampleLandingMap(padding) }) else null,
+    )
+}
+
+/** Kartet bak, som de offentlige kartene i OriGo Kart: løypa midt i det som ikke ligger under noe. */
+@Composable
+private fun ExampleLandingMap(contentPadding: PaddingValues) {
+    val state = remember { GeoMapState(ExampleCourse.first(), 14.0) }
+    LaunchedEffect(contentPadding) { state.fit(GeoBounds.of(ExampleCourse)!!, padding = 32.dp) }
+    GeoMap(
+        state = state,
+        markers = ExampleCourse.mapIndexed { i, point -> GeoMarker("post-$i", point) },
+        lines = listOf(GeoLine(ExampleCourse, MaterialTheme.colorScheme.primary)),
+        wheelZoom = false,
+        contentPadding = contentPadding,
+        modifier = Modifier.fillMaxSize(),
     )
 }
 

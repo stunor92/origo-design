@@ -1,9 +1,16 @@
 package no.stunor.origo.ui.web
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
@@ -16,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.OriGoTheme
@@ -96,6 +105,63 @@ class WebLandingTest {
             }
         }
         onAllNodesWithTag(WEB_LANDING_LINK_TAG).assertCountEquals(PlatformLogo.entries.size)
+    }
+
+    private fun ComposeUiTest.showWithBackdrop(width: Dp, seen: (PaddingValues) -> Unit) = setContent {
+        OriGoTheme(darkTheme = false, brand = OriBrand.Maps) {
+            Box(Modifier.requiredWidth(width)) {
+                WebLanding(
+                    title = "Kartarkivet for o-klubben",
+                    intro = "",
+                    features = emptyList(),
+                    panelTitle = "Klubbene dine",
+                    panel = { Text("Klubbene") },
+                    signedIn = true,
+                    extra = { Box(Modifier.size(width = 100.dp, height = 60.dp).testTag("extra")) },
+                    backdrop = { padding ->
+                        seen(padding)
+                        Box(Modifier.fillMaxSize().testTag("backdrop"))
+                    },
+                )
+            }
+        }
+    }
+
+    @Test
+    fun bakteppetFyllerFlatenOgKortetDekkerHoeyreDel() = runComposeUiTest {
+        var padding: PaddingValues? = null
+        showWithBackdrop(width = 1200.dp) { padding = it }
+        onNodeWithTag("backdrop").assertIsDisplayed()
+        onNodeWithTag(WEB_LANDING_SIGN_IN_TAG).assertIsDisplayed()
+        // 100 dp på hver side av innholdet (1000 dp), og 16 dp innrykk; kortet (400 dp) og luft til høyre.
+        val seen = padding!!
+        assertEquals(116.dp, seen.calculateLeftPadding(LayoutDirection.Ltr))
+        assertEquals(116.dp + 448.dp, seen.calculateRightPadding(LayoutDirection.Ltr))
+        // Flaten når ned til bunnen av vinduet.
+        val window = onRoot().getBoundsInRoot().bottom
+        val bottom = onNodeWithTag("backdrop").getBoundsInRoot().bottom
+        assertTrue((window - bottom).value in -1f..1f, "vinduet $window, flaten $bottom")
+    }
+
+    @Test
+    fun detSomLiggerOverBakteppetTilVenstreRykkerUtsnittetNed() = runComposeUiTest {
+        var padding: PaddingValues? = null
+        showWithBackdrop(width = 1200.dp) { padding = it }
+        onNodeWithTag("extra").assertIsDisplayed()
+        // 24 dp luft over, de 60 dp, og 24 dp under.
+        assertEquals(108.dp, padding!!.calculateTopPadding())
+        // Og minst 360 dp fritt under, også der vinduet er lavere.
+        val backdrop = onNodeWithTag("backdrop").getBoundsInRoot()
+        val height = backdrop.bottom - backdrop.top
+        assertTrue(height - 108.dp >= 359.dp, "flaten $height")
+    }
+
+    @Test
+    fun paaSmalSkjermStaarBakteppetUnderKortet() = runComposeUiTest {
+        showWithBackdrop(width = 390.dp) {}
+        val panel = onNodeWithTag(WEB_LANDING_SIGN_IN_TAG).getBoundsInRoot()
+        val backdrop = onNodeWithTag("backdrop").getBoundsInRoot()
+        assertTrue(backdrop.top >= panel.bottom, "kortet ${panel.bottom}, flaten ${backdrop.top}")
     }
 
     @Test
