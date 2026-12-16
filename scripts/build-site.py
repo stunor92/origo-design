@@ -383,7 +383,7 @@ ICON_GROUPS = [
                                     "ThemeSystem", "Globe"]),
     ("Løp og disipliner", "", ["Training", "QuickTraining", "Flask", "Championship", "Level", "FootO", "SkiO", "MtbO",
                                "PreO", "Sprint", "MiddleDistance", "LongDistance", "UltraLongDistance"]),
-    ("Kart og løype", "", ["Start", "Finish", "Control", "Courses", "Classes", "CourseAssignment", "RedZone",
+    ("Kart og løype", "", ["Start", "Finish", "Control", "Courses", "Classes", "CourseAssignment", "DistributeClasses", "RedZone",
                            "Parking", "Forest", "FloorPlan", "Playground", "Layers"]),
     ("Deltakere og resultater", "", ["Runner", "Team", "Participants", "Registration", "SwapRunner", "RemoveRunner",
                                      "Bib", "Hash", "Place1", "Place2", "Place3", "OverallResults", "Clock",

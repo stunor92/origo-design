@@ -670,6 +670,19 @@ object OrigoIcons {
         )
     }
 
+    /** Fordel klasser: to piler som krysser og bytter plass. */
+    val DistributeClasses: ImageVector by lazy {
+        icon(
+            name = "DistributeClasses",
+            strokes = listOf(
+                "M32 80H72C128 80 128 176 184 176H224",
+                "M200 152L224 176L200 200",
+                "M32 176H72C128 176 128 80 184 80H224",
+                "M200 56L224 80L200 104",
+            ),
+        )
+    }
+
     /** Publiser: en rakett på vei opp, med flamme. */
     val Publish: ImageVector by lazy {
         icon(
@@ -1986,7 +1999,7 @@ object OrigoIcons {
             CaretRight, ArrowRight, ArrowUp, ArrowDown, Close, Check, Menu, Search, Edit, Refresh, Undo, Redo, Minus,
             More, Clear, StatusNotStarted, StatusDone, StatusMinus, StatusError, StatusWarning, StatusInfo,
             Overview, SetupWizard, Classes, Courses, Control, TimingStation, Registration, CallUp, Start, Finish,
-            ChipCheck, StartTimes, CourseAssignment, Publish, RedZone, Speaker, Display, Podium, Stopwatch, Printer,
+            ChipCheck, StartTimes, CourseAssignment, DistributeClasses, Publish, RedZone, Speaker, Display, Podium, Stopwatch, Printer,
             Results, OverallResults, CloseRace, Settlement, ChangeLog, Event, RaceData, Preparation, RaceDay,
             AfterRace, Guide, Feedback, Account, Calendar,
             Place1, Place2, Place3, Place1Filled, Place2Filled, Place3Filled, Bib, Hash, Clock, BulletList,

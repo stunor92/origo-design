@@ -757,6 +757,8 @@ final object no.stunor.origo.ui.icons/OrigoIcons { // no.stunor.origo.ui.icons/O
         final fun <get-Devices>(): androidx.compose.ui.graphics.vector/ImageVector // no.stunor.origo.ui.icons/OrigoIcons.Devices.<get-Devices>|<get-Devices>(){}[0]
     final val Display // no.stunor.origo.ui.icons/OrigoIcons.Display|{}Display[0]
         final fun <get-Display>(): androidx.compose.ui.graphics.vector/ImageVector // no.stunor.origo.ui.icons/OrigoIcons.Display.<get-Display>|<get-Display>(){}[0]
+    final val DistributeClasses // no.stunor.origo.ui.icons/OrigoIcons.DistributeClasses|{}DistributeClasses[0]
+        final fun <get-DistributeClasses>(): androidx.compose.ui.graphics.vector/ImageVector // no.stunor.origo.ui.icons/OrigoIcons.DistributeClasses.<get-DistributeClasses>|<get-DistributeClasses>(){}[0]
     final val Document // no.stunor.origo.ui.icons/OrigoIcons.Document|{}Document[0]
         final fun <get-Document>(): androidx.compose.ui.graphics.vector/ImageVector // no.stunor.origo.ui.icons/OrigoIcons.Document.<get-Document>|<get-Document>(){}[0]
     final val Dot // no.stunor.origo.ui.icons/OrigoIcons.Dot|{}Dot[0]
