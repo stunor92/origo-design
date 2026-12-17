@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/stunor92/origo-design/compare/1.3.0...1.4.0) (2026-12-17)
+
+
+### Features
+
+* **icons:** add DistributeClasses icon ([#81](https://github.com/stunor92/origo-design/issues/81)) ([6f8e0b8](https://github.com/stunor92/origo-design/commit/6f8e0b8bd7cc4a10d12555f62093bc63963dac56))
+
 ## [1.3.0](https://github.com/stunor92/origo-design/compare/1.2.0...1.3.0) (2026-12-15)
 
 
