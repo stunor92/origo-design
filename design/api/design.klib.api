@@ -991,6 +991,7 @@ final enum class no.stunor.origo.ui.illustration/EquipmentScene : kotlin/Enum<no
     enum entry EtsMini // no.stunor.origo.ui.illustration/EquipmentScene.EtsMini|null[0]
     enum entry EtsModem // no.stunor.origo.ui.illustration/EquipmentScene.EtsModem|null[0]
     enum entry PrinterBluetooth // no.stunor.origo.ui.illustration/EquipmentScene.PrinterBluetooth|null[0]
+    enum entry PrinterEpson // no.stunor.origo.ui.illustration/EquipmentScene.PrinterEpson|null[0]
     enum entry PrinterUsb // no.stunor.origo.ui.illustration/EquipmentScene.PrinterUsb|null[0]
 }
 final object no.stunor.origo.ui.illustration/IllustrationMotion { // no.stunor.origo.ui.illustration/IllustrationMotion|null[0]
