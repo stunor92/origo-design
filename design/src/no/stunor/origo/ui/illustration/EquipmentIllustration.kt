@@ -30,6 +30,8 @@ import origo.design.generated.resources.equipment_pc
 import origo.design.generated.resources.equipment_pc_dark
 import origo.design.generated.resources.equipment_skriver_bluetooth
 import origo.design.generated.resources.equipment_skriver_bluetooth_dark
+import origo.design.generated.resources.equipment_skriver_epson
+import origo.design.generated.resources.equipment_skriver_epson_dark
 import origo.design.generated.resources.equipment_skriver_usb
 import origo.design.generated.resources.equipment_skriver_usb_dark
 
@@ -74,6 +76,9 @@ enum class EquipmentScene {
 
     /** ETS mini i drift, med «4G» og klokka i skjermen. */
     EtsModem,
+
+    /** Epson TM-P20II koblet til en iPhone over Bluetooth, slik iPhone og iPad skriver ut. */
+    PrinterEpson,
 }
 
 /** Tegningen av [scene] for lys eller mørk bunn. */
@@ -91,6 +96,8 @@ fun equipmentIllustrationResource(scene: EquipmentScene, dark: Boolean): Drawabl
     EquipmentScene.EtsClock -> if (dark) Res.drawable.equipment_ets_klokke_dark else Res.drawable.equipment_ets_klokke
     EquipmentScene.EtsCode -> if (dark) Res.drawable.equipment_ets_kode_dark else Res.drawable.equipment_ets_kode
     EquipmentScene.EtsModem -> if (dark) Res.drawable.equipment_ets_modem_dark else Res.drawable.equipment_ets_modem
+    EquipmentScene.PrinterEpson ->
+        if (dark) Res.drawable.equipment_skriver_epson_dark else Res.drawable.equipment_skriver_epson
 }
 
 /**

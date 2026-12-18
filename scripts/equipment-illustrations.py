@@ -283,6 +283,25 @@ def printer(g: Group, slip=True):
     g.add(circle(47, 44, 2), fill="green")
 
 
+def epson_printer(g: Group, slip=True):
+    """Epson TM-P20II stående, 52 × 70, med lappen ut av toppen. Lokket med papirrullen er øverst, og
+    av/på-tasten, «Feed» og lampene står foran."""
+    if slip:
+        g.add("M11,12V-16L14,-19L17,-16L20,-19L23,-16L26,-19L29,-16L32,-19L35,-16L38,-19L41,-16V12Z", fill="paper",
+              stroke="paper_line", width=0.8)
+        for i, w in enumerate((20, 15, 22, 13)):
+            g.add(rrect(15, -11 + i * 5, w, 1.8, 0.9), fill="paper_line")
+    g.add(rrect(0, 8, 52, 62, 9), fill="printer")
+    g.add(rrect(4, 11, 44, 24, 6), fill="printer_top")
+    g.add(rrect(8, 9.5, 36, 3, 1.4), fill="port")
+    g.add(rrect(18, 31, 16, 3, 1.4), fill="device_light")
+    g.add(circle(14, 49, 4.2), fill="orange")
+    g.add(rrect(27, 45, 15, 8, 3), fill="printer_top")
+    g.add(circle(11, 61, 1.8), fill="green")
+    g.add(circle(17, 61, 1.8), fill="led_off")
+    g.add(circle(23, 61, 1.8), fill="led_off")
+
+
 def bluetooth(g: Group, cx, cy, r=9):
     g.add(circle(cx, cy, r), fill="orange")
     k = r / 9
@@ -426,6 +445,20 @@ def art_printer_bluetooth() -> Art:
     t = g.group(190, 38, 1)
     tablet(t)
     return Art("skriver-bluetooth", 320, 150, g, app_only=True)
+
+
+def art_printer_epson() -> Art:
+    """Epson-skriveren over Bluetooth til en iPhone, slik iPhone og iPad skriver ut."""
+    g = Group()
+    scene_bg(g, 320, 150)
+    p = g.group(62, 34, 1.4)
+    epson_printer(p)
+    waves(g, 150, 84, 1)
+    bluetooth(g, 178, 84)
+    waves(g, 206, 84, -1)
+    t = g.group(220, 25, 1)
+    phone(t)
+    return Art("skriver-epson", 320, 150, g, app_only=True)
 
 
 def art_escan_printer() -> Art:
@@ -795,6 +828,7 @@ ARTS = [
     art_connect_android(),
     art_printer_usb(),
     art_printer_bluetooth(),
+    art_printer_epson(),
     art_escan_printer(),
     art_escan_codes(),
     art_escan_keys(),
