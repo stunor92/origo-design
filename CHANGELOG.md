@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/stunor92/origo-design/compare/1.4.0...1.5.0) (2026-12-18)
+
+
+### Features
+
+* **illustration:** draw the Epson TM-P20II printer with an iPhone ([#83](https://github.com/stunor92/origo-design/issues/83)) ([4194a5f](https://github.com/stunor92/origo-design/commit/4194a5f2074e933ee265eab4dbfd0f8774ca1ea0))
+
 ## [1.4.0](https://github.com/stunor92/origo-design/compare/1.3.0...1.4.0) (2026-12-17)
 
 
