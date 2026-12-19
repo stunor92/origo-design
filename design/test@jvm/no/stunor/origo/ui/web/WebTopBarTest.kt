@@ -2,6 +2,7 @@ package no.stunor.origo.ui.web
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
@@ -38,23 +39,26 @@ class WebTopBarTest {
         brand: OriBrand = OriBrand.Maps,
         apps: List<OriApp> = OriApps.all,
         currentApp: OriApp? = null,
+        beta: Boolean = false,
     ) = setContent {
         OriGoTheme(brand = brand) {
-            Box(Modifier.requiredWidth(width)) {
-                WebTopBar(
-                    destinations = listOf(WebDestination("Hjem", OrigoIcons.Overview) { home++ }),
-                    languages = languages,
-                    language = languages.first(),
-                    onLanguage = { language = it },
-                    darkMode = null,
-                    onDarkMode = {},
-                    onOpenHelp = { help++ },
-                    onOpenPrivacy = { privacy++ },
-                    onOpenApp = { openedApp = it },
-                    onOpenAccount = if (account) { { accountOpened++ } } else null,
-                    apps = apps,
-                    currentApp = currentApp,
-                )
+            CompositionLocalProvider(LocalWebBeta provides beta) {
+                Box(Modifier.requiredWidth(width)) {
+                    WebTopBar(
+                        destinations = listOf(WebDestination("Hjem", OrigoIcons.Overview) { home++ }),
+                        languages = languages,
+                        language = languages.first(),
+                        onLanguage = { language = it },
+                        darkMode = null,
+                        onDarkMode = {},
+                        onOpenHelp = { help++ },
+                        onOpenPrivacy = { privacy++ },
+                        onOpenApp = { openedApp = it },
+                        onOpenAccount = if (account) { { accountOpened++ } } else null,
+                        apps = apps,
+                        currentApp = currentApp,
+                    )
+                }
             }
         }
     }
@@ -125,6 +129,29 @@ class WebTopBarTest {
         val firstPage = onNodeWithTag(webDestinationTag(0)).getUnclippedBoundsInRoot()
         assertTrue(pill.left >= switcher.left && pill.right <= switcher.right, "the pill is part of the app switcher")
         assertTrue(switcher.right <= firstPage.left, "the switcher comes before the pages")
+    }
+
+    @Test
+    fun noBetaPillOutsideBeta() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal))
+        onAllNodesWithTag(WEB_BETA_TAG).assertCountEquals(0)
+    }
+
+    @Test
+    fun theBetaPillStandsBesideTheLogo() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), beta = true)
+        val switcher = onNodeWithTag(WEB_APP_SWITCHER_TAG).getUnclippedBoundsInRoot()
+        val pill = onNodeWithTag(WEB_BETA_TAG, useUnmergedTree = true).assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(pill.left >= switcher.left && pill.right <= switcher.right, "the pill is part of the app switcher")
+    }
+
+    @Test
+    fun theBetaPillIsVisibleOnANarrowScreen() = runComposeUiTest {
+        showBar(listOf(WebLanguages.Bokmal), width = 360.dp, brand = OriBrand.Course, beta = true)
+        onNodeWithTag(WEB_BETA_TAG, useUnmergedTree = true).assertIsDisplayed()
+        val switcher = onNodeWithTag(WEB_APP_SWITCHER_TAG).getUnclippedBoundsInRoot()
+        val account = onNodeWithTag(WEB_ACCOUNT_TAG).assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(switcher.right <= account.left, "the switcher stays clear of the account button")
     }
 
     @Test

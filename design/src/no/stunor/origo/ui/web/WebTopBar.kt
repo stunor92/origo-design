@@ -82,7 +82,7 @@ private val CompactTopBarMaxWidth = 900.dp
  * Til venstre står logoen, som også er appvelgeren: den åpner [apps], og [onOpenApp] får den som
  * velges. Standard er adressene i produksjon; gi `OriApps.forHost(window.location.hostname)`, så lenker
  * appvelgeren i testmiljøet (test.…) til de andre appenes testmiljø. [currentApp] er appen man er i, som standard hovedappen til merkevaren i temaet; har den en
- * `section`, står den i en pille i merkevarens dype farge ved logoen. Sidene ([destinations]) står som knapper i midten. Til høyre står [context] (det appen
+ * `section`, står den i en pille i merkevarens dype farge ved logoen, og er appen i beta ([LocalWebBeta]), står «Beta» i en pille med kant etter den. Sidene ([destinations]) står som knapper i midten. Til høyre står [context] (det appen
  * jobber i, for eksempel en klubb), språkvelgeren, hjelp, personvernerklæringen og temavalget.
  * Språkvelgeren vises med flagget også når appen bare har ett språk, så den er der når flere kommer.
  *
@@ -219,7 +219,8 @@ private val APP_MENU_LOGO_HEIGHT = 22.dp
 
 /**
  * Logoen til appen man er i, med en pil: trykk for å bytte til en av de andre. Er man i en annen del enn
- * hovedappen ([OriApp.section]), står den i en pille mellom logoen og pila. Menyen viser logoene til appene;
+ * hovedappen ([OriApp.section]), står den i en pille mellom logoen og pila, og «Beta» etter den når appen er i
+ * beta ([LocalWebBeta]). Menyen viser logoene til appene;
  * appen man er i står med hake og åpner ingenting.
  */
 @Composable
@@ -245,6 +246,11 @@ private fun AppSwitcher(
             current?.section?.let { section ->
                 Spacer(Modifier.width(8.dp))
                 AppSectionPill(section, height = (logoHeight * 3 / 4).dp)
+            }
+            if (LocalWebBeta.current) {
+                val small = logoHeight < 40
+                Spacer(Modifier.width(if (small) 6.dp else 8.dp))
+                WebBetaPill(height = (logoHeight * 3 / 5).dp, small = small)
             }
             Spacer(Modifier.width(4.dp))
             Icon(OrigoIcons.CaretDown, contentDescription = null, modifier = Modifier.size(16.dp))

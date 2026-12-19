@@ -56,6 +56,7 @@
     <string name="web_theme_light">Lys</string>
     <string name="web_theme_dark">Mørk</string>
     <string name="web_test_environment">Testmiljø</string>
+    <string name="web_beta">Beta</string>
     <string name="search_no_hits">Ingen treff</string>
     <string name="search_more">Viser %1$d av %2$d. Skriv mer i søket for å finne resten.</string>
     <string name="search_searching">Søker …</string>
