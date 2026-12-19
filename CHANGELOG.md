@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/stunor92/origo-design/compare/1.5.0...1.6.0) (2026-12-19)
+
+
+### Features
+
+* **icons:** add Generated icon for text a language model wrote ([#85](https://github.com/stunor92/origo-design/issues/85)) ([54299ea](https://github.com/stunor92/origo-design/commit/54299ead8134f347ea6148c882e71c04de2702f3))
+
 ## [1.5.0](https://github.com/stunor92/origo-design/compare/1.4.0...1.5.0) (2026-12-18)
 
 
