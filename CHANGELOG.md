@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/stunor92/origo-design/compare/1.6.0...1.7.0) (2026-12-19)
+
+
+### Features
+
+* **web:** show a beta pill by the logo while an app is before 1.0 ([#87](https://github.com/stunor92/origo-design/issues/87)) ([879422c](https://github.com/stunor92/origo-design/commit/879422c152afb21144d324b12b73228fd22f399d))
+
 ## [1.6.0](https://github.com/stunor92/origo-design/compare/1.5.0...1.6.0) (2026-12-19)
 
 
