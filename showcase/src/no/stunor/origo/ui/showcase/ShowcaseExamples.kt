@@ -17,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -112,6 +113,7 @@ import no.stunor.origo.ui.web.WebLandingLink
 import no.stunor.origo.ui.web.vector
 import no.stunor.origo.ui.web.WebPageHeader
 import no.stunor.origo.ui.web.WebTopBar
+import no.stunor.origo.ui.web.LocalWebBeta
 
 /**
  * Ett eksempel på nettsiden og i playgrounden: [component] er navnet på den offentlige funksjonen kortet
@@ -610,7 +612,12 @@ private fun ExampleDayRows(vararg rows: Pair<String, String>) {
 }
 
 @Composable
-private fun ExampleTopBar(context: Boolean) {
+private fun ShowcaseScope.ExampleTopBar(context: Boolean) {
+    CompositionLocalProvider(LocalWebBeta provides toggle("Beta", false)) { ExampleTopBarContent(context) }
+}
+
+@Composable
+private fun ExampleTopBarContent(context: Boolean) {
     WebTopBar(
         destinations = listOf(
             WebDestination("Hjem", OrigoIcons.Overview) {},
@@ -750,6 +757,11 @@ internal expect fun ExamplePickerOverlay(anchor: Rect, people: List<Pair<String,
 private fun ShowcaseScope.ExampleLanding(signedIn: Boolean, map: Boolean = false) {
     val loggedIn = toggle("Innlogget", signedIn)
     val backdrop = toggle("Kart bak", map)
+    CompositionLocalProvider(LocalWebBeta provides toggle("Beta", false)) { ExampleLandingContent(loggedIn, backdrop) }
+}
+
+@Composable
+private fun ShowcaseScope.ExampleLandingContent(loggedIn: Boolean, backdrop: Boolean) {
     WebLanding(
         title = text("Tittel", "Følg løpene dine"),
         intro = text("Intro", "Startlister og resultater fra alle Eventor-systemene."),

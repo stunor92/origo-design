@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.getBoundsInRoot
@@ -33,26 +34,45 @@ import no.stunor.origo.ui.theme.OriGoTheme
 @OptIn(ExperimentalTestApi::class)
 class WebLandingTest {
 
-    private fun ComposeUiTest.show(width: Dp, testEnvironment: Boolean = false, signedIn: Boolean = false) = setContent {
+    private fun ComposeUiTest.show(
+        width: Dp,
+        testEnvironment: Boolean = false,
+        signedIn: Boolean = false,
+        beta: Boolean = false,
+    ) = setContent {
         OriGoTheme(darkTheme = false, brand = OriBrand.Maps) {
-            // requiredWidth: testvinduet (1024 px) ville ellers strukket en vanlig width. Høyden er vinduets.
-            Box(Modifier.requiredWidth(width)) {
-                WebLanding(
-                    title = "Kartarkivet for o-klubben",
-                    intro = "Last opp kartene og hold styr på versjonene.",
-                    features = listOf(
-                        WebLandingFeature(OrigoIcons.ChangeLog, "Alle versjoner", "Ingen fil overskrives."),
-                        WebLandingFeature(OrigoIcons.Lock, "Sjekk ut og inn", "Ingen tegner over hverandre."),
-                        WebLandingFeature(OrigoIcons.Shield, "Daglig backup", "En kopi hos en annen leverandør."),
-                    ),
-                    panelTitle = "Logg inn",
-                    panel = { Text("Innlogging") },
-                    testEnvironment = testEnvironment,
-                    signedIn = signedIn,
-                    links = listOf(WebLandingLink("App Store", {})),
-                )
+            CompositionLocalProvider(LocalWebBeta provides beta) {
+                // requiredWidth: testvinduet (1024 px) ville ellers strukket en vanlig width. Høyden er vinduets.
+                Box(Modifier.requiredWidth(width)) {
+                    WebLanding(
+                        title = "Kartarkivet for o-klubben",
+                        intro = "Last opp kartene og hold styr på versjonene.",
+                        features = listOf(
+                            WebLandingFeature(OrigoIcons.ChangeLog, "Alle versjoner", "Ingen fil overskrives."),
+                            WebLandingFeature(OrigoIcons.Lock, "Sjekk ut og inn", "Ingen tegner over hverandre."),
+                            WebLandingFeature(OrigoIcons.Shield, "Daglig backup", "En kopi hos en annen leverandør."),
+                        ),
+                        panelTitle = "Logg inn",
+                        panel = { Text("Innlogging") },
+                        testEnvironment = testEnvironment,
+                        signedIn = signedIn,
+                        links = listOf(WebLandingLink("App Store", {})),
+                    )
+                }
             }
         }
+    }
+
+    @Test
+    fun betaStårVedLogoenIBildet() = runComposeUiTest {
+        show(width = 1000.dp, beta = true)
+        onNodeWithTag(WEB_BETA_TAG, useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun ingenBetaUtenforBeta() = runComposeUiTest {
+        show(width = 1000.dp)
+        onAllNodesWithTag(WEB_BETA_TAG).assertCountEquals(0)
     }
 
     @Test
