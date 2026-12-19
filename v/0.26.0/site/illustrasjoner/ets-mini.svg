@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" width="640" height="340" role="img">
+  <path d="M16,0H304A16,16 0 0 1 320,16V154A16,16 0 0 1 304,170H16A16,16 0 0 1 0,154V16A16,16 0 0 1 16,0Z" fill="#F6E5D9"/>
+  <g transform="translate(40 20) scale(1)">
+    <path d="M14,0H226A14,14 0 0 1 240,14V98A14,14 0 0 1 226,112H14A14,14 0 0 1 0,98V14A14,14 0 0 1 14,0Z" fill="#E6B323"/>
+    <path d="M16,6H224A10,10 0 0 1 234,16V96A10,10 0 0 1 224,106H16A10,10 0 0 1 6,96V16A10,10 0 0 1 16,6Z" fill="#F5CF45"/>
+    <path d="M43,14H111A5,5 0 0 1 116,19V65A5,5 0 0 1 111,70H43A5,5 0 0 1 38,65V19A5,5 0 0 1 43,14Z" fill="#D81B1E"/>
+    <path d="M45,18H109A3,3 0 0 1 112,21V63A3,3 0 0 1 109,66H45A3,3 0 0 1 42,63V21A3,3 0 0 1 45,18Z" fill="#C2E2CD"/>
+    <text x="46" y="27" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="7" font-weight="600" fill="#24402F">C=70  M=0  4G</text>
+    <text x="46" y="49" text-anchor="start" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="7" font-weight="600" fill="#24402F">11:31:13</text>
+    <path d="M19,18H27A3,3 0 0 1 30,21V27A3,3 0 0 1 27,30H19A3,3 0 0 1 16,27V21A3,3 0 0 1 19,18Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19,35H27A3,3 0 0 1 30,38V44A3,3 0 0 1 27,47H19A3,3 0 0 1 16,44V38A3,3 0 0 1 19,35Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19,52H27A3,3 0 0 1 30,55V61A3,3 0 0 1 27,64H19A3,3 0 0 1 16,61V55A3,3 0 0 1 19,52Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M125,18H133A3,3 0 0 1 136,21V27A3,3 0 0 1 133,30H125A3,3 0 0 1 122,27V21A3,3 0 0 1 125,18Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M125,35H133A3,3 0 0 1 136,38V44A3,3 0 0 1 133,47H125A3,3 0 0 1 122,44V38A3,3 0 0 1 125,35Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M125,52H133A3,3 0 0 1 136,55V61A3,3 0 0 1 133,64H125A3,3 0 0 1 122,61V55A3,3 0 0 1 125,52Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M147,16H156A3,3 0 0 1 159,19V27A3,3 0 0 1 156,30H147A3,3 0 0 1 144,27V19A3,3 0 0 1 147,16Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="151.5" y="25.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="5.2" font-weight="700" fill="#5A4632">MENU</text>
+    <path d="M164.5,16H173.5A3,3 0 0 1 176.5,19V27A3,3 0 0 1 173.5,30H164.5A3,3 0 0 1 161.5,27V19A3,3 0 0 1 164.5,16Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="169" y="25.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">7</text>
+    <path d="M182,16H191A3,3 0 0 1 194,19V27A3,3 0 0 1 191,30H182A3,3 0 0 1 179,27V19A3,3 0 0 1 182,16Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="186.5" y="25.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">8</text>
+    <path d="M199.5,16H208.5A3,3 0 0 1 211.5,19V27A3,3 0 0 1 208.5,30H199.5A3,3 0 0 1 196.5,27V19A3,3 0 0 1 199.5,16Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="204" y="25.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">9</text>
+    <path d="M217,16H226A3,3 0 0 1 229,19V27A3,3 0 0 1 226,30H217A3,3 0 0 1 214,27V19A3,3 0 0 1 217,16Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="221.5" y="25.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">ON</text>
+    <path d="M147,34H156A3,3 0 0 1 159,37V45A3,3 0 0 1 156,48H147A3,3 0 0 1 144,45V37A3,3 0 0 1 147,34Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="151.5" y="43.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="5.2" font-weight="700" fill="#5A4632">Clear</text>
+    <path d="M164.5,34H173.5A3,3 0 0 1 176.5,37V45A3,3 0 0 1 173.5,48H164.5A3,3 0 0 1 161.5,45V37A3,3 0 0 1 164.5,34Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="169" y="43.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">4</text>
+    <path d="M182,34H191A3,3 0 0 1 194,37V45A3,3 0 0 1 191,48H182A3,3 0 0 1 179,45V37A3,3 0 0 1 182,34Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="186.5" y="43.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">5</text>
+    <path d="M199.5,34H208.5A3,3 0 0 1 211.5,37V45A3,3 0 0 1 208.5,48H199.5A3,3 0 0 1 196.5,45V37A3,3 0 0 1 199.5,34Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="204" y="43.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">6</text>
+    <path d="M217,34H226A3,3 0 0 1 229,37V45A3,3 0 0 1 226,48H217A3,3 0 0 1 214,45V37A3,3 0 0 1 217,34Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="221.5" y="43.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">,</text>
+    <path d="M147,52H156A3,3 0 0 1 159,55V63A3,3 0 0 1 156,66H147A3,3 0 0 1 144,63V55A3,3 0 0 1 147,52Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="151.5" y="61.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">0</text>
+    <path d="M164.5,52H173.5A3,3 0 0 1 176.5,55V63A3,3 0 0 1 173.5,66H164.5A3,3 0 0 1 161.5,63V55A3,3 0 0 1 164.5,52Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="169" y="61.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">1</text>
+    <path d="M182,52H191A3,3 0 0 1 194,55V63A3,3 0 0 1 191,66H182A3,3 0 0 1 179,63V55A3,3 0 0 1 182,52Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="186.5" y="61.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">2</text>
+    <path d="M199.5,52H208.5A3,3 0 0 1 211.5,55V63A3,3 0 0 1 208.5,66H199.5A3,3 0 0 1 196.5,63V55A3,3 0 0 1 199.5,52Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="204" y="61.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#5A4632">3</text>
+    <path d="M217,52H226A3,3 0 0 1 229,55V63A3,3 0 0 1 226,66H217A3,3 0 0 1 214,63V55A3,3 0 0 1 217,52Z" fill="#FFF7DC" stroke="#5A4632" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M218,59.5L220.5,62L225,56.5" fill="none" stroke="#5A4632" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M154,82A4,4 0 1 1 162,82A4,4 0 1 1 154,82Z" fill="#45A24E"/>
+    <text x="158" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="6" font-weight="600" fill="#5A4632">Battery</text>
+    <path d="M184,82A4,4 0 1 1 192,82A4,4 0 1 1 184,82Z" fill="#6E6A60"/>
+    <text x="188" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="6" font-weight="600" fill="#5A4632">Charge</text>
+    <path d="M214,82A4,4 0 1 1 222,82A4,4 0 1 1 214,82Z" fill="#45A24E"/>
+    <text x="218" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="6" font-weight="600" fill="#5A4632">Loop</text>
+    <path d="M218,13H225A7,7 0 0 1 232,20V26A7,7 0 0 1 225,33H218A7,7 0 0 1 211,26V20A7,7 0 0 1 218,13Z" fill="none" stroke="#FF812B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="160" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8C7B6E">«On/Off» slår på</text>
+</svg>
