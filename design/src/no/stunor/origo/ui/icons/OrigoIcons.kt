@@ -379,6 +379,20 @@ object OrigoIcons {
         )
     }
 
+    /**
+     * Laget av en språkmodell: en stor og en liten gnist. Står på knappen som ber om et forslag og ved teksten
+     * modellen har skrevet. Gnistene har buede sider, så de ikke leses som plusstegnene rundt veiviserens stav.
+     */
+    val Generated: ImageVector by lazy {
+        icon(
+            name = "Generated",
+            strokes = listOf(
+                "M108 72Q117 139 184 148Q117 157 108 224Q99 157 32 148Q99 139 108 72z",
+                "M196 28Q200 60 232 64Q200 68 196 100Q192 68 160 64Q192 60 196 28z",
+            ),
+        )
+    }
+
     /** Oppdater / prøv igjen: en pil rundt med klokka. */
     val Refresh: ImageVector by lazy {
         icon(
@@ -2009,7 +2023,7 @@ object OrigoIcons {
             Usb, Bluetooth, Devices, ChipReader, Numpad, QrCode, Camera, Torch, TorchOn, File, Document, ImageFile,
             CourseFile, MapFile, Map, Layers, Image, Link, Upload, Share, Copy, OverviewFilled, CalendarFilled, AccountFilled, ResultsFilled,
             ClubFilled, Sun, Moon, ThemeSystem, Help, Flask, DragHandle, ArenaDisplay, Notice, Fullscreen, StatusIncluded,
-            Level, Dot, Bus, Tram, Boat, Forest, FloorPlan, Playground,
+            Level, Dot, Bus, Tram, Boat, Forest, FloorPlan, Playground, Generated,
         )
 
     /** Den fylte utgaven av et symbol, for den valgte fanen i en bunnlinje — symbolet selv når det ikke har en. */
