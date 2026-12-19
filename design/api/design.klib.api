@@ -791,6 +791,8 @@ final object no.stunor.origo.ui.icons/OrigoIcons { // no.stunor.origo.ui.icons/O
         final fun <get-Forest>(): androidx.compose.ui.graphics.vector/ImageVector // no.stunor.origo.ui.icons/OrigoIcons.Forest.<get-Forest>|<get-Forest>(){}[0]
     final val Fullscreen // no.stunor.origo.ui.icons/OrigoIcons.Fullscreen|{}Fullscreen[0]
         final fun <get-Fullscreen>(): androidx.compose.ui.graphics.vector/ImageVector // no.stunor.origo.ui.icons/OrigoIcons.Fullscreen.<get-Fullscreen>|<get-Fullscreen>(){}[0]
+    final val Generated // no.stunor.origo.ui.icons/OrigoIcons.Generated|{}Generated[0]
+        final fun <get-Generated>(): androidx.compose.ui.graphics.vector/ImageVector // no.stunor.origo.ui.icons/OrigoIcons.Generated.<get-Generated>|<get-Generated>(){}[0]
     final val Globe // no.stunor.origo.ui.icons/OrigoIcons.Globe|{}Globe[0]
         final fun <get-Globe>(): androidx.compose.ui.graphics.vector/ImageVector // no.stunor.origo.ui.icons/OrigoIcons.Globe.<get-Globe>|<get-Globe>(){}[0]
     final val Guide // no.stunor.origo.ui.icons/OrigoIcons.Guide|{}Guide[0]

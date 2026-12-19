@@ -226,5 +226,15 @@ class OrigoIconsTest {
         }
     }
 
+    /** Det en språkmodell har laget: to gnister med buede sider, ikke veiviserens plusstegn. */
+    @Test
+    fun the_generated_symbol_is_two_sparkles() {
+        with(OrigoIcons) {
+            assertTrue(all.contains(Generated))
+            assertEquals(2, paths(Generated).size)
+            assertTrue(paths(Generated).all { it.stroke != null && it.fill == null })
+        }
+    }
+
     private fun paths(icon: ImageVector): List<VectorPath> = (0 until icon.root.size).map { icon.root[it] as VectorPath }
 }
