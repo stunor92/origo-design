@@ -56,6 +56,7 @@
     <string name="web_theme_light">Light</string>
     <string name="web_theme_dark">Dark</string>
     <string name="web_test_environment">Test environment</string>
+    <string name="web_beta">Beta</string>
     <string name="search_no_hits">No matches</string>
     <string name="search_more">Showing %1$d of %2$d. Type more in the search to find the rest.</string>
     <string name="search_searching">Searching …</string>

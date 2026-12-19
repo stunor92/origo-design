@@ -119,7 +119,8 @@ data class WebLandingLink(val label: String, val onClick: () -> Unit, val icon: 
  * resten. Den får det som ligger over som innrykk: kanten til venstre for innholdet, [extra] over og kortet
  * til høyre. Gi det videre til `GeoMap(contentPadding)`, så knappene og utsnittet havner i den frie delen.
  *
- * Med [testEnvironment] står den gule «Testmiljø»-stripa over bildet, som i [WebPageHeader].
+ * Med [testEnvironment] står den gule «Testmiljø»-stripa over bildet, som i [WebPageHeader]. Er appen i beta
+ * ([LocalWebBeta]), står «Beta» ved logoen i bildet.
  */
 @Composable
 fun WebLanding(
@@ -316,11 +317,17 @@ private fun LandingHero(
                     Column(Modifier.widthIn(max = if (wide && !compact) textWidth else 520.dp)) {
                         // På smal skjerm står logoen allerede i toppmenyen rett over.
                         if (wide) {
-                            BrandLogo(
-                                modifier = Modifier.height(if (compact) 40.dp else 52.dp).testTag(WEB_LANDING_LOGO_TAG),
-                                brand = brand,
-                                onDark = true,
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                BrandLogo(
+                                    modifier = Modifier.height(if (compact) 40.dp else 52.dp).testTag(WEB_LANDING_LOGO_TAG),
+                                    brand = brand,
+                                    onDark = true,
+                                )
+                                if (LocalWebBeta.current) {
+                                    Spacer(Modifier.width(12.dp))
+                                    WebBetaPill(height = if (compact) 24.dp else 28.dp, onDark = true)
+                                }
+                            }
                             Spacer(Modifier.height(if (compact) 12.dp else 20.dp))
                         }
                         Text(
