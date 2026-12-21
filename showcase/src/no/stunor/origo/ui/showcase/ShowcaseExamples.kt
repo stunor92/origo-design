@@ -62,6 +62,7 @@ import no.stunor.origo.ui.components.OptionSelector
 import no.stunor.origo.ui.components.OptionSelectorStyle
 import no.stunor.origo.ui.components.PlacementIcon
 import no.stunor.origo.ui.components.SectionHeader
+import no.stunor.origo.ui.components.SectionStatus
 import no.stunor.origo.ui.components.SelectorOption
 import no.stunor.origo.ui.components.TextField
 import no.stunor.origo.ui.components.BackTextButton
@@ -479,6 +480,18 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     },
     ShowcaseExample("SectionHeader", width = 420) {
         Box(Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp)) { SectionHeader(text("Tittel", "Påmeldte"), badge = text("Merke", "12").ifBlank { null }) }
+    },
+    ShowcaseExample("SectionHeader", "Med status: hvor delen under står", width = 420) {
+        val status = choice("Status", SectionStatus.entries, SectionStatus.Attention) { it.name }
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = text("Tittel", "Løpere uten resultat"), headerStatus = status) {
+                FormValueRow(label = "Uten resultat", value = "4")
+                FormActionRow(text = "Vis løperne", divider = false, onClick = {})
+            }
+            FormSection(header = "Resultatliste", headerStatus = SectionStatus.Done) {
+                FormValueRow(label = "Eksportert", value = "21. des. 15:05", divider = false)
+            }
+        }
     },
     ShowcaseExample("LabelBadge", width = 420) {
         FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -65,4 +65,8 @@
     <string name="picker_clear_selection">Clear</string>
     <string name="usage_meter_of">%1$s of %2$s</string>
     <string name="usage_meter_decimal_separator">.</string>
+    <string name="section_status_done">Done</string>
+    <string name="section_status_attention">Needs attention</string>
+    <string name="section_status_missing">Missing</string>
+    <string name="section_status_not_done">Not done</string>
 </resources>
