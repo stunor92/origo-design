@@ -51,10 +51,10 @@ class BrandTest {
 
     @Test
     fun theTintedPanelOfAnotherBrandIsItsOwnSurfaceToken() {
-        assertEquals(Color(0xFFFBE7E7), origoColorScheme(false, brand = OriBrand.Maps).surfaceContainer)
-        assertEquals(Color(0xFFE2F4F8), origoColorScheme(false, brand = OriBrand.Drive).surfaceContainer)
-        assertEquals(Color(0xFFF8E6F8), origoColorScheme(false, brand = OriBrand.Course).surfaceContainer)
-        assertEquals(Color(0xFFEEF3E2), origoColorScheme(false, brand = OriBrand.Organiser).surfaceContainer)
+        assertEquals(Color(0xFFFAF0F0), origoColorScheme(false, brand = OriBrand.Maps).surfaceContainer)
+        assertEquals(Color(0xFFEBF5F7), origoColorScheme(false, brand = OriBrand.Drive).surfaceContainer)
+        assertEquals(Color(0xFFF7F0F6), origoColorScheme(false, brand = OriBrand.Course).surfaceContainer)
+        assertEquals(Color(0xFFF1F4EC), origoColorScheme(false, brand = OriBrand.Organiser).surfaceContainer)
     }
 
     @Test

@@ -59,7 +59,7 @@ Gradle, versjonene og hvordan siden bygges står i [README-en i repoet](../READM
 
 Tokenene ligger i [`tokens.json`](tokens.json) med bruksnotat på hver enkelt. I appen velger `OriGoTheme(brand = …)` merkevaren, og `primaryColor()`, `backgroundOrange()`, `brandSurfaceColor()` og `brandLogoColor()` følger den. Kort fortalt:
 
-- `surface-100` er standardflaten. `surface-origo` / `surface-organiser` / `surface-maps` / `surface-drive` / `surface-course` er den tonede flaten du bruker til kort, sitater og fremhevede blokker — med `ink` som tekst.
+- `surface-100` er standardflaten. `surface-origo` / `surface-organiser` / `surface-maps` / `surface-drive` / `surface-course` er den tonede flaten du bruker til kort, sitater og fremhevede blokker — med `ink` som tekst. Den er nesten hvit (nesten svart i mørkt tema) og skal bare hinte om merkefargen; verktøyenes flater har samme lyshet og en like svak tone, så petrol og mose ikke slår sterkere ut enn OriGos fersken.
 - `origo-primary` / `organiser-primary` / `maps-primary` / `drive-primary` / `course-primary` er grensesnittfargen: knapper, lenker, tall, aktiv tilstand. Den er mørkere i lyst tema og lysere i mørkt, slik at kontrasten holder begge veier.
 - `origo-brand` (#C55C14), `organiser-brand` (#5E7F1B), `maps-brand` (#CC0000), `drive-brand` (#048DA4) og `course-brand` (#A0259F) er *logofargene*. De skifter ikke mellom temaene og brukes bare i logo og ikon.
 - Kart- og løypefargene (`start-red`, `result-blue`, `entry-green`) er funksjonelle og hører til kartgrafikken. De er ikke merkefarger og skal ikke brukes dekorativt. Merk at Kart-rødt ligger nær ISOM-rødt i kartet — legg aldri merkefargen oppå et kartutsnitt der den kan forveksles med løypepåtegning.

@@ -29,7 +29,9 @@ enum class OriBrand(val displayName: String) {
  * - [primaryLight]/[primaryDark] er grensesnittfargen (`*-primary`): knapper, lenker, tall og aktiv
  *   tilstand. Mørkere i lyst tema og lysere i mørkt, så kontrasten holder begge veier.
  * - [deepLight]/[deepDark] er tekst og ikoner oppå den tonede flaten (`*-deep`).
- * - [surfaceLight]/[surfaceDark] er den tonede flaten (`surface-*`) for kort og fremhevede blokker.
+ * - [surfaceLight]/[surfaceDark] er den tonede flaten (`surface-*`) for kort og fremhevede blokker. I verktøyene
+ *   er den nesten hvit (nesten svart i mørkt tema) og hinter bare om merkefargen: samme lyshet og en svak,
+ *   lik metning for alle fire, så den kalde petrolen og mosen ikke slår sterkere ut enn OriGos fersken.
  */
 data class BrandPalette(
     val logo: Color,
@@ -61,8 +63,8 @@ private val MapsPalette = BrandPalette(
     primaryDark = Color(0xFFFF3B30),
     deepLight = Color(0xFF6B0E0E),
     deepDark = Color(0xFFFFC2BD),
-    surfaceLight = Color(0xFFFBE7E7),
-    surfaceDark = Color(0xFF2A1414),
+    surfaceLight = Color(0xFFFAF0F0),
+    surfaceDark = Color(0xFF251A1A),
 )
 
 private val DrivePalette = BrandPalette(
@@ -71,8 +73,8 @@ private val DrivePalette = BrandPalette(
     primaryDark = Color(0xFF0DBDDB),
     deepLight = Color(0xFF014C5A),
     deepDark = Color(0xFF84DAEF),
-    surfaceLight = Color(0xFFE2F4F8),
-    surfaceDark = Color(0xFF0C2228),
+    surfaceLight = Color(0xFFEBF5F7),
+    surfaceDark = Color(0xFF141F23),
 )
 
 /** Løypelilla: fargen løypa trykkes i på et orienteringskart. */
@@ -82,8 +84,8 @@ private val CoursePalette = BrandPalette(
     primaryDark = Color(0xFFE870E6),
     deepLight = Color(0xFF4F0F4E),
     deepDark = Color(0xFFF5BEF3),
-    surfaceLight = Color(0xFFF8E6F8),
-    surfaceDark = Color(0xFF241225),
+    surfaceLight = Color(0xFFF7F0F6),
+    surfaceDark = Color(0xFF221B22),
 )
 
 /** Mose: grønn som skog, men gulere og mørkere enn grønnfargene for påmeldt og godkjent. */
@@ -93,8 +95,8 @@ private val OrganiserPalette = BrandPalette(
     primaryDark = Color(0xFF9CC54A),
     deepLight = Color(0xFF2A3A0A),
     deepDark = Color(0xFFCFE6A0),
-    surfaceLight = Color(0xFFEEF3E2),
-    surfaceDark = Color(0xFF1B2210),
+    surfaceLight = Color(0xFFF1F4EC),
+    surfaceDark = Color(0xFF1B1F16),
 )
 
 val OriBrand.palette: BrandPalette
@@ -144,7 +146,8 @@ internal fun brandColorScheme(
             onPrimaryContainer = Color.Black,
             secondaryContainer = deep,
             onSecondaryContainer = Color.Black,
-            tertiaryContainer = lerp(surface, primary, 0.15f),
+            // Se det lyse temaet: et lite hakk lysere enn flaten.
+            tertiaryContainer = lerp(surface, primary, 0.1f),
             onTertiaryContainer = deep,
             surfaceContainerLowest = lerp(Color.Black, surface, 0.29f),
             surfaceContainerLow = lerp(Color.Black, surface, 0.43f),
@@ -165,7 +168,8 @@ internal fun brandColorScheme(
             onPrimaryContainer = Color.White,
             secondaryContainer = deep,
             onSecondaryContainer = Color.White,
-            tertiaryContainer = lerp(surface, palette.primaryDark, 0.3f),
+            // Sidetittelen på web og beskjedene: et lite hakk dypere enn flaten, ikke en farget stripe.
+            tertiaryContainer = lerp(surface, primary, 0.08f),
             onTertiaryContainer = lerp(deep, Color.Black, 0.3f),
             surfaceContainerLowest = Color.White,
             surfaceContainerLow = lerp(Color.White, surface, 0.5f),
