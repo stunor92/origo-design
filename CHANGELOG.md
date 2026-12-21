@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0](https://github.com/stunor92/origo-design/compare/1.7.0...1.8.0) (2026-12-21)
+
+
+### Features
+
+* **form:** show where a section stands with a mark at its heading ([#89](https://github.com/stunor92/origo-design/issues/89)) ([2616196](https://github.com/stunor92/origo-design/commit/26161965ff8fe360920fc79e8a11d7087aefc22b))
+* **theme:** tone down the tinted surfaces of the tool brands ([#90](https://github.com/stunor92/origo-design/issues/90)) ([5c7220e](https://github.com/stunor92/origo-design/commit/5c7220e24dfb0cbd75eb002d56cd87c413556bfe))
+
 ## [1.7.0](https://github.com/stunor92/origo-design/compare/1.6.0...1.7.0) (2026-12-19)
 
 
