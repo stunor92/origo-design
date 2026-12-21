@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import no.stunor.origo.ui.components.SectionHeader
 import no.stunor.origo.ui.components.SectionHeaderTopPadding
+import no.stunor.origo.ui.components.SectionStatus
 import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.theme.primaryColor
 
@@ -51,6 +52,9 @@ fun FormSection(
     headerTestTag: String? = null,
     footer: String? = null,
     badge: String? = null,
+    // Hvor seksjonen står, som et merke foran overskriften ([SectionStatus]): status vises ved overskriften,
+    // ikke som en rad i kortet, som er til å fylle ut. Krever [header].
+    headerStatus: SectionStatus? = null,
     // Default holder eksisterende kallsteder (og PersonPhotoEditorTest) uendret. Egen parameter,
     // ikke en fast streng: en skjerm med to FormSection-footere i samme komposisjon ville ellers
     // fått to noder med samme tag, og "expected exactly 1 node" fra den testen som først traff det.
@@ -83,7 +87,7 @@ fun FormSection(
             val color = headerColor ?: primaryColor()
             val tagModifier = headerTestTag?.let { tag -> Modifier.testTag(tag) } ?: Modifier
             if (expanded == null) {
-                SectionHeader(title = it, badge = badge, color = color, modifier = tagModifier, topPadding = topSpacing)
+                SectionHeader(title = it, badge = badge, color = color, modifier = tagModifier, topPadding = topSpacing, status = headerStatus)
             } else {
                 Row(
                     modifier = tagModifier.fillMaxWidth().clickable { onExpandedChange(!expanded) },
@@ -95,6 +99,7 @@ fun FormSection(
                         color = color,
                         modifier = Modifier.weight(1f),
                         topPadding = topSpacing,
+                        status = headerStatus,
                     )
                     Icon(
                         imageVector = OrigoIcons.CaretDown,
@@ -132,6 +137,40 @@ fun FormSection(
         }
     }
 }
+
+/** Seksjonen fra 1.7, uten [SectionStatus] ved overskriften. */
+@Deprecated("Har fått headerStatus.", level = DeprecationLevel.HIDDEN)
+@Composable
+fun FormSection(
+    modifier: Modifier = Modifier,
+    header: String? = null,
+    headerColor: Color? = null,
+    headerTestTag: String? = null,
+    footer: String? = null,
+    badge: String? = null,
+    footerTestTag: String = "form-section-footer",
+    expanded: Boolean? = null,
+    onExpandedChange: (Boolean) -> Unit = {},
+    horizontalPadding: Dp = 16.dp,
+    topSpacing: Dp = FormSectionSpacing,
+    above: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) = FormSection(
+    modifier = modifier,
+    header = header,
+    headerColor = headerColor,
+    headerTestTag = headerTestTag,
+    footer = footer,
+    badge = badge,
+    headerStatus = null,
+    footerTestTag = footerTestTag,
+    expanded = expanded,
+    onExpandedChange = onExpandedChange,
+    horizontalPadding = horizontalPadding,
+    topSpacing = topSpacing,
+    above = above,
+    content = content,
+)
 
 @androidx.compose.ui.tooling.preview.Preview(showBackground = true)
 @Composable

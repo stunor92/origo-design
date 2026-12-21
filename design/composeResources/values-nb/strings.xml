@@ -65,4 +65,8 @@
     <string name="picker_clear_selection">Nullstill</string>
     <string name="usage_meter_of">%1$s av %2$s</string>
     <string name="usage_meter_decimal_separator">,</string>
+    <string name="section_status_done">Ferdig</string>
+    <string name="section_status_attention">Må ses på</string>
+    <string name="section_status_missing">Mangler</string>
+    <string name="section_status_not_done">Ikke gjort</string>
 </resources>

@@ -10,6 +10,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import no.stunor.origo.ui.components.SECTION_HEADER_STATUS_TAG
+import no.stunor.origo.ui.components.SectionStatus
 import no.stunor.origo.ui.components.SectionHeader
 import no.stunor.origo.ui.theme.OriGoTheme
 
@@ -79,6 +82,38 @@ class FormSectionTest {
         val row = onNodeWithTag("row").getUnclippedBoundsInRoot()
         kotlin.test.assertTrue(header.bottom <= above.top, "above sits under the header")
         kotlin.test.assertTrue(above.bottom < row.top, "the card starts under above")
+    }
+
+    @Test
+    fun `en seksjon sier hvor den står med merket ved overskriften`() = runComposeUiTest {
+        setContent {
+            OriGoTheme {
+                Column {
+                    FormSection(header = "Fakturering", headerStatus = SectionStatus.Attention) { TaggedRow("first") }
+                }
+            }
+        }
+        val mark = onNodeWithTag(SECTION_HEADER_STATUS_TAG).getUnclippedBoundsInRoot()
+        val row = onNodeWithTag("first").getUnclippedBoundsInRoot()
+        // Merket hører til overskriften, over kortet, ikke til en rad i det.
+        assertTrue(mark.bottom <= row.top)
+    }
+
+    @Test
+    fun `en seksjon som kan slås sammen har også merket`() = runComposeUiTest {
+        setContent {
+            OriGoTheme {
+                FormSection(header = "Avansert", headerStatus = SectionStatus.Done, expanded = false) { TaggedRow("first") }
+            }
+        }
+        // Overskriften er én trykkflate når seksjonen kan slås sammen, så merket står i det uflettede treet.
+        onNodeWithTag(SECTION_HEADER_STATUS_TAG, useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun `uten status har seksjonen ikke noe merke`() = runComposeUiTest {
+        setContent { OriGoTheme { FormSection(header = "Detaljer") { TaggedRow("first") } } }
+        onNodeWithTag(SECTION_HEADER_STATUS_TAG).assertDoesNotExist()
     }
 }
 
