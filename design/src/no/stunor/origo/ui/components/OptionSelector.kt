@@ -156,10 +156,11 @@ enum class OptionSelectorStyle {
  * [options], med mindre det finnes en [action] — da må raden fram, ellers forsvinner den eneste veien
  * til å legge til flere valg. [action] tegnes bare av fanestilene; de andre stilene overser den.
  *
- * Med [compactWhenCramped] blir en segmentert rad som ikke får plass, ikke rullende: de ikke-valgte
- * segmentene viser bare ikonet sitt (etiketten blir skjermlesertekst) og det valgte bare etiketten.
- * For modusvelgere der hvert valg har et ikon — et avkuttet siste segment på en telefon skjulte en
- * hel modus.
+ * Med [compactWhenCramped] viser en segmentert rad som ikke får plass, ikoner i stedet for å rulle: de
+ * ikke-valgte segmentene viser bare ikonet sitt (etiketten blir skjermlesertekst) og det valgte bare
+ * etiketten. Det valgte segmentet får bredden navnet trenger, og ikonene deler resten. Raden ruller
+ * først når ikke engang det får plass. For modus- og fanevelgere der hvert valg har et ikon — et
+ * avkuttet siste segment på en telefon skjulte en hel modus.
  */
 @Composable
 fun <T> OptionSelector(
@@ -209,7 +210,8 @@ private fun <T> SegmentedOptions(
     compactWhenCramped: Boolean = false,
     selectedCheckmark: Boolean = true,
 ) {
-    val segments: @Composable (Modifier, Boolean, Boolean) -> Unit = { rowModifier, compact, short ->
+    // [compact] er breddene når raden bare viser ikoner for de ikke-valgte, ellers null.
+    val segments: @Composable (Modifier, CompactSegments?, Boolean) -> Unit = { rowModifier, compact, short ->
         SingleChoiceSegmentedButtonRow(modifier = rowModifier) {
             options.forEachIndexed { index, option ->
                 val vector = option.icon
@@ -223,7 +225,7 @@ private fun <T> SegmentedOptions(
                         when {
                             // Kompakt: ikonet står i innholdet (under), ikke her — Material tegner
                             // ikke ikonsloten når segmentet ikke har noen etikett ved siden av.
-                            compact -> Unit
+                            compact != null -> Unit
                             // Uten eget ikon beholder vi Material sin hake for det valgte segmentet.
                             vector == null -> if (selectedCheckmark) SegmentedButtonDefaults.Icon(active = isSelected)
                             else -> Icon(
@@ -234,11 +236,13 @@ private fun <T> SegmentedOptions(
                             )
                         }
                     },
-                    modifier = option.testTag?.let { Modifier.testTag(it) } ?: Modifier,
+                    modifier = (option.testTag?.let { Modifier.testTag(it) } ?: Modifier)
+                        // Vekten her går foran den like vekten Material gir hvert segment.
+                        .then(if (compact != null) Modifier.weight(compact.widthOf(isSelected).value) else Modifier),
                 ) {
                     // Kompakt: det valgte segmentet bærer navnet, de andre bare ikonet, med navnet
                     // som skjermlesertekst.
-                    if (compact && !isSelected && vector != null) {
+                    if (compact != null && !isSelected && vector != null) {
                         Icon(
                             imageVector = vector,
                             contentDescription = option.label,
@@ -267,11 +271,32 @@ private fun <T> SegmentedOptions(
         val shortFits = hasShort && optionsFitInRow(widestShort, options.size, SegmentChrome, maxWidth)
         val canCompact = compactWhenCramped && options.all { it.icon != null }
         if (fits) {
-            segments(Modifier.fillMaxWidth(), false, false)
+            segments(Modifier.fillMaxWidth(), null, false)
         } else if (shortFits) {
-            segments(Modifier.fillMaxWidth(), false, true)
+            segments(Modifier.fillMaxWidth(), null, true)
         } else if (canCompact) {
-            segments(Modifier.fillMaxWidth(), true, false)
+            val compact = compactSegments(
+                selectedLabel = widestLabelWidth(listOf(options[selectedIndex]), MaterialTheme.typography.labelLarge),
+                widestLabel = widest,
+                optionCount = options.size,
+                available = maxWidth,
+            )
+            if (compact.rowWidth <= maxWidth) {
+                segments(Modifier.fillMaxWidth(), compact, false)
+            } else {
+                val scrollState = rememberScrollState()
+                val density = LocalDensity.current
+                val viewportWidth = maxWidth
+                LaunchedEffect(selectedIndex, compact, viewportWidth) {
+                    val target = with(density) {
+                        (compact.icon * selectedIndex - (viewportWidth - compact.selected) / 2).roundToPx()
+                    }
+                    scrollState.animateScrollTo(target.coerceAtLeast(0))
+                }
+                Box(modifier = Modifier.fillMaxWidth().horizontalScroll(scrollState)) {
+                    segments(Modifier.width(compact.rowWidth), compact, false)
+                }
+            }
         } else {
             val rowWidth = rowWidthForOptions(widest, options.size, SegmentChrome)
             val segmentWidth = rowWidth / options.size
@@ -287,7 +312,7 @@ private fun <T> SegmentedOptions(
                 scrollState.animateScrollTo(target.coerceAtLeast(0))
             }
             Box(modifier = Modifier.fillMaxWidth().horizontalScroll(scrollState)) {
-                segments(Modifier.width(rowWidth), false, false)
+                segments(Modifier.width(rowWidth), null, false)
             }
         }
     }
@@ -581,6 +606,36 @@ private val TabChrome = 32.dp
  * brukt til å avgjøre om raden får plass.
  */
 private val SegmentChrome = 50.dp
+
+/** Det Material tegner rundt etiketten i et segment uten ikon: vannrett luft, med litt å gå på. */
+private val CompactLabelChrome = 32.dp
+
+/** Det smaleste et segment med bare ikon blir: en trykkflate. */
+private val CompactIconWidth = 48.dp
+
+/** Breddene i en kompakt pille: [selected] for segmentet med navnet, [icon] for hvert av de andre. */
+internal data class CompactSegments(val selected: Dp, val icon: Dp, val rowWidth: Dp) {
+    fun widthOf(isSelected: Boolean): Dp = if (isSelected) selected else icon
+}
+
+/**
+ * Fordeler [available] i en kompakt pille. Får navnene plass i en lik andel, er segmentene like brede.
+ * Ellers får det valgte plass til det bredeste navnet ([widestLabel]) så langt det går, så ikonene
+ * ikke flytter seg mer enn nødvendig når valget byttes, og ikonene deler resten. Får ikke
+ * [selectedLabel] plass ved siden av ikonene, blir raden bredere enn [available] og må rulle. Skilt ut
+ * for å kunne testes uten et skjermbilde.
+ */
+internal fun compactSegments(selectedLabel: Dp, widestLabel: Dp, optionCount: Int, available: Dp): CompactSegments {
+    val others = optionCount - 1
+    val share = available / optionCount
+    val beside = available - CompactIconWidth * others
+    val needed = selectedLabel + CompactLabelChrome
+    if (others == 0 || needed > beside) {
+        return CompactSegments(needed, CompactIconWidth, needed + CompactIconWidth * others)
+    }
+    val selected = maxOf(share, minOf(widestLabel + CompactLabelChrome, beside))
+    return CompactSegments(selected, (available - selected) / others, available)
+}
 
 /** Hvor bred uttoningen i hver kant av en rullende fanerad er. */
 private val ScrollFadeWidth = 24.dp
