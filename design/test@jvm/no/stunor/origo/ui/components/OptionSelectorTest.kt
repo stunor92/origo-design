@@ -329,6 +329,43 @@ class OptionSelectorTest {
         onNodeWithTag("leg:3").assertIsDisplayed()
     }
 
+    /** Fanene i «Klasser og løyper» på en telefon: ikoner for de andre, og alt synlig uten å rulle. */
+    @Test
+    fun crampedSegmentsWithIconsShowEveryOptionWithoutScrolling() = runComposeUiTest {
+        val labels = listOf("Fordel klasser", "Klasser", "Løyper", "Poster")
+        var selected by mutableStateOf("Klasser")
+        setContent {
+            OriGoTheme {
+                Box {
+                    Box(Modifier.width(300.dp)) {
+                        OptionSelector(
+                            options = labels.map { SelectorOption(it, it, icon = OrigoIcons.Map, testTag = "opt:$it") },
+                            selected = selected,
+                            onSelect = { selected = it },
+                            style = OptionSelectorStyle.Segmented,
+                            compactWhenCramped = true,
+                        )
+                    }
+                }
+            }
+        }
+        labels.forEach { onNodeWithTag("opt:$it").assertIsDisplayed() }
+        onNodeWithTag("opt:Løyper").assert(hasContentDescription("Løyper"))
+        onNodeWithTag("opt:Fordel klasser").performClick()
+        onNodeWithTag("opt:Fordel klasser").assertIsSelected()
+        labels.forEach { onNodeWithTag("opt:$it").assertIsDisplayed() }
+    }
+
+    @Test
+    fun compactSegmentsGiveTheNameTheWidthItNeeds() {
+        // Alle får en lik andel når navnene får plass i den.
+        assertEquals(CompactSegments(100.dp, 100.dp, 300.dp), compactSegments(40.dp, 60.dp, 3, 300.dp))
+        // Ellers får det valgte plass til det bredeste navnet, og ikonene deler resten.
+        assertEquals(CompactSegments(132.dp, 56.dp, 300.dp), compactSegments(40.dp, 100.dp, 4, 300.dp))
+        // Ikonene blir aldri smalere enn en trykkflate; da ruller raden.
+        assertEquals(CompactSegments(132.dp, 48.dp, 372.dp), compactSegments(100.dp, 100.dp, 6, 300.dp))
+    }
+
     @Test
     fun groupedTabsShowEachHeadingOnceAndReadTheGroupOnEveryOption() = runComposeUiTest {
         val grouped = listOf(

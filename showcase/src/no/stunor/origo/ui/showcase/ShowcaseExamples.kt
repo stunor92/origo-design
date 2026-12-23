@@ -215,6 +215,23 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             )
         }
     },
+    ShowcaseExample("OptionSelector", "Ikoner når det er trangt", width = 360) {
+        val options = listOf(
+            SelectorOption("distribute", "Fordel klasser", OrigoIcons.DistributeClasses),
+            SelectorOption("classes", "Klasser", OrigoIcons.Classes),
+            SelectorOption("courses", "Løyper", OrigoIcons.Courses),
+            SelectorOption("upload", "Last opp løyper", OrigoIcons.CourseFile),
+        )
+        var selected by remember { mutableStateOf("classes") }
+        Box(Modifier.padding(16.dp)) {
+            OptionSelector(
+                options = options,
+                selected = selected,
+                onSelect = { selected = it },
+                compactWhenCramped = toggle("Bare ikoner når det er trangt", true),
+            )
+        }
+    },
     ShowcaseExample("FormSection", width = 420) {
         Column(Modifier.padding(bottom = 16.dp)) {
             FormSection(
