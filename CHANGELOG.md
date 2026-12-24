@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/stunor92/origo-design/compare/1.8.0...1.8.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **selector:** give the chosen name its width in a compact segmented row ([#92](https://github.com/stunor92/origo-design/issues/92)) ([14dceff](https://github.com/stunor92/origo-design/commit/14dceff518971d6e5c3fee2c334fd7e32da3aaba))
+
 ## [1.8.0](https://github.com/stunor92/origo-design/compare/1.7.0...1.8.0) (2026-12-21)
 
 
