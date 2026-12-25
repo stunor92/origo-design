@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/stunor92/origo-design/compare/1.8.1...1.9.0) (2026-12-25)
+
+
+### Features
+
+* **timeline:** add the read-only timeline and its editor ([#94](https://github.com/stunor92/origo-design/issues/94)) ([a2286ff](https://github.com/stunor92/origo-design/commit/a2286ffc4fa53945372e3f178482db81203ba50e))
+
 ## [1.8.1](https://github.com/stunor92/origo-design/compare/1.8.0...1.8.1) (2026-12-23)
 
 
