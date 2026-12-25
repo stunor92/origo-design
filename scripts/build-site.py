@@ -44,6 +44,7 @@ COMPONENT_DIRS = [
     ("components/form", "Skjema (form/)"),
     ("components/image", "Bilde (image/)"),
     ("components/map", "Kart (map/)"),
+    ("components/timeline", "Tidslinje (timeline/)"),
     ("web", "Web (web/)"),
     ("illustration", "Illustrasjoner (illustration/)"),
 ]

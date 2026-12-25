@@ -69,4 +69,6 @@
     <string name="section_status_attention">Behöver ses över</string>
     <string name="section_status_missing">Saknas</string>
     <string name="section_status_not_done">Inte gjort</string>
+    <string name="timeline_earlier">Tidigare</string>
+    <string name="timeline_later">Senare</string>
 </resources>

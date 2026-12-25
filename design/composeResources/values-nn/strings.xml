@@ -69,4 +69,6 @@
     <string name="section_status_attention">Må sjåast på</string>
     <string name="section_status_missing">Manglar</string>
     <string name="section_status_not_done">Ikkje gjort</string>
+    <string name="timeline_earlier">Tidlegare</string>
+    <string name="timeline_later">Seinare</string>
 </resources>
