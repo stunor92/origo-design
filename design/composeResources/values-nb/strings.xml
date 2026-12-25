@@ -69,4 +69,6 @@
     <string name="section_status_attention">Må ses på</string>
     <string name="section_status_missing">Mangler</string>
     <string name="section_status_not_done">Ikke gjort</string>
+    <string name="timeline_earlier">Tidligere</string>
+    <string name="timeline_later">Senere</string>
 </resources>

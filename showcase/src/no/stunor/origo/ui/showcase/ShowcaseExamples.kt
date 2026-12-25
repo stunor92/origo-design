@@ -48,6 +48,16 @@ import no.stunor.origo.ui.components.DayGroup
 import no.stunor.origo.ui.components.EmptyListMessage
 import no.stunor.origo.ui.components.EnvironmentBanner
 import no.stunor.origo.ui.components.UsageMeter
+import no.stunor.origo.ui.components.timeline.Timeline
+import no.stunor.origo.ui.components.timeline.TimelineBlock
+import no.stunor.origo.ui.components.timeline.TimelineData
+import no.stunor.origo.ui.components.timeline.TimelineDensity
+import no.stunor.origo.ui.components.timeline.TimelineEditor
+import no.stunor.origo.ui.components.timeline.TimelineEmphasis
+import no.stunor.origo.ui.components.timeline.TimelineLane
+import no.stunor.origo.ui.components.timeline.TimelineLegend
+import no.stunor.origo.ui.components.timeline.TimelineTone
+import no.stunor.origo.ui.components.timeline.find
 import no.stunor.origo.ui.components.ErrorActionBanner
 import no.stunor.origo.ui.components.ExpandableFab
 import no.stunor.origo.ui.components.FabAction
@@ -619,6 +629,45 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             modifier = Modifier.fillMaxWidth().height(360.dp),
         )
     },
+    ShowcaseExample("Timeline", "Bred skjerm: navn og tid i blokkene", width = 900) {
+        Box(Modifier.padding(16.dp)) {
+            Timeline(exampleTimeline(collision = toggle("Kollisjon", true)), ::exampleClock, legend = ExampleTimelineLegend)
+        }
+    },
+    ShowcaseExample("Timeline", "Telefon: navn og tid under hver bane", width = 390) {
+        Box(Modifier.padding(16.dp)) {
+            Timeline(exampleTimeline(collision = toggle("Kollisjon", true)), ::exampleClock, legend = ExampleTimelineLegend)
+        }
+    },
+    ShowcaseExample("Timeline", "Kompakt, til en oversikt", width = 390) {
+        val now = toggle("Nå-merke", true)
+        Box(Modifier.padding(16.dp)) {
+            Timeline(
+                exampleTimeline(collision = false).copy(nowEpochSeconds = if (now) ExampleTimelineStart + 24 * 60 else null),
+                ::exampleClock,
+                density = TimelineDensity.Compact,
+                nowLabel = text("Nå-teksten", "Nå 10:24"),
+            )
+        }
+    },
+    ShowcaseExample("Timeline", "Kompakt, med én blokk uthevet", width = 390) {
+        val lane = exampleTimeline(collision = false).lanes[1]
+        val shown = lane.copy(
+            label = "",
+            blocks = lane.blocks.map {
+                it.copy(emphasis = if (it.id == "D21") TimelineEmphasis.Highlighted else TimelineEmphasis.Dimmed)
+            },
+        )
+        Box(Modifier.padding(16.dp)) {
+            Timeline(exampleTimeline(collision = false).copy(lanes = listOf(shown)), ::exampleClock, density = TimelineDensity.Compact)
+        }
+    },
+    ShowcaseExample("TimelineEditor", "Bred skjerm: tida bortover", width = 900) {
+        Box(Modifier.fillMaxWidth().height(500.dp)) { ExampleTimelineEditor() }
+    },
+    ShowcaseExample("TimelineEditor", "Telefon: tida nedover, banene som kolonner", width = 390) {
+        Box(Modifier.fillMaxWidth().height(620.dp)) { ExampleTimelineEditor() }
+    },
     ShowcaseExample("ExpandableFab", width = 320) {
         Box(Modifier.fillMaxWidth().height(120.dp)) {
             ExpandableFab(
@@ -628,6 +677,73 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
         }
     },
 )
+
+/** 10:00 en vilkårlig dag, i UTC. */
+private const val ExampleTimelineStart = 1_800_000_000L - 1_800_000_000L % 3600 + 2 * 3600
+
+private val ExampleTimelineLegend = TimelineLegend(filled = "Påmeldte", tail = "Ledige plasser", attention = "Kolliderer", outside = null)
+
+private fun exampleClock(epochSeconds: Long): String {
+    val minutes = ((epochSeconds % 86_400) / 60).toInt()
+    return "${(minutes / 60).toString().padStart(2, '0')}:${(minutes % 60).toString().padStart(2, '0')}"
+}
+
+/** Fem løyper med klassene sine i et startvindu på halvannen time; med [collision] står to klasser oppå hverandre på løype 3. */
+private fun exampleTimeline(collision: Boolean, moved: Map<String, Long> = emptyMap()): TimelineData {
+    fun block(id: String, startMinute: Int, runners: Int, vacant: Int): TimelineBlock {
+        val start = moved[id] ?: (ExampleTimelineStart + startMinute * 60L)
+        return TimelineBlock(
+            id = id,
+            label = id,
+            startEpochSeconds = start,
+            endEpochSeconds = start + (runners + vacant) * 120L,
+            tailStartEpochSeconds = start + runners * 120L,
+        )
+    }
+    val lanes = listOf(
+        TimelineLane("1", "Løype 1", listOf(block("H17-20", 0, 7, 2), block("H35", 18, 8, 2), block("H21", 38, 20, 3))),
+        TimelineLane("2", "Løype 2", listOf(block("D17-20", 0, 5, 2), block("D21", 14, 14, 3), block("H40", 48, 12, 2))),
+        TimelineLane("3", "Løype 3", listOf(block("D35", 0, 6, 2), block("D45", 16, 9, 2), block("H45", if (collision) 30 else 38, 11, 2))),
+        TimelineLane("4", "Løype 4", listOf(block("H50", 4, 10, 2), block("D50", 28, 8, 2), block("H60", 48, 9, 2))),
+        TimelineLane("5", "Løype 5", listOf(block("D60", 2, 7, 2), block("H70", 20, 6, 2), block("D70", 36, 5, 2))),
+    )
+    // Blokker på samme bane som overlapper i tid, kolliderer.
+    val marked = lanes.map { lane ->
+        lane.copy(
+            blocks = lane.blocks.map { block ->
+                val colliding = lane.blocks.any {
+                    it.id != block.id && it.startEpochSeconds < block.endEpochSeconds && block.startEpochSeconds < it.endEpochSeconds
+                }
+                if (colliding) block.copy(tone = TimelineTone.Attention) else block
+            },
+        )
+    }
+    return TimelineData(
+        windowStartEpochSeconds = ExampleTimelineStart,
+        windowEndEpochSeconds = ExampleTimelineStart + 90 * 60,
+        lanes = marked,
+        axisStartEpochSeconds = ExampleTimelineStart - 10 * 60,
+        axisEndEpochSeconds = ExampleTimelineStart + 100 * 60,
+    )
+}
+
+/** Redigeringen slik en app holder den: flyttingene ligger i appen, og dataene regnes ut på nytt for hver. */
+@Composable
+private fun ShowcaseScope.ExampleTimelineEditor() {
+    var moved by remember { mutableStateOf(mapOf<String, Long>()) }
+    var selected by remember { mutableStateOf<String?>("H45") }
+    val data = exampleTimeline(collision = toggle("Kollisjon", true), moved = moved)
+    val colliding = selected?.let(data::find)?.second?.tone == TimelineTone.Attention
+    TimelineEditor(
+        data = data,
+        timeLabel = ::exampleClock,
+        selectedId = selected,
+        onSelect = { selected = it },
+        onMove = { id, start -> moved = moved + (id to start) },
+        selectedNote = if (colliding) text("Merknaden", "Kolliderer med D45") else null,
+        legend = ExampleTimelineLegend.copy(outside = "Utenfor startvinduet"),
+    )
+}
 
 @Composable
 private fun ExampleDayRows(vararg rows: Pair<String, String>) {

@@ -69,4 +69,6 @@
     <string name="section_status_attention">Needs attention</string>
     <string name="section_status_missing">Missing</string>
     <string name="section_status_not_done">Not done</string>
+    <string name="timeline_earlier">Earlier</string>
+    <string name="timeline_later">Later</string>
 </resources>
