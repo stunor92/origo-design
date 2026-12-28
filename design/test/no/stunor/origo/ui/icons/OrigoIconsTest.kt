@@ -212,14 +212,18 @@ class OrigoIconsTest {
         }
     }
 
-    /** Transporten på Entur-kortet: buss, trikk og båt, tegnet av oss. */
+    /** Transportmidlene på en holdeplass: buss, trikk, tog, T-bane og båt, tegnet av oss. */
     @Test
     fun the_transport_symbols_are_in_the_set() {
         with(OrigoIcons) {
-            assertTrue(all.containsAll(listOf(Bus, Tram, Boat)))
+            assertTrue(all.containsAll(listOf(Bus, Tram, Train, Metro, Boat)))
             // Buss og trikk har to fylte lykter.
             listOf(Bus, Tram).forEach { icon ->
                 assertEquals(2, paths(icon).count { it.fill != null && it.stroke == null }, icon.name)
+            }
+            // Tog og T-bane har ingen lykter, så de ikke leses som trikken.
+            listOf(Train, Metro).forEach { icon ->
+                assertTrue(paths(icon).all { it.stroke != null && it.fill == null }, icon.name)
             }
             // Arenaskjermen er en skjerm på fot, ikke de fire rutene til «Arrangement».
             assertEquals(5, paths(ArenaDisplay).size)

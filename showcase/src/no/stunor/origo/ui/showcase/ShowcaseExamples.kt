@@ -536,6 +536,8 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             IconTag(OrigoIcons.Tram, text = text("Tekst", "1 & 2"), selected = selected, contentDescription = "Trikk")
             IconTag(OrigoIcons.Bus, text = "51", selected = selected, contentDescription = "Buss")
             IconTag(OrigoIcons.Bus, text = "48", contentDescription = "Buss")
+            IconTag(OrigoIcons.Train, text = "L1", contentDescription = "Tog")
+            IconTag(OrigoIcons.Metro, text = "5", contentDescription = "T-bane")
             IconTag(OrigoIcons.Parking, text = "2", contentDescription = "Parkering")
             IconTag(OrigoIcons.Boat, contentDescription = "Båt")
         }

@@ -1956,7 +1956,7 @@ object OrigoIcons {
         )
     }
 
-    /** Buss: fronten med frontrute, lykter og hjul. På Entur-kortet. */
+    /** Buss: fronten med frontrute, lykter og hjul. Transportmiddelet på en holdeplass. */
     val Bus: ImageVector by lazy {
         icon(
             name = "Bus",
@@ -1974,7 +1974,7 @@ object OrigoIcons {
         )
     }
 
-    /** Trikk: vognen med strømavtaker og lykter. På Entur-kortet. */
+    /** Trikk: vognen med strømavtaker og lykter. Bare for trikk; tog er [Train] og T-bane [Metro]. */
     val Tram: ImageVector by lazy {
         icon(
             name = "Tram",
@@ -1993,7 +1993,34 @@ object OrigoIcons {
         )
     }
 
-    /** Båt: en ferje sett fra siden. På Entur-kortet. */
+    /** Tog: et tog sett fra siden, med frontrute, på skinnen. Transportmiddelet på en stasjon. */
+    val Train: ImageVector by lazy {
+        icon(
+            name = "Train",
+            strokes = listOf(
+                "M24 72H128C184 72 232 116 232 152C232 168 220 176 204 176H24",
+                "M140 74V124H210",
+                "M24 124H88",
+                "M24 216H232",
+            ),
+        )
+    }
+
+    /** T-bane: vognfronten på skinner i en tunnel. Transportmiddelet på en stasjon. */
+    val Metro: ImageVector by lazy {
+        icon(
+            name = "Metro",
+            strokes = listOf(
+                "M28 224V124a100 100 0 0 1 200 0V224",
+                "M104 72H152a28 28 0 0 1 28 28V160a24 24 0 0 1 -24 24H100a24 24 0 0 1 -24 -24V100a28 28 0 0 1 28 -28z",
+                "M76 132H180",
+                "M92 184L76 224",
+                "M164 184L180 224",
+            ),
+        )
+    }
+
+    /** Båt: en ferje sett fra siden. Transportmiddelet på en kai. */
     val Boat: ImageVector by lazy {
         icon(
             name = "Boat",
@@ -2023,7 +2050,7 @@ object OrigoIcons {
             Usb, Bluetooth, Devices, ChipReader, Numpad, QrCode, Camera, Torch, TorchOn, File, Document, ImageFile,
             CourseFile, MapFile, Map, Layers, Image, Link, Upload, Share, Copy, OverviewFilled, CalendarFilled, AccountFilled, ResultsFilled,
             ClubFilled, Sun, Moon, ThemeSystem, Help, Flask, DragHandle, ArenaDisplay, Notice, Fullscreen, StatusIncluded,
-            Level, Dot, Bus, Tram, Boat, Forest, FloorPlan, Playground, Generated,
+            Level, Dot, Bus, Tram, Train, Metro, Boat, Forest, FloorPlan, Playground, Generated,
         )
 
     /** Den fylte utgaven av et symbol, for den valgte fanen i en bunnlinje — symbolet selv når det ikke har en. */
