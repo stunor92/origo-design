@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/stunor92/origo-design/compare/1.9.0...1.10.0) (2026-12-28)
+
+
+### Features
+
+* add IconTag and the Train and Metro icons ([#96](https://github.com/stunor92/origo-design/issues/96)) ([e907ef8](https://github.com/stunor92/origo-design/commit/e907ef88395ccc86c251a2c6f9442c8102b8f733))
+
 ## [1.9.0](https://github.com/stunor92/origo-design/compare/1.8.1...1.9.0) (2026-12-25)
 
 
