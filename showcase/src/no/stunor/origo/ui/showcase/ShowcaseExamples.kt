@@ -64,6 +64,7 @@ import no.stunor.origo.ui.components.FabAction
 import no.stunor.origo.ui.components.FilterCard
 import no.stunor.origo.ui.components.FilterCheckmarkRow
 import no.stunor.origo.ui.components.FilterRow
+import no.stunor.origo.ui.components.IconTag
 import no.stunor.origo.ui.components.InitialsAvatar
 import no.stunor.origo.ui.components.LabelBadge
 import no.stunor.origo.ui.components.NoteAction
@@ -527,6 +528,18 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             LabelBadge("Fremhevet", emphasised = true)
             LabelBadge("Anbefalt", accent = true)
             LabelBadge("Betalt", success = true, icon = OrigoIcons.Check)
+        }
+    },
+    ShowcaseExample("IconTag", width = 420) {
+        val selected = toggle("Valgt", true)
+        FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            IconTag(OrigoIcons.Tram, text = text("Tekst", "1 & 2"), selected = selected, contentDescription = "Trikk")
+            IconTag(OrigoIcons.Bus, text = "51", selected = selected, contentDescription = "Buss")
+            IconTag(OrigoIcons.Bus, text = "48", contentDescription = "Buss")
+            IconTag(OrigoIcons.Train, text = "L1", contentDescription = "Tog")
+            IconTag(OrigoIcons.Metro, text = "5", contentDescription = "T-bane")
+            IconTag(OrigoIcons.Parking, text = "2", contentDescription = "Parkering")
+            IconTag(OrigoIcons.Boat, contentDescription = "Båt")
         }
     },
     ShowcaseExample("BibBadge", width = 260) {

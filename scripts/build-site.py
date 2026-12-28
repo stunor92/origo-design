@@ -395,7 +395,7 @@ ICON_GROUPS = [
     ("Brikke og utstyr", "", ["Chip", "RentedOut", "ChipCheck", "ChipReader", "LiveStation", "TimingStation",
                               "Devices", "Usb", "Bluetooth", "Numpad", "QrCode", "Camera", "Torch"]),
     ("Filer", "", ["File", "Document", "ImageFile", "CourseFile", "MapFile", "Image"]),
-    ("Reise", "Symbolene på Entur-kortet.", ["Bus", "Tram", "Boat"]),
+    ("Reise", "Transportmiddelet på en holdeplass, ett symbol for hvert.", ["Bus", "Tram", "Train", "Metro", "Boat"]),
 ]
 
 # Varianter som ikke heter «…Filled», men er samme symbol i en annen tilstand: grunnsymbolet med
