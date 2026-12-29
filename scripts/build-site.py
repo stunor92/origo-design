@@ -291,6 +291,7 @@ COLOR_GROUPS = [
     ("Filer", lambda n: n.startswith("drive-") or n == "surface-drive"),
     ("Løype", lambda n: n.startswith("course-") or n == "surface-course"),
     ("Status", lambda n: n.startswith(("success", "error", "alert"))),
+    ("Løypenivå", lambda n: n.startswith("level-")),
     ("Kart og løype", lambda n: n in {"result-blue", "start-red", "entry-green"}),
 ]
 

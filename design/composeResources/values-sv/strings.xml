@@ -71,4 +71,9 @@
     <string name="section_status_not_done">Inte gjort</string>
     <string name="timeline_earlier">Tidigare</string>
     <string name="timeline_later">Senare</string>
+    <string name="course_level_description">Nivå %1$s: %2$s</string>
+    <string name="course_level_n">Nybörjare</string>
+    <string name="course_level_c">Ganska lätt</string>
+    <string name="course_level_b">Medelsvår</string>
+    <string name="course_level_a">Svår</string>
 </resources>

@@ -2,6 +2,8 @@ package no.stunor.origo.ui.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import no.stunor.origo.ui.components.CourseLevel
+import no.stunor.origo.ui.components.parseHexColorArgb
 
 val darkOrange = Color(0xFFB85614)
 val lightOrange = Color(0xFFFF812B)
@@ -180,3 +182,14 @@ fun bronzeColor(): Color = bronze
 fun courseOverprintColor(
     darkTheme: Boolean = LocalOriGoDarkTheme.current,
 ): Color = if (darkTheme) lightReplayPurple else purple
+
+/** Fargen til løypenivået [level], lik i begge temaer: den er nivåets egen, som forbundet bruker den. */
+fun courseLevelColor(level: CourseLevel): Color = Color(parseHexColorArgb(level.colorHex))
+
+/** Teksten på [courseLevelColor]. Alle fire er mørke nok for hvit. */
+fun onCourseLevelColor(): Color = Color.White
+
+/** En tynn kant rundt det svarte nivået i mørkt tema, der det ellers forsvinner i flaten. */
+@Composable
+fun courseLevelBorderColor(level: CourseLevel, darkTheme: Boolean = LocalOriGoDarkTheme.current): Color =
+    if (darkTheme && level == CourseLevel.A) Color.White.copy(alpha = 0.45f) else Color.Transparent
