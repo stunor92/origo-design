@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/stunor92/origo-design/compare/1.11.0...1.12.0) (2026-12-29)
+
+
+### Features
+
+* **icons:** add licence, key, palette, archive and storage icons ([#100](https://github.com/stunor92/origo-design/issues/100)) ([945f43b](https://github.com/stunor92/origo-design/commit/945f43b622277611437f71b342ad335c7e1a809b))
+
 ## [1.11.0](https://github.com/stunor92/origo-design/compare/1.10.0...1.11.0) (2026-12-29)
 
 
