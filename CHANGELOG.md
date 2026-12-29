@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/stunor92/origo-design/compare/1.10.0...1.11.0) (2026-12-29)
+
+
+### Features
+
+* **components:** add CourseLevelBadge ([#98](https://github.com/stunor92/origo-design/issues/98)) ([281fc7b](https://github.com/stunor92/origo-design/commit/281fc7b4561404f337fda0100c9b29a0a0576889))
+
 ## [1.10.0](https://github.com/stunor92/origo-design/compare/1.9.0...1.10.0) (2026-12-28)
 
 
