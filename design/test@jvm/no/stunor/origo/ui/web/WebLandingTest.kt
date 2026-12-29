@@ -39,6 +39,7 @@ class WebLandingTest {
         testEnvironment: Boolean = false,
         signedIn: Boolean = false,
         beta: Boolean = false,
+        aside: Boolean = false,
     ) = setContent {
         OriGoTheme(darkTheme = false, brand = OriBrand.Maps) {
             CompositionLocalProvider(LocalWebBeta provides beta) {
@@ -57,10 +58,29 @@ class WebLandingTest {
                         testEnvironment = testEnvironment,
                         signedIn = signedIn,
                         links = listOf(WebLandingLink("App Store", {})),
+                        extra = if (aside) ({ Text("Lista", Modifier.testTag("extra")) }) else null,
+                        aside = if (aside) ({ Text("Lagring", Modifier.testTag("aside")) }) else null,
                     )
                 }
             }
         }
+    }
+
+    @Test
+    fun detUnderKortetStårIHøyreSpaltePåBredSkjerm() = runComposeUiTest {
+        show(width = 1000.dp, signedIn = true, aside = true)
+        val panel = onNodeWithTag(WEB_LANDING_SIGN_IN_TAG).getBoundsInRoot()
+        val aside = onNodeWithTag("aside").getBoundsInRoot()
+        assertEquals(panel.left, aside.left)
+        assertEquals(24f, (aside.top - panel.bottom).value, 1f)
+    }
+
+    @Test
+    fun detUnderKortetStårSistPåSmalSkjerm() = runComposeUiTest {
+        show(width = 390.dp, signedIn = true, aside = true)
+        val extra = onNodeWithTag("extra").getBoundsInRoot()
+        assertTrue(onNodeWithTag(WEB_LANDING_SIGN_IN_TAG).getBoundsInRoot().bottom < extra.top)
+        assertTrue(onNodeWithTag("aside").getBoundsInRoot().top > extra.bottom)
     }
 
     @Test

@@ -119,6 +119,9 @@ data class WebLandingLink(val label: String, val onClick: () -> Unit, val icon: 
  * resten. Den får det som ligger over som innrykk: kanten til venstre for innholdet, [extra] over og kortet
  * til høyre. Gi det videre til `GeoMap(contentPadding)`, så knappene og utsnittet havner i den frie delen.
  *
+ * [aside] står under kortet: det som hører til det brukeren har valgt i [extra], som lagringen og papirkurven til
+ * klubben. På smal skjerm kommer det sist, etter [extra].
+ *
  * Med [testEnvironment] står den gule «Testmiljø»-stripa over bildet, som i [WebPageHeader]. Er appen i beta
  * ([LocalWebBeta]), står «Beta» ved logoen i bildet.
  */
@@ -136,6 +139,7 @@ fun WebLanding(
     links: List<WebLandingLink> = emptyList(),
     extra: (@Composable () -> Unit)? = null,
     backdrop: (@Composable (contentPadding: PaddingValues) -> Unit)? = null,
+    aside: (@Composable () -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
         val wide = maxWidth >= WebLandingSideBySideMinWidth
@@ -201,7 +205,10 @@ fun WebLanding(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                         Row(content, horizontalArrangement = Arrangement.spacedBy(PanelGap)) {
                             left(Modifier.weight(1f).onSizeChanged { leftHeight = with(density) { it.height.toDp() } }, 2)
-                            panelCard(Modifier.width(PanelWidth).overlapUp(if (signedIn) CompactPanelOverlap else PanelOverlap))
+                            Column(Modifier.width(PanelWidth), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                                panelCard(Modifier.fillMaxWidth().overlapUp(if (signedIn) CompactPanelOverlap else PanelOverlap))
+                                aside?.invoke()
+                            }
                         }
                     }
                 }
@@ -209,6 +216,7 @@ fun WebLanding(
                 Column(content, verticalArrangement = Arrangement.spacedBy(24.dp)) {
                     panelCard(Modifier.fillMaxWidth())
                     left(Modifier.fillMaxWidth(), 1)
+                    aside?.invoke()
                 }
                 if (showBackdrop) {
                     Box(Modifier.fillMaxWidth().height((pageHeight * 0.6f).coerceAtLeast(360.dp))) {
@@ -225,6 +233,38 @@ private val PanelGap = 48.dp
 /** Så mye av flaten bak som minst er fri under punktene, så et kart der har plass til å vise noe. */
 private val BackdropMinFree = 360.dp
 private val PanelWidth = 400.dp
+
+/** Landingssiden fra 1.3, uten noe under kortet. */
+@Deprecated("Bruk den med aside.", level = DeprecationLevel.HIDDEN)
+@Composable
+fun WebLanding(
+    title: String,
+    intro: String,
+    features: List<WebLandingFeature>,
+    panelTitle: String,
+    panel: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    brand: OriBrand = LocalOriBrand.current,
+    testEnvironment: Boolean = false,
+    signedIn: Boolean = false,
+    links: List<WebLandingLink> = emptyList(),
+    extra: (@Composable () -> Unit)? = null,
+    backdrop: (@Composable (contentPadding: PaddingValues) -> Unit)? = null,
+) = WebLanding(
+    title = title,
+    intro = intro,
+    features = features,
+    panelTitle = panelTitle,
+    panel = panel,
+    modifier = modifier,
+    brand = brand,
+    testEnvironment = testEnvironment,
+    signedIn = signedIn,
+    links = links,
+    extra = extra,
+    backdrop = backdrop,
+    aside = null,
+)
 
 /** Landingssiden fra 1.2, med innloggingen i kortet. */
 @Deprecated(
@@ -253,6 +293,7 @@ fun WebLanding(
     brand = brand,
     testEnvironment = testEnvironment,
     extra = extra,
+    aside = null,
 )
 
 /**
