@@ -71,4 +71,9 @@
     <string name="section_status_not_done">Not done</string>
     <string name="timeline_earlier">Earlier</string>
     <string name="timeline_later">Later</string>
+    <string name="course_level_description">Level %1$s: %2$s</string>
+    <string name="course_level_n">Beginner</string>
+    <string name="course_level_c">Fairly easy</string>
+    <string name="course_level_b">Moderate</string>
+    <string name="course_level_a">Difficult</string>
 </resources>

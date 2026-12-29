@@ -64,6 +64,7 @@ Tokenene ligger i [`tokens.json`](tokens.json) med bruksnotat på hver enkelt. I
 - `origo-brand` (#C55C14), `organiser-brand` (#5E7F1B), `maps-brand` (#CC0000), `drive-brand` (#048DA4) og `course-brand` (#A0259F) er *logofargene*. De skifter ikke mellom temaene og brukes bare i logo og ikon.
 - Kart- og løypefargene (`start-red`, `result-blue`, `entry-green`) er funksjonelle og hører til kartgrafikken. De er ikke merkefarger og skal ikke brukes dekorativt. Merk at Kart-rødt ligger nær ISOM-rødt i kartet — legg aldri merkefargen oppå et kartutsnitt der den kan forveksles med løypepåtegning.
 - `weather-blue` er fargen til værkortet (`weatherColor()`), himmelblå så den ikke forveksles med `result-blue`.
+- `level-n` / `level-c` / `level-b` / `level-a` er løypenivåene: grønn, blå, rød og svart. De brukes bare i `CourseLevelBadge`, med hvit tekst, og er like i begge temaer.
 - `alert` er en flatefarge. Gul tekst leses ikke. Tekst og ikoner oppå `alert` er svarte i begge temaene (`onAlertColor()`).
 
 Kontrast: `ink-muted` på `surface-100` er ~5:1, `origo-primary` og `drive-primary` på hvit er ~4.8:1, `course-primary` ~7.7:1 og `organiser-primary` ~6.1:1. `alert` og `success` er under kravet som tekstfarger og er derfor definert som flate- og ikonfarger.

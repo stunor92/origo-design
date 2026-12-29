@@ -66,6 +66,8 @@ import no.stunor.origo.ui.components.FilterCheckmarkRow
 import no.stunor.origo.ui.components.FilterRow
 import no.stunor.origo.ui.components.IconTag
 import no.stunor.origo.ui.components.InitialsAvatar
+import no.stunor.origo.ui.components.CourseLevel
+import no.stunor.origo.ui.components.CourseLevelBadge
 import no.stunor.origo.ui.components.LabelBadge
 import no.stunor.origo.ui.components.NoteAction
 import no.stunor.origo.ui.components.NoteCard
@@ -528,6 +530,12 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             LabelBadge("Fremhevet", emphasised = true)
             LabelBadge("Anbefalt", accent = true)
             LabelBadge("Betalt", success = true, icon = OrigoIcons.Check)
+        }
+    },
+    ShowcaseExample("CourseLevelBadge", width = 420) {
+        val showName = toggle("Med navn", false)
+        FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CourseLevel.entries.forEach { CourseLevelBadge(it, showName = showName) }
         }
     },
     ShowcaseExample("IconTag", width = 420) {
