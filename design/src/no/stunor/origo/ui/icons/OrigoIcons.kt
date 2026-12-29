@@ -2032,6 +2032,63 @@ object OrigoIcons {
         )
     }
 
+    /** Lisens: et takket segl med en hake. Rosetten og medaljen er opptatt av mesterskapet ([Championship]). */
+    val Licence: ImageVector by lazy {
+        icon(
+            name = "Licence",
+            strokes = listOf(
+                "M128 24L156 44L190 42L200 75L228 94L216 126L228 158L200 177L190 210L156 208L128 228L100 208L66 210L56 177L28 158L40 126L28 94L56 75L66 42L100 44z",
+                "M92 128L118 154L166 104",
+            ),
+        )
+    }
+
+    /** Nøkkel: en API-nøkkel til et annet system. Et låst felt er [Lock], og hvem som har tilgang er [AccessControl]. */
+    val Key: ImageVector by lazy {
+        icon(
+            name = "Key",
+            strokes = listOf(
+                "M160 24a72 72 0 1 1 -22 140.6L120 184H96V208H72V232H24V184L91.4 116.6A72 72 0 0 1 160 24z",
+            ),
+            fills = listOf("M166 76a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z"),
+        )
+    }
+
+    /** Farger og logo: en malerpalett med tre fargeklatter. */
+    val Palette: ImageVector by lazy {
+        icon(
+            name = "Palette",
+            strokes = listOf(
+                "M128 28a100 100 0 0 0 0 200c18 0 26 -14 20 -30c-7 -20 6 -38 27 -38H200c18 0 28 -14 28 -34C228 70 184 28 128 28z",
+            ),
+            fills = listOf("M67 132a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z", "M87 84a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z", "M139 76a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z"),
+        )
+    }
+
+    /** Arkiv: en boks med lokk, for hvor lenge noe blir liggende. En klokke ville lignet [ChangeLog]. */
+    val Archive: ImageVector by lazy {
+        icon(
+            name = "Archive",
+            strokes = listOf(
+                "M32 48H224a8 8 0 0 1 8 8V88a8 8 0 0 1 -8 8H32a8 8 0 0 1 -8 -8V56a8 8 0 0 1 8 -8z",
+                "M40 96V200a8 8 0 0 0 8 8H208a8 8 0 0 0 8 -8V96",
+                "M104 136H152",
+            ),
+        )
+    }
+
+    /** Lagringsplass: en sylinder i tre lag, for hvor mye plass filene tar. */
+    val Storage: ImageVector by lazy {
+        icon(
+            name = "Storage",
+            strokes = listOf(
+                "M40 72a88 40 0 1 0 176 0a88 40 0 1 0 -176 0z",
+                "M40 72V184c0 22 39 40 88 40s88 -18 88 -40V72",
+                "M40 128c0 22 39 40 88 40s88 -18 88 -40",
+            ),
+        )
+    }
+
     /** Alle symbolene i settet, for testen som bygger dem. */
     internal val all: List<ImageVector> get() =
         listOf(
@@ -2051,6 +2108,7 @@ object OrigoIcons {
             CourseFile, MapFile, Map, Layers, Image, Link, Upload, Share, Copy, OverviewFilled, CalendarFilled, AccountFilled, ResultsFilled,
             ClubFilled, Sun, Moon, ThemeSystem, Help, Flask, DragHandle, ArenaDisplay, Notice, Fullscreen, StatusIncluded,
             Level, Dot, Bus, Tram, Train, Metro, Boat, Forest, FloorPlan, Playground, Generated,
+            Licence, Key, Palette, Archive, Storage,
         )
 
     /** Den fylte utgaven av et symbol, for den valgte fanen i en bunnlinje — symbolet selv når det ikke har en. */

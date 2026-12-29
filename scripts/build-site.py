@@ -381,7 +381,7 @@ ICON_GROUPS = [
     ("Status", "Fylte merker med tegnet som hull, like store, så de kan stå i samme kolonne.",
      ["StatusNotStarted", "StatusIncluded", "StatusDone", "StatusMinus", "StatusError", "StatusWarning",
       "StatusInfo", "Help", "Dot", "Cancelled"]),
-    ("Konto og innstillinger", "", ["Envelope", "Lock", "Shield", "SignOut", "AccessControl", "Sun", "Moon",
+    ("Konto og innstillinger", "", ["Envelope", "Lock", "Key", "Shield", "SignOut", "AccessControl", "Licence", "Palette", "Sun", "Moon",
                                     "ThemeSystem", "Globe"]),
     ("Løp og disipliner", "", ["Training", "QuickTraining", "Flask", "Championship", "Level", "FootO", "SkiO", "MtbO",
                                "PreO", "Sprint", "MiddleDistance", "LongDistance", "UltraLongDistance"]),
@@ -395,7 +395,7 @@ ICON_GROUPS = [
                         "ChangeLog", "Guide", "Feedback"]),
     ("Brikke og utstyr", "", ["Chip", "RentedOut", "ChipCheck", "ChipReader", "LiveStation", "TimingStation",
                               "Devices", "Usb", "Bluetooth", "Numpad", "QrCode", "Camera", "Torch"]),
-    ("Filer", "", ["File", "Document", "ImageFile", "CourseFile", "MapFile", "Image"]),
+    ("Filer", "", ["File", "Document", "ImageFile", "CourseFile", "MapFile", "Image", "Archive", "Storage"]),
     ("Reise", "Transportmiddelet på en holdeplass, ett symbol for hvert.", ["Bus", "Tram", "Train", "Metro", "Boat"]),
 ]
 
