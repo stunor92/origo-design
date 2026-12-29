@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.0](https://github.com/stunor92/origo-design/compare/1.12.0...1.13.0) (2026-12-29)
+
+
+### Features
+
+* **components:** add UsageCard and let WebLanding hold more under the card ([#102](https://github.com/stunor92/origo-design/issues/102)) ([346e913](https://github.com/stunor92/origo-design/commit/346e913daf7163025d7472c79325e3f8f1f0f7ff))
+
 ## [1.12.0](https://github.com/stunor92/origo-design/compare/1.11.0...1.12.0) (2026-12-29)
 
 
