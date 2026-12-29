@@ -47,7 +47,11 @@ import no.stunor.origo.ui.components.DateLeaf
 import no.stunor.origo.ui.components.DayGroup
 import no.stunor.origo.ui.components.EmptyListMessage
 import no.stunor.origo.ui.components.EnvironmentBanner
+import no.stunor.origo.ui.components.UsageCard
+import no.stunor.origo.ui.components.UsageCardFailed
+import no.stunor.origo.ui.components.UsageCardLoading
 import no.stunor.origo.ui.components.UsageMeter
+import no.stunor.origo.ui.components.UsagePart
 import no.stunor.origo.ui.components.timeline.Timeline
 import no.stunor.origo.ui.components.timeline.TimelineBlock
 import no.stunor.origo.ui.components.timeline.TimelineData
@@ -181,6 +185,28 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             limitBytes = (10.5 * gb).toLong(),
             note = if (toggle("Merknad", false)) text("Merknaden", "Nye opplastinger stoppes.") else null,
         )
+    },
+    ShowcaseExample("UsageCard", width = 400) {
+        val mb = 1024L * 1024
+        val used = choice("Brukt", listOf(26, 462, 500), 26) { "$it MB" }
+        val stopped = toggle("Stopper opplastinger", used == 500)
+        Box(Modifier.padding(16.dp)) {
+            ExampleUsageCard(used * mb, 500 * mb, stopped, toggle("Knapp", true))
+        }
+    },
+    ShowcaseExample("UsageCard", "Nesten fullt", width = 400) {
+        val mb = 1024L * 1024
+        Box(Modifier.padding(16.dp)) { ExampleUsageCard(462 * mb, 500 * mb, stopped = false, action = true) }
+    },
+    ShowcaseExample("UsageCard", "Fullt", width = 400) {
+        val mb = 1024L * 1024
+        Box(Modifier.padding(16.dp)) { ExampleUsageCard(500 * mb, 500 * mb, stopped = true, action = true) }
+    },
+    ShowcaseExample("UsageCardLoading", width = 400) {
+        Box(Modifier.padding(16.dp)) { UsageCardLoading(text("Etikett", "Lagring")) }
+    },
+    ShowcaseExample("UsageCardFailed", width = 400) {
+        Box(Modifier.padding(16.dp)) { UsageCardFailed(text("Etikett", "Lagring"), onRetry = {}) }
     },
     ShowcaseExample("WebTopBar", "Bred skjerm", width = 1180) {
         ExampleTopBar(context = false)
@@ -969,8 +995,29 @@ private fun ShowcaseScope.ExampleLandingContent(loggedIn: Boolean, backdrop: Boo
             }
         },
         backdrop = if (backdrop) ({ padding -> ExampleLandingMap(padding) }) else null,
+        aside = if (toggle("Under kortet", loggedIn && !backdrop)) {
+            { ExampleUsageCard(26L * 1024 * 1024, 500L * 1024 * 1024, stopped = false, action = false) }
+        } else {
+            null
+        },
     )
 }
+
+/** Tre deler av plassen, som kart, filer og papirkurv i OriGo Kart og OriGo Filer. */
+@Composable
+private fun ShowcaseScope.ExampleUsageCard(used: Long, limit: Long, stopped: Boolean, action: Boolean) = UsageCard(
+    label = text("Etikett", "Lagring"),
+    parts = listOf(
+        UsagePart("Kart", used * 8 / 10),
+        UsagePart("Filer", used * 12 / 100),
+        UsagePart("Papirkurv", used - used * 8 / 10 - used * 12 / 100),
+    ),
+    limitBytes = limit,
+    blocked = stopped,
+    note = if (stopped) text("Merknad", "Nye opplastinger er stoppet.") else null,
+    actionLabel = if (action && used * 10 >= limit * 9) text("Knappen", "Kjøp mer plass") else null,
+    onClick = {},
+)
 
 /** Kartet bak, som de offentlige kartene i OriGo Kart: løypa midt i det som ikke ligger under noe. */
 @Composable

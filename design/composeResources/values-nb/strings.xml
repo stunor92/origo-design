@@ -65,6 +65,10 @@
     <string name="picker_clear_selection">Nullstill</string>
     <string name="usage_meter_of">%1$s av %2$s</string>
     <string name="usage_meter_decimal_separator">,</string>
+    <string name="usage_card_free">%1$s ledig</string>
+    <string name="usage_card_full">Fullt</string>
+    <string name="usage_card_not_loaded">Ikke hentet</string>
+    <string name="usage_card_retry">Prøv igjen</string>
     <string name="section_status_done">Ferdig</string>
     <string name="section_status_attention">Må ses på</string>
     <string name="section_status_missing">Mangler</string>

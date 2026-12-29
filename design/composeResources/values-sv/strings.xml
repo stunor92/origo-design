@@ -65,6 +65,10 @@
     <string name="picker_clear_selection">Rensa</string>
     <string name="usage_meter_of">%1$s av %2$s</string>
     <string name="usage_meter_decimal_separator">,</string>
+    <string name="usage_card_free">%1$s ledigt</string>
+    <string name="usage_card_full">Fullt</string>
+    <string name="usage_card_not_loaded">Inte hämtat</string>
+    <string name="usage_card_retry">Försök igen</string>
     <string name="section_status_done">Klart</string>
     <string name="section_status_attention">Behöver ses över</string>
     <string name="section_status_missing">Saknas</string>
