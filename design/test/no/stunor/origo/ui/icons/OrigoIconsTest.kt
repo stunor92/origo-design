@@ -240,5 +240,21 @@ class OrigoIconsTest {
         }
     }
 
+    /** Klubbens kort i OriGo Arrangør og lagringen i Kart og Filer: de valgte tegningene, med hver sine deler. */
+    @Test
+    fun the_club_symbols_have_the_chosen_parts() {
+        with(OrigoIcons) {
+            listOf(Licence, Key, Palette, Archive, Storage).forEach { assertTrue(all.contains(it), it.name) }
+            // Seglet med haken, uten fylte deler: det skal ikke leses som statusmerket [StatusDone].
+            assertEquals(2, paths(Licence).size)
+            assertTrue(paths(Licence).all { it.fill == null })
+            // Hullet i nøkkelen og de tre fargeklattene er fylte.
+            assertEquals(1, paths(Key).count { it.fill != null })
+            assertEquals(3, paths(Palette).count { it.fill != null })
+            assertEquals(3, paths(Archive).size)
+            assertEquals(3, paths(Storage).size)
+        }
+    }
+
     private fun paths(icon: ImageVector): List<VectorPath> = (0 until icon.root.size).map { icon.root[it] as VectorPath }
 }
