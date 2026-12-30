@@ -39,6 +39,8 @@ version, so every change here is a change to their look. Read this file before c
   renders of `showcaseExamples` in OriGo, light and dark, while they load and in browsers without WasmGC). So a change there shows on the page under `next/`
   after the next push to `main` and in its root with the next release, and the page is fixed in those sources, not
   in `site/`. CI builds it; render it (see `README.md`) after a visual change.
+- `renovate/ori.json5`: the Renovate setup every OriGo repository shares. It lies here because this repository is
+  public, and a public repository cannot read a preset in a private one. So keep secrets and internal details out of it.
 
 Nothing here may know about races, persons, clubs, Eventor, Supabase or any app's data. A component that needs a
 domain type belongs in the app. `ProfileOverview` is the look of the profile's front page only: it takes names, pictures,
