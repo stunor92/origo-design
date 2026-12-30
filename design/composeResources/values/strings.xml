@@ -80,4 +80,15 @@
     <string name="course_level_c">Fairly easy</string>
     <string name="course_level_b">Moderate</string>
     <string name="course_level_a">Difficult</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_people_section">People</string>
+    <string name="profile_add_person">Add person</string>
+    <string name="profile_settings_section">Settings</string>
+    <string name="profile_account_section">Account</string>
+    <string name="profile_log_out">Log out</string>
+    <string name="profile_admin_section">Administration</string>
+    <string name="profile_about_section">About</string>
+    <string name="profile_delete_account">Delete account</string>
+    <string name="profile_delete_confirm">Do you want to delete your account? This cannot be undone.</string>
+    <string name="profile_delete">Delete</string>
 </resources>
