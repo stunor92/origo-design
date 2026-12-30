@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.0](https://github.com/stunor92/origo-design/compare/1.14.0...1.15.0) (2026-12-30)
+
+
+### Features
+
+* **components:** show a logo and a flag in the select menu ([#106](https://github.com/stunor92/origo-design/issues/106)) ([9726801](https://github.com/stunor92/origo-design/commit/97268012f949f19319b318f2c3b21cb4c23b9a08))
+
 ## [1.14.0](https://github.com/stunor92/origo-design/compare/1.13.0...1.14.0) (2026-12-30)
 
 
