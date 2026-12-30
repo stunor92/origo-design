@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0](https://github.com/stunor92/origo-design/compare/1.13.0...1.14.0) (2026-12-30)
+
+
+### Features
+
+* **components:** add avatar stack, flag logo, add row and image picker ([#104](https://github.com/stunor92/origo-design/issues/104)) ([9b331c7](https://github.com/stunor92/origo-design/commit/9b331c745f6bc344e16c31c4ecbe8bd102b5da69))
+
 ## [1.13.0](https://github.com/stunor92/origo-design/compare/1.12.0...1.13.0) (2026-12-29)
 
 
