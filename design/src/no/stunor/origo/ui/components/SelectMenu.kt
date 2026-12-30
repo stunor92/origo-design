@@ -52,8 +52,9 @@ const val SELECT_MENU_SUPPORTING_TAG: String = "select-menu-supporting"
  * selv nettopp da. Valgene gjenbruker [SelectorOption], så en rad som bytter fra segmenter til
  * meny beholder både etikettene og testtaggene sine.
  *
- * I menyen står [SelectorOption.icon] foran og [SelectorOption.supportingText] under etiketten. Har
- * noen av valgene et ikon, holdes plassen av også for dem uten, så etikettene står på linje.
+ * I menyen står [SelectorOption.icon] eller [SelectorOption.leading] foran og [SelectorOption.supportingText] under
+ * etiketten. Har noen av valgene et ikon, holdes plassen av også for dem uten, så etikettene står på linje. Ankeret
+ * viser ingen av dem.
  */
 @Composable
 fun <T> SelectMenu(
@@ -94,9 +95,10 @@ fun <T> SelectMenu(
             )
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            val anyIcon = options.any { it.icon != null }
+            val anyIcon = options.any { it.icon != null || it.leading != null }
             options.forEach { option ->
                 val iconSlot: (@Composable () -> Unit)? = when {
+                    option.leading != null -> option.leading
                     option.icon != null -> {
                         { Icon(imageVector = option.icon, contentDescription = null, modifier = Modifier.size(18.dp)) }
                     }
@@ -118,12 +120,18 @@ fun <T> SelectMenu(
                                 Text(option.label)
                             }
                             option.supportingText?.let {
-                                Text(
-                                    it,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.testTag(SELECT_MENU_SUPPORTING_TAG),
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    option.supportingLeading?.invoke()
+                                    Text(
+                                        it,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.testTag(SELECT_MENU_SUPPORTING_TAG),
+                                    )
+                                }
                             }
                         }
                     },

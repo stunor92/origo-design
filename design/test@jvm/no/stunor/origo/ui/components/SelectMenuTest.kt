@@ -1,5 +1,10 @@
 package no.stunor.origo.ui.components
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -112,5 +117,31 @@ class SelectMenuTest {
         onNodeWithTag(SELECT_MENU_TAG).performClick()
         waitForIdle()
         onAllNodesWithTag("opt:FREE").assertCountEquals(0)
+    }
+
+    /** Logoen og flagget står bare i menyen: ankeret viser etiketten alene. */
+    @Test
+    fun leadingContentStandsOnlyInTheMenu() = runComposeUiTest {
+        setContent {
+            OriGoTheme {
+                SelectMenu(
+                    options = options(Form.DRAWN, Form.FREE).map { option ->
+                        option.copy(
+                            supportingText = "Undertekst",
+                            leading = { Box(Modifier.size(24.dp).testTag("logo")) },
+                            supportingLeading = { Box(Modifier.size(16.dp).testTag("flag")) },
+                        )
+                    },
+                    selected = Form.DRAWN,
+                    onSelect = {},
+                )
+            }
+        }
+        onAllNodesWithTag("logo", useUnmergedTree = true).assertCountEquals(0)
+        onAllNodesWithTag("flag", useUnmergedTree = true).assertCountEquals(0)
+
+        onNodeWithTag(SELECT_MENU_TAG).performClick()
+        onAllNodesWithTag("logo", useUnmergedTree = true).assertCountEquals(2)
+        onAllNodesWithTag("flag", useUnmergedTree = true).assertCountEquals(2)
     }
 }

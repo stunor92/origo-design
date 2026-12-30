@@ -91,6 +91,8 @@ import no.stunor.origo.ui.components.form.FormAddRow
 import no.stunor.origo.ui.components.form.FormSearchPicker
 import no.stunor.origo.ui.components.image.AvatarStack
 import no.stunor.origo.ui.components.image.FlagLogo
+import no.stunor.origo.ui.components.image.ImageAvatar
+import no.stunor.origo.ui.components.image.ImageAvatarShape
 import no.stunor.origo.ui.components.image.StackedAvatar
 import no.stunor.origo.ui.components.form.searchState
 import no.stunor.origo.ui.components.form.SearchSection
@@ -323,6 +325,28 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
                     selected = selected,
                     onSelect = { selected = it },
                     placeholder = "Ikke valgt",
+                    divider = false,
+                )
+            }
+        }
+    },
+    ShowcaseExample("FormSelectRow", "Med logo og flagg i menyen", width = 420) {
+        var selected by remember { mutableStateOf<String?>("no") }
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = "Kartdata") {
+                FormSelectRow(
+                    label = "Klubb",
+                    options = listOf(Triple("no", "Norsk orientering", "NOR"), Triple("se", "Svensk orientering", "SWE")).map { (id, federation, country) ->
+                        SelectorOption(
+                            value = id,
+                            label = "Granlia OK",
+                            supportingText = federation,
+                            leading = { ImageAvatar(null, "Granlia OK", size = 28.dp, shape = ImageAvatarShape.Logo) },
+                            supportingLeading = { FlagLogo(null, country, size = 16.dp) },
+                        )
+                    },
+                    selected = selected,
+                    onSelect = { selected = it },
                     divider = false,
                 )
             }
