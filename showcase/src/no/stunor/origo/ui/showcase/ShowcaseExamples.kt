@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -37,21 +38,78 @@ import no.stunor.origo.ui.components.AccentCardStyle
 import no.stunor.origo.ui.components.ActionBanner
 import no.stunor.origo.ui.components.AppButton
 import no.stunor.origo.ui.components.AppOutlinedButton
+import no.stunor.origo.ui.components.BackTextButton
 import no.stunor.origo.ui.components.BibBadge
 import no.stunor.origo.ui.components.BrandLogo
 import no.stunor.origo.ui.components.BrandLogoKind
 import no.stunor.origo.ui.components.BrandScope
-import no.stunor.origo.ui.components.brandName
 import no.stunor.origo.ui.components.ControlMarkerShape
+import no.stunor.origo.ui.components.CourseLevel
+import no.stunor.origo.ui.components.CourseLevelBadge
 import no.stunor.origo.ui.components.DateLeaf
 import no.stunor.origo.ui.components.DayGroup
 import no.stunor.origo.ui.components.EmptyListMessage
 import no.stunor.origo.ui.components.EnvironmentBanner
+import no.stunor.origo.ui.components.ErrorActionBanner
+import no.stunor.origo.ui.components.ExpandableFab
+import no.stunor.origo.ui.components.FabAction
+import no.stunor.origo.ui.components.FilterCard
+import no.stunor.origo.ui.components.FilterCheckmarkRow
+import no.stunor.origo.ui.components.FilterRow
+import no.stunor.origo.ui.components.IconTag
+import no.stunor.origo.ui.components.InitialsAvatar
+import no.stunor.origo.ui.components.LabelBadge
+import no.stunor.origo.ui.components.ListPrimaryText
+import no.stunor.origo.ui.components.ListSecondaryText
+import no.stunor.origo.ui.components.MultiPickerList
+import no.stunor.origo.ui.components.NoteAction
+import no.stunor.origo.ui.components.NoteCard
+import no.stunor.origo.ui.components.OptionSelector
+import no.stunor.origo.ui.components.OptionSelectorStyle
+import no.stunor.origo.ui.components.PlacementIcon
+import no.stunor.origo.ui.components.PlatformSearchBar
+import no.stunor.origo.ui.components.ProfileLink
+import no.stunor.origo.ui.components.ProfileOverview
+import no.stunor.origo.ui.components.ProfilePerson
+import no.stunor.origo.ui.components.ProfilePhotos
+import no.stunor.origo.ui.components.SectionHeader
+import no.stunor.origo.ui.components.SectionStatus
+import no.stunor.origo.ui.components.SelectorOption
+import no.stunor.origo.ui.components.TextField
 import no.stunor.origo.ui.components.UsageCard
 import no.stunor.origo.ui.components.UsageCardFailed
 import no.stunor.origo.ui.components.UsageCardLoading
 import no.stunor.origo.ui.components.UsageMeter
 import no.stunor.origo.ui.components.UsagePart
+import no.stunor.origo.ui.components.brandName
+import no.stunor.origo.ui.components.form.FormActionRow
+import no.stunor.origo.ui.components.form.FormAddRow
+import no.stunor.origo.ui.components.form.FormDisclosureRow
+import no.stunor.origo.ui.components.form.FormRow
+import no.stunor.origo.ui.components.form.FormSearchPicker
+import no.stunor.origo.ui.components.form.FormSection
+import no.stunor.origo.ui.components.form.FormSelectRow
+import no.stunor.origo.ui.components.form.FormToggleRow
+import no.stunor.origo.ui.components.form.FormValueRow
+import no.stunor.origo.ui.components.form.SearchResults
+import no.stunor.origo.ui.components.form.SearchSection
+import no.stunor.origo.ui.components.form.SearchState
+import no.stunor.origo.ui.components.form.SectionedListItem
+import no.stunor.origo.ui.components.form.TwoStepSearch
+import no.stunor.origo.ui.components.form.searchState
+import no.stunor.origo.ui.components.image.AvatarStack
+import no.stunor.origo.ui.components.image.FlagLogo
+import no.stunor.origo.ui.components.image.FlagLogoLabel
+import no.stunor.origo.ui.components.image.ImageAvatar
+import no.stunor.origo.ui.components.image.ImageAvatarShape
+import no.stunor.origo.ui.components.image.StackedAvatar
+import no.stunor.origo.ui.components.map.GeoBounds
+import no.stunor.origo.ui.components.map.GeoLine
+import no.stunor.origo.ui.components.map.GeoMap
+import no.stunor.origo.ui.components.map.GeoMapState
+import no.stunor.origo.ui.components.map.GeoMarker
+import no.stunor.origo.ui.components.map.GeoPoint
+import no.stunor.origo.ui.components.rememberFilterCardState
 import no.stunor.origo.ui.components.timeline.Timeline
 import no.stunor.origo.ui.components.timeline.TimelineBlock
 import no.stunor.origo.ui.components.timeline.TimelineData
@@ -62,82 +120,34 @@ import no.stunor.origo.ui.components.timeline.TimelineLane
 import no.stunor.origo.ui.components.timeline.TimelineLegend
 import no.stunor.origo.ui.components.timeline.TimelineTone
 import no.stunor.origo.ui.components.timeline.find
-import no.stunor.origo.ui.components.ErrorActionBanner
-import no.stunor.origo.ui.components.ExpandableFab
-import no.stunor.origo.ui.components.FabAction
-import no.stunor.origo.ui.components.FilterCard
-import no.stunor.origo.ui.components.FilterCheckmarkRow
-import no.stunor.origo.ui.components.FilterRow
-import no.stunor.origo.ui.components.IconTag
-import no.stunor.origo.ui.components.InitialsAvatar
-import no.stunor.origo.ui.components.CourseLevel
-import no.stunor.origo.ui.components.CourseLevelBadge
-import no.stunor.origo.ui.components.LabelBadge
-import no.stunor.origo.ui.components.NoteAction
-import no.stunor.origo.ui.components.NoteCard
-import no.stunor.origo.ui.components.OptionSelector
-import no.stunor.origo.ui.components.OptionSelectorStyle
-import no.stunor.origo.ui.components.PlacementIcon
-import no.stunor.origo.ui.components.SectionHeader
-import no.stunor.origo.ui.components.SectionStatus
-import no.stunor.origo.ui.components.SelectorOption
-import no.stunor.origo.ui.components.TextField
-import no.stunor.origo.ui.components.BackTextButton
-import no.stunor.origo.ui.components.ListPrimaryText
-import no.stunor.origo.ui.components.ListSecondaryText
-import no.stunor.origo.ui.components.MultiPickerList
-import no.stunor.origo.ui.components.PlatformSearchBar
-import no.stunor.origo.ui.components.form.FormAddRow
-import no.stunor.origo.ui.components.form.FormSearchPicker
-import no.stunor.origo.ui.components.image.AvatarStack
-import no.stunor.origo.ui.components.image.FlagLogo
-import no.stunor.origo.ui.components.image.ImageAvatar
-import no.stunor.origo.ui.components.image.ImageAvatarShape
-import no.stunor.origo.ui.components.image.StackedAvatar
-import no.stunor.origo.ui.components.form.searchState
-import no.stunor.origo.ui.components.form.SearchSection
-import no.stunor.origo.ui.components.form.SearchResults
-import no.stunor.origo.ui.components.form.TwoStepSearch
-import no.stunor.origo.ui.components.form.FormRow
-import no.stunor.origo.ui.components.form.FormSelectRow
-import no.stunor.origo.ui.components.form.SearchState
-import no.stunor.origo.ui.components.form.FormActionRow
-import no.stunor.origo.ui.components.form.FormDisclosureRow
-import no.stunor.origo.ui.components.form.FormSection
-import no.stunor.origo.ui.components.form.FormToggleRow
-import no.stunor.origo.ui.components.form.FormValueRow
-import no.stunor.origo.ui.components.form.SectionedListItem
-import no.stunor.origo.ui.components.map.GeoBounds
-import no.stunor.origo.ui.components.map.GeoLine
-import no.stunor.origo.ui.components.map.GeoMap
-import no.stunor.origo.ui.components.map.GeoMarker
-import no.stunor.origo.ui.components.map.GeoPoint
-import no.stunor.origo.ui.components.map.GeoMapState
-import no.stunor.origo.ui.components.rememberFilterCardState
 import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.illustration.EquipmentIllustration
 import no.stunor.origo.ui.illustration.EquipmentScene
 import no.stunor.origo.ui.illustration.Illustration
 import no.stunor.origo.ui.illustration.OrigoIllustration
 import no.stunor.origo.ui.theme.OriBrand
+import no.stunor.origo.ui.theme.entryColor
 import no.stunor.origo.ui.theme.enturBackgroundColor
 import no.stunor.origo.ui.theme.enturForegroundColor
-import no.stunor.origo.ui.theme.entryColor
 import no.stunor.origo.ui.theme.primaryColor
 import no.stunor.origo.ui.theme.resultColor
 import no.stunor.origo.ui.theme.startColor
 import no.stunor.origo.ui.theme.weatherColor
-import no.stunor.origo.ui.web.WebContextPill
+import no.stunor.origo.ui.web.LocalWebBeta
 import no.stunor.origo.ui.web.PlatformLogo
+import no.stunor.origo.ui.web.WebContextPill
 import no.stunor.origo.ui.web.WebDestination
-import no.stunor.origo.ui.web.WebLanguages
 import no.stunor.origo.ui.web.WebLanding
 import no.stunor.origo.ui.web.WebLandingFeature
 import no.stunor.origo.ui.web.WebLandingLink
-import no.stunor.origo.ui.web.vector
+import no.stunor.origo.ui.web.WebLanguages
+import no.stunor.origo.ui.web.WebPage
+import no.stunor.origo.ui.web.WebPageColumn
 import no.stunor.origo.ui.web.WebPageHeader
+import no.stunor.origo.ui.web.WebProfile
+import no.stunor.origo.ui.web.WebShell
 import no.stunor.origo.ui.web.WebTopBar
-import no.stunor.origo.ui.web.LocalWebBeta
+import no.stunor.origo.ui.web.vector
 
 /**
  * Ett eksempel på nettsiden og i playgrounden: [component] er navnet på den offentlige funksjonen kortet
@@ -247,6 +257,29 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             parent = text("Forelder", "Klubbene dine").ifBlank { null },
             testEnvironment = toggle("Testmiljø", false),
         )
+    },
+    ShowcaseExample("WebShell", "Profilen, bred skjerm", width = 1180) {
+        Box(Modifier.height(900.dp)) { ExampleShell(profile = true) }
+    },
+    ShowcaseExample("WebShell", "Profilen, smal skjerm", width = 390) {
+        Box(Modifier.height(900.dp)) { ExampleShell(profile = true) }
+    },
+    ShowcaseExample("WebShell", "En side", width = 1180) {
+        Box(Modifier.height(420.dp)) { ExampleShell(profile = false) }
+    },
+    ShowcaseExample("WebPageColumn", width = 900) {
+        WebPageColumn { FormSection(header = "Kart") { FormValueRow("Navn", "Fløyen", divider = false) } }
+    },
+    ShowcaseExample("ProfileOverview", width = 420) {
+        Surface(color = MaterialTheme.colorScheme.surfaceContainer) { ExampleProfile() }
+    },
+    ShowcaseExample("ProfilePhotos", width = 420) {
+        Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+            ProfilePhotos(listOf(StackedAvatar(null, "Kari Nordmann"), StackedAvatar(null, "Ola Berg")), Modifier.padding(bottom = 16.dp))
+        }
+    },
+    ShowcaseExample("FlagLogoLabel", "Uten logo: flagget", width = 300) {
+        Box(Modifier.padding(16.dp)) { FlagLogoLabel(text("Tekst", "Norges Orienteringsforbund"), logoUrl = null, countryCode = "NOR") }
     },
     ShowcaseExample("OptionSelector", "Segmentert", width = 420) {
         var selected by remember { mutableStateOf("Kart") }
@@ -855,11 +888,58 @@ private fun ShowcaseScope.ExampleTopBar(context: Boolean) {
     CompositionLocalProvider(LocalWebBeta provides toggle("Beta", false)) { ExampleTopBarContent(context) }
 }
 
+/** Skjelettet, der kontoknappen åpner profilen og «Varsler» er en side under den. */
 @Composable
-private fun ExampleTopBarContent(context: Boolean) {
+private fun ShowcaseScope.ExampleShell(profile: Boolean) {
+    var open by remember { mutableStateOf(profile) }
+    var subpage by remember { mutableStateOf<String?>(null) }
+    WebShell(
+        page = WebPage(text("Tittel", "Kart"), parent = text("Forelder", "Hjem").ifBlank { null }),
+        scrollKey = open to subpage,
+        topBar = { ExampleTopBarContent(context = false, onHome = { open = false }, onOpenAccount = it) },
+        testEnvironment = toggle("Testmiljø", false),
+        profile = WebProfile(open = open, onOpen = { open = true; subpage = null }, subpageTitle = subpage) {
+            if (subpage == null) {
+                ExampleProfile(onOpenPage = { subpage = it })
+            } else {
+                FormSection { FormValueRow("Resultat", "Push", divider = false) }
+            }
+        },
+    ) {
+        WebPageColumn { FormSection(header = "Kart") { FormValueRow("Navn", "Fløyen", divider = false) } }
+    }
+}
+
+@Composable
+private fun ShowcaseScope.ExampleProfile(onOpenPage: (String) -> Unit = {}) {
+    val name = text("Navn", "Kari Nordmann")
+    ProfileOverview(
+        persons = if (toggle("Henter", false)) null else listOf(
+            ProfilePerson(name, label = "Norges Orienteringsforbund", labelCountry = "NOR") { onOpenPage(name) },
+            ProfilePerson(name, label = "Svensk Orientering", labelCountry = "SWE") { onOpenPage(name) },
+            ProfilePerson("Ida Nordmann", label = "Norges Orienteringsforbund", labelCountry = "NOR", badge = "Familie") { onOpenPage("Ida Nordmann") },
+        ),
+        onAddPerson = { onOpenPage("Legg til person") },
+        settings = listOf(
+            ProfileLink("Varsler", OrigoIcons.Notice) { onOpenPage("Varsler") },
+            ProfileLink("Klokke og GPS-spor", OrigoIcons.Stopwatch, value = "Garmin") { onOpenPage("Klokke og GPS-spor") },
+        ),
+        account = listOf(
+            ProfileLink("Endre e-post", OrigoIcons.Envelope) {},
+            ProfileLink("Personvern", OrigoIcons.Shield) {},
+        ),
+        onLogOut = {},
+        onDelete = {},
+        photos = listOf(StackedAvatar(null, name)),
+        administration = if (toggle("Administrator", false)) listOf(ProfileLink("Driftsvarsler", OrigoIcons.StatusInfo) {}) else emptyList(),
+    )
+}
+
+@Composable
+private fun ExampleTopBarContent(context: Boolean, onHome: () -> Unit = {}, onOpenAccount: (() -> Unit)? = {}) {
     WebTopBar(
         destinations = listOf(
-            WebDestination("Hjem", OrigoIcons.Overview) {},
+            WebDestination("Hjem", OrigoIcons.Overview, onHome),
             WebDestination("Kalender", OrigoIcons.Calendar) {},
             WebDestination("Resultater", OrigoIcons.Results) {},
         ),
@@ -876,7 +956,7 @@ private fun ExampleTopBarContent(context: Boolean) {
         } else {
             null
         },
-        onOpenAccount = {},
+        onOpenAccount = onOpenAccount,
     )
 }
 

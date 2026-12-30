@@ -80,4 +80,15 @@
     <string name="course_level_c">Ganska lätt</string>
     <string name="course_level_b">Medelsvår</string>
     <string name="course_level_a">Svår</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_people_section">Personer</string>
+    <string name="profile_add_person">Lägg till person</string>
+    <string name="profile_settings_section">Inställningar</string>
+    <string name="profile_account_section">Konto</string>
+    <string name="profile_log_out">Logga ut</string>
+    <string name="profile_admin_section">Administration</string>
+    <string name="profile_about_section">Om</string>
+    <string name="profile_delete_account">Radera konto</string>
+    <string name="profile_delete_confirm">Vill du radera kontot? Det går inte att ångra.</string>
+    <string name="profile_delete">Radera</string>
 </resources>

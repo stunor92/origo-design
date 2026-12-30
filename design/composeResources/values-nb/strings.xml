@@ -80,4 +80,15 @@
     <string name="course_level_c">Nokså lett</string>
     <string name="course_level_b">Middels vanskelig</string>
     <string name="course_level_a">Vanskelig</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_people_section">Personer</string>
+    <string name="profile_add_person">Legg til person</string>
+    <string name="profile_settings_section">Innstillinger</string>
+    <string name="profile_account_section">Konto</string>
+    <string name="profile_log_out">Logg ut</string>
+    <string name="profile_admin_section">Administrasjon</string>
+    <string name="profile_about_section">Om</string>
+    <string name="profile_delete_account">Slett konto</string>
+    <string name="profile_delete_confirm">Vil du slette kontoen? Det kan ikke angres.</string>
+    <string name="profile_delete">Slett</string>
 </resources>

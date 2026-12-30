@@ -41,7 +41,8 @@ version, so every change here is a change to their look. Read this file before c
   in `site/`. CI builds it; render it (see `README.md`) after a visual change.
 
 Nothing here may know about races, persons, clubs, Eventor, Supabase or any app's data. A component that needs a
-domain type belongs in the app. Drawings are the one kind of thing that may *show* the sport (a course, a chip, a
+domain type belongs in the app. `ProfileOverview` is the look of the profile's front page only: it takes names, pictures,
+labels and callbacks, and origo-account, which has the account, fills it. Drawings are the one kind of thing that may *show* the sport (a course, a chip, a
 start list, an eScan) whichever app uses them, like the icons do, but they still take no app type and no app
 data: an app maps its own types to an `OrigoIllustration`, an `EquipmentScene` or a `ControlMarkerShape`. The Kotlin packages (`no.stunor.origo.ui.*`) are the ones OriGo already imports, so
 keep them.
@@ -55,7 +56,8 @@ keep them.
   loading and failed states; `UsageMeter` is the thin strip), `AccentCard` (the one coloured card: colour, stripe
   or filled, icons and pictures, subtitle and `AccentCardAction`s are parameters), `OptionSelector`,
   `AvatarStack` (several photos over each other), `FlagLogo` (a logo with the flag as the fallback), `FormAddRow`,
-  `rememberImagePicker` (the platform's picker; the bytes decide the type), `ExpandableFab`, `ListDetailLayout`, `BrandScope` (an entry to another tool in that tool's colours), `AdaptiveFormContainer`, the web shell (`WebTopBar`, `WebPageHeader`, which draws the test environment strip on the web, and `WebLanding`, a tool's front page with its main image, the same before and after signing in: the card beside it holds the sign-in or the user's own things, the store links in the image carry a `PlatformLogo`, and a `backdrop` such as a map can fill the page under the image, with the selling points moved up into it, and `aside` stands under the card), `EnvironmentBanner`,
+  `rememberImagePicker` (the platform's picker; the bytes decide the type), `ExpandableFab`, `ListDetailLayout`, `BrandScope` (an entry to another tool in that tool's colours), `AdaptiveFormContainer`, the web shell (`WebShell`, the frame the web apps share: the top bar, the page title, the scrolling and the profile's
+  fixed place behind the account button, with `WebPageColumn` for the width; `WebTopBar`, `WebPageHeader`, which draws the test environment strip on the web, and `WebLanding`, a tool's front page with its main image, the same before and after signing in: the card beside it holds the sign-in or the user's own things, the store links in the image carry a `PlatformLogo`, and a `backdrop` such as a map can fill the page under the image, with the selling points moved up into it, and `aside` stands under the card), `EnvironmentBanner`,
   `GeoMap` in `components/map/` (the map on the web and desktop: OpenStreetMap tiles, o-map images, lines and post
   symbols, with `contentPadding` for what lies over it; Android and iOS keep their platform maps), `Timeline` and
   `TimelineEditor` in `components/timeline/` (blocks in lanes along a time axis: `Timeline` shows the whole window
