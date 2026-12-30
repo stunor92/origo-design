@@ -2,8 +2,8 @@ package no.stunor.origo.ui.components.form
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,19 +14,15 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.ui.semantics.disabled
-import androidx.compose.ui.semantics.semantics
-import no.stunor.origo.ui.icons.OrigoIcons
-import no.stunor.origo.ui.theme.primaryColor
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
@@ -37,34 +33,39 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atTime
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Clock
-import kotlin.time.Instant
 import no.stunor.origo.ui.components.AppBasicTextField
 import no.stunor.origo.ui.components.ColorPickerDialog
 import no.stunor.origo.ui.components.SelectMenu
 import no.stunor.origo.ui.components.SelectorOption
 import no.stunor.origo.ui.display.parseBrandColor
+import no.stunor.origo.ui.icons.OrigoIcons
+import no.stunor.origo.ui.theme.primaryColor
 import org.jetbrains.compose.resources.stringResource
 import origo.design.generated.resources.Res
 import origo.design.generated.resources.admin_cancel
@@ -686,6 +687,39 @@ fun FormActionRow(
             style = MaterialTheme.typography.bodyLarge,
             color = if (enabled) primaryColor() else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         )
+    }
+}
+
+/**
+ * Raden som legger til en ny i lista den står nederst i: et pluss i en sirkel med aksentfargen, og teksten i den samme.
+ * [leadingSize] er bredden på bildene i radene over, så tekstene står på linje.
+ */
+@Composable
+fun FormAddRow(
+    text: String,
+    modifier: Modifier = Modifier,
+    leadingSize: Dp = 24.dp,
+    divider: Boolean = false,
+    onClick: () -> Unit,
+) {
+    FormRow(
+        modifier = modifier,
+        onClick = onClick,
+        divider = divider,
+        leading = {
+            Box(Modifier.size(leadingSize), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(24.dp).background(primaryColor(), CircleShape), contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = OrigoIcons.Plus,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(14.dp),
+                    )
+                }
+            }
+        },
+    ) {
+        Text(text, style = MaterialTheme.typography.bodyLarge, color = primaryColor())
     }
 }
 
