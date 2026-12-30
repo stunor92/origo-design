@@ -1,8 +1,8 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
 
-  // Det felles oppsettet for alle reppene ligger i stunor92/origo,
-  // renovate/ori.json5: managerne, timeplanen, grupperingene og automerge når
+  // Det felles oppsettet for alle reppene ligger her,
+  // i renovate/ori.json5: managerne, timeplanen, grupperingene og automerge når
   // CI er grønn. Her står bare det som er dette repoets eget.
-  extends: ['local>stunor92/origo//renovate/ori.json5'],
+  extends: ['local>stunor92/origo-design//renovate/ori.json5'],
 }

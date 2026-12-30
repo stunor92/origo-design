@@ -1,0 +1,288 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  description: 'Felles Renovate-oppsett for OriGo-familien',
+
+  // Alle reppene (origo, origo-account, origo-design, origo-supabase,
+  // origo-releases, orimap, oridrive, oricourse) har en renovate.json5 i roten
+  // som starter med `extends: ['local>stunor92/origo//renovate/ori.json5']`; den
+  // filen peker bare videre hit. Oppsettet ligger i origo-design fordi det er
+  // offentlig: Renovate lar ikke et offentlig repo lese et oppsett i et privat.
+  // Hold derfor hemmeligheter og interne detaljer ute av denne filen.
+  // Det som gjelder alle står her, det som bare gjelder ett repo står i det
+  // repoets egen fil. Innloggingen mot GitHub Packages (`hostRules`) står i
+  // hvert repo, siden det er der Mend-secreten slås opp.
+  //
+  // Renovate er den eneste boten: Dependabot kan ikke lese Amper-filene, og to
+  // boter med hver sin automerge-regel ville åpnet PR på det samme.
+  extends: [
+    'config:recommended',
+    ':dependencyDashboard',
+    ':semanticCommits',
+  ],
+  enabledManagers: ['custom.regex', 'github-actions', 'dockerfile', 'npm'],
+
+  timezone: 'Europe/Oslo',
+  // Én bunke i uka for andres pakker. Våre egne slipper køen (se packageRules).
+  schedule: ['before 6am on monday'],
+
+  // `chore(deps): …` går gjennom pr-title.yml, og release-please skjuler
+  // chore-commits, så et bump av en annens pakke utløser ingen release.
+  semanticCommits: 'enabled',
+  semanticCommitType: 'chore',
+  semanticCommitScope: 'deps',
+
+  // Kotlin-byggene er tunge, så hold PR-taket lavt.
+  prConcurrentLimit: 5,
+  prHourlyLimit: 2,
+  // Ikke plukk opp en release samme dag den kom; de blir av og til trukket.
+  minimumReleaseAge: '3 days',
+
+  // Automerge når CI er grønn. Renovate merger selv (`platformAutomerge: false`)
+  // på en senere kjøring, når alle sjekkene på PR-en er grønne og grenen er à
+  // jour med main. GitHubs egen auto-merge er av med vilje: de fleste reppene
+  // har ingen påkrevde sjekker, og da kan GitHub merge før CI er ferdig.
+  // En PR uten sjekker i det hele tatt blir aldri merget automatisk.
+  automergeType: 'pr',
+  platformAutomerge: false,
+  automergeStrategy: 'squash',
+
+  // Eieren settes på PR-ene som trenger en hånd: major-bump av andres pakker
+  // med en gang, og PR-er med automerge først når CI er rød. Det siste er
+  // Renovates standard (`assignAutomerge: false`).
+  assignees: ['stunor92'],
+
+  customManagers: [
+    {
+      // Maven-koordinater med versjon rett i `dependencies:`/`test-dependencies:`,
+      // f.eks. `  - com.auth0:java-jwt:4.5.2` og varianten med suffiks,
+      // `  - io.github.jan-tennert.supabase:supabase-kt:3.6.0: exported`.
+      //
+      // Versjonsgruppa må starte med et siffer og stopper på neste kolon. Det er
+      // det som skiller en koordinat fra modulreferansene (`- ../domain`),
+      // katalogaliasene (`- $compose.runtime`), apply-listene
+      // (`- kotlin-client.module-template.yaml`) og repositories-blokkene
+      // (`- id: jitpack`) — ingen av dem treffes.
+      customType: 'regex',
+      description: 'Maven-koordinater med inline versjon i Amper module.yaml',
+      managerFilePatterns: [
+        '**/module.yaml',
+        'module-config/*.module-template.yaml',
+      ],
+      matchStrings: [
+        '\\n\\s*-\\s+(?<depName>[\\w.\\-]+:[\\w.\\-]+):(?<currentValue>\\d[^\\s:]*)',
+      ],
+      datasourceTemplate: 'maven',
+      versioningTemplate: 'maven',
+    },
+    {
+      // Versjonene som ligger under `settings:` og ikke er koordinater —
+      // Kotlin, Compose Multiplatform, Ktor og kotlinx.serialization. De er
+      // annotert i selve filen med en `# renovate:`-kommentar rett over
+      // `version:`, slik at koblingen til artefakten står der den gjelder og
+      // overlever en reformatering av YAML-en.
+      customType: 'regex',
+      description: 'Annoterte settings-versjoner i Amper module.yaml',
+      managerFilePatterns: [
+        '**/module.yaml',
+        'module-config/*.module-template.yaml',
+      ],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+version:\\s*(?<currentValue>\\S+)',
+      ],
+      versioningTemplate: 'maven',
+    },
+  ],
+
+  packageRules: [
+    // ---- Hvor pakkene ligger ----
+    {
+      // Maven Central struper IP-adressene Mend kjører Renovate fra (429 Too
+      // Many Requests), og da uteblir oppdateringene. Google speiler hele
+      // Central. Det gjelder bare oppslagene her; byggene henter fortsatt fra
+      // Central. Regelen må stå først: `registryUrls` i reglene under
+      // erstatter denne.
+      description: 'Maven Central via Googles speil',
+      matchDatasources: ['maven'],
+      registryUrls: ['https://maven-central.storage-download.googleapis.com/maven2'],
+    },
+    {
+      // Biblioteker vi publiserer selv ligger bare i GitHub Packages, ikke på
+      // Central. GitHub Packages krever innlogging også for offentlige pakker:
+      // se `hostRules` i repoets egen renovate.json5.
+      description: 'origo-design fra GitHub Packages',
+      matchDatasources: ['maven'],
+      matchPackageNames: ['no.stunor.origo:origo-design'],
+      registryUrls: ['https://maven.pkg.github.com/stunor92/origo-design'],
+    },
+    {
+      description: 'origo-account fra GitHub Packages',
+      matchDatasources: ['maven'],
+      matchPackageNames: ['no.stunor.origo:origo-account'],
+      registryUrls: ['https://maven.pkg.github.com/stunor92/origo-account'],
+    },
+    {
+      description: 'OriGo Kart sine biblioteker (ocad, ocad-compose) fra GitHub Packages',
+      matchDatasources: ['maven'],
+      matchPackageNames: ['/^no\\.stunor\\.orimap:/'],
+      registryUrls: ['https://maven.pkg.github.com/stunor92/orimap'],
+    },
+    {
+      description: 'OriGo Løype sin core fra GitHub Packages',
+      matchDatasources: ['maven'],
+      matchPackageNames: ['/^no\\.stunor\\.oricourse:/'],
+      registryUrls: ['https://maven.pkg.github.com/stunor92/oricourse'],
+    },
+    {
+      description: 'OriGo Filer sin domain fra GitHub Packages',
+      matchDatasources: ['maven'],
+      matchPackageNames: ['/^no\\.stunor\\.oridrive:/'],
+      registryUrls: ['https://maven.pkg.github.com/stunor92/oridrive'],
+    },
+    {
+      // Maven Central alene dekker ikke androidx, MLKit eller googleid.
+      description: 'Google Maven for Android-artefaktene',
+      matchDatasources: ['maven'],
+      matchPackageNames: [
+        '/^androidx\\./',
+        '/^com\\.google\\./',
+        '/^com\\.android\\./',
+      ],
+      registryUrls: [
+        'https://maven.google.com',
+        'https://maven-central.storage-download.googleapis.com/maven2',
+      ],
+    },
+    {
+      // origo deklarerer jitpack for com.github.mik3y:usb-serial-for-android.
+      // De andre com.github.* (caffeine, colorpicker-compose) ligger på
+      // Central, så begge må med.
+      description: 'JitPack i tillegg til Central for com.github.*',
+      matchDatasources: ['maven'],
+      matchPackageNames: ['/^com\\.github\\./'],
+      registryUrls: [
+        'https://maven-central.storage-download.googleapis.com/maven2',
+        'https://jitpack.io',
+      ],
+    },
+
+    // ---- Grupper ----
+    // Grupperingene er ikke kosmetikk. Den samme versjonen står flere steder —
+    // Kotlin i flere maler, Ktor i både klientmalen og serveren, Compose i
+    // malen og i iOS-modulene. Splittes de på hver sin PR, blir bygget rødt av
+    // en halv oppdatering. Én gruppe = én gren der alle forekomstene flyttes
+    // samlet.
+    {
+      description: 'Kotlin — må også være støttet av Kotlin Toolchain-versjonen pinnet i ./kotlin',
+      matchPackageNames: ['/^org\\.jetbrains\\.kotlin:/'],
+      groupName: 'kotlin',
+    },
+    {
+      matchPackageNames: ['/^org\\.jetbrains\\.kotlinx:/'],
+      groupName: 'kotlinx',
+    },
+    {
+      matchPackageNames: ['/^io\\.ktor:/'],
+      groupName: 'ktor',
+    },
+    {
+      matchPackageNames: ['/^org\\.jetbrains\\.compose/'],
+      groupName: 'compose multiplatform',
+    },
+    {
+      matchPackageNames: ['/^androidx\\./', '/^org\\.jetbrains\\.androidx\\./'],
+      groupName: 'androidx',
+    },
+    {
+      matchPackageNames: ['/^org\\.jetbrains\\.exposed:/'],
+      groupName: 'exposed',
+    },
+    {
+      matchPackageNames: ['/^io\\.github\\.jan-tennert\\.supabase:/'],
+      groupName: 'supabase-kt',
+    },
+    {
+      matchPackageNames: ['/^io\\.coil-kt\\.coil3:/'],
+      groupName: 'coil',
+    },
+    // Skiko følger Compose Multiplatform, ikke Maven Central. Compose er bygget
+    // mot én bestemt skiko, og Amper løser høyeste versjon i grafen. Da Renovate
+    // løftet pinnen alene (stunor92/origo#1233), havnet den nyere skikoen på
+    // wasm-lenkestien under en Compose som kaller konstruktører den ikke har
+    // lenger: partial-linkage-feil i web-appene. Oppdater skiko for hånd, til
+    // versjonen Compose-oppgraderingen selv krever, i samme PR som Compose.
+    {
+      description: 'skiko oppdateres sammen med Compose Multiplatform — se kommentaren over',
+      matchPackageNames: ['/^org\\.jetbrains\\.skiko:/'],
+      groupName: 'skiko',
+      enabled: false,
+    },
+    {
+      // Én PR i uka for alle actions, slik at et bump av actions/checkout ikke
+      // drukner de andre.
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+      groupName: 'github-actions',
+    },
+    {
+      matchManagers: ['dockerfile'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+      groupName: 'docker base images',
+    },
+    {
+      // Hjelpesidene (help/, Astro Starlight).
+      matchManagers: ['npm'],
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'help npm',
+    },
+    {
+      // config:recommended gjør npm-`dependencies` til `fix(deps)`. Her er det
+      // bare hjelpesidene, så de skal ikke gi en release av appen.
+      matchManagers: ['npm'],
+      semanticCommitType: 'chore',
+    },
+
+    // ---- Docker ----
+    {
+      // JVM-målet er pinnet til 21 (module-config/jvm-21, jvm-release-21). Et
+      // major-bump av temurin gir en runtime som ikke matcher bytekoden, så
+      // bare 21-taggene er interessante.
+      matchDatasources: ['docker'],
+      matchPackageNames: ['eclipse-temurin'],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    {
+      // Et major-bump av node er et bevisst valg: det ligger i Dependency
+      // Dashboard til det krysses av der.
+      matchDatasources: ['docker'],
+      matchPackageNames: ['node'],
+      matchUpdateTypes: ['major'],
+      dependencyDashboardApproval: true,
+    },
+
+    // ---- Automerge ----
+    {
+      // Andres pakker: alt unntatt major merges når CI er grønn. Et major-bump
+      // får en PR som må merges for hånd.
+      description: 'Automerge minor/patch når CI er grønn',
+      matchUpdateTypes: ['minor', 'patch', 'digest', 'pin', 'pinDigest', 'lockFileMaintenance'],
+      automerge: true,
+    },
+    {
+      // Våre egne biblioteker (origo-design, origo-account, ocad, ocad-compose,
+      // oricourse core, oridrive domain) tas inn med en gang de er publisert,
+      // også major: et major-bump som krever endringer i koden blir rødt i CI og står åpent,
+      // ett som bygger er trygt å ta.
+      //
+      // `fix(deps)` i stedet for `chore(deps)`: da lager release-please en
+      // release av appen, så en rettelse i et bibliotek faktisk når brukerne.
+      // Bibliotekene selv (origo-account) overstyrer dette i sin egen fil.
+      description: 'Egne biblioteker: straks, alle versjoner, automerge',
+      matchPackageNames: ['/^no\\.stunor\\./'],
+      schedule: ['at any time'],
+      minimumReleaseAge: null,
+      automerge: true,
+      semanticCommitType: 'fix',
+    },
+  ],
+}
