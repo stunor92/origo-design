@@ -18,10 +18,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
+import no.stunor.origo.ui.components.Flag
 import no.stunor.origo.ui.components.InitialsAvatar
 
 const val IMAGE_AVATAR_IMAGE_TAG = "image-avatar-image"
 const val IMAGE_AVATAR_INITIALS_TAG = "image-avatar-initials"
+const val FLAG_LOGO_IMAGE_TAG = "flag-logo-image"
+const val FLAG_LOGO_FLAG_TAG = "flag-logo-flag"
 
 /** Hvordan [ImageAvatar] tegner bildet. */
 enum class ImageAvatarShape(internal val maxInitials: Int) {
@@ -50,22 +53,62 @@ fun ImageAvatar(
     shape: ImageAvatarShape = ImageAvatarShape.Photo,
     contentDescription: String? = null,
 ) {
+    RemoteImage(
+        imageUrl = imageUrl,
+        size = size,
+        modifier = modifier,
+        circle = shape == ImageAvatarShape.Photo,
+        contentDescription = contentDescription,
+        testTag = IMAGE_AVATAR_IMAGE_TAG,
+    ) {
+        Box(Modifier.testTag(IMAGE_AVATAR_INITIALS_TAG)) {
+            InitialsAvatar(fullName = name, size = size, maxInitials = shape.maxInitials)
+        }
+    }
+}
+
+/**
+ * En logo, med flagget til [countryCode] til den er lastet, og i stedet for den når adressen mangler eller ikke gir
+ * noe bilde. For det som hører til et land og kan ha en logo: flere i samme land skilles på logoen.
+ */
+@Composable
+fun FlagLogo(
+    logoUrl: String?,
+    countryCode: String,
+    modifier: Modifier = Modifier,
+    size: Dp = 24.dp,
+    contentDescription: String? = null,
+) {
+    RemoteImage(logoUrl, size, modifier, circle = false, contentDescription = contentDescription, testTag = FLAG_LOGO_IMAGE_TAG) {
+        Box(Modifier.testTag(FLAG_LOGO_FLAG_TAG)) { Flag(countryCode, size) }
+    }
+}
+
+/** Bildet fra adressen, og [placeholder] til det er lastet eller når det ikke finnes. [circle] beskjærer det. */
+@Composable
+private fun RemoteImage(
+    imageUrl: String?,
+    size: Dp,
+    modifier: Modifier,
+    circle: Boolean,
+    contentDescription: String?,
+    testTag: String,
+    placeholder: @Composable () -> Unit,
+) {
     val url = imageUrl?.takeIf { it.isNotBlank() && !LocalInspectionMode.current }
     var state by remember(url) { mutableStateOf(LoadState.Loading) }
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         if (url == null || state != LoadState.Loaded) {
-            Box(Modifier.testTag(IMAGE_AVATAR_INITIALS_TAG)) {
-                InitialsAvatar(fullName = name, size = size, maxInitials = shape.maxInitials)
-            }
+            placeholder()
         }
         if (url != null && state != LoadState.Failed) {
             AsyncImage(
                 model = url,
                 contentDescription = contentDescription,
-                contentScale = if (shape == ImageAvatarShape.Photo) ContentScale.Crop else ContentScale.Fit,
+                contentScale = if (circle) ContentScale.Crop else ContentScale.Fit,
                 modifier = Modifier.size(size)
-                    .let { if (shape == ImageAvatarShape.Photo) it.clip(CircleShape) else it }
-                    .testTag(IMAGE_AVATAR_IMAGE_TAG),
+                    .let { if (circle) it.clip(CircleShape) else it }
+                    .testTag(testTag),
                 onState = { painterState ->
                     state = when (painterState) {
                         is AsyncImagePainter.State.Success -> LoadState.Loaded

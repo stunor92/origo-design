@@ -87,7 +87,11 @@ import no.stunor.origo.ui.components.ListPrimaryText
 import no.stunor.origo.ui.components.ListSecondaryText
 import no.stunor.origo.ui.components.MultiPickerList
 import no.stunor.origo.ui.components.PlatformSearchBar
+import no.stunor.origo.ui.components.form.FormAddRow
 import no.stunor.origo.ui.components.form.FormSearchPicker
+import no.stunor.origo.ui.components.image.AvatarStack
+import no.stunor.origo.ui.components.image.FlagLogo
+import no.stunor.origo.ui.components.image.StackedAvatar
 import no.stunor.origo.ui.components.form.searchState
 import no.stunor.origo.ui.components.form.SearchSection
 import no.stunor.origo.ui.components.form.SearchResults
@@ -284,6 +288,14 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
             }
             FormSection {
                 FormActionRow(text = "Kopier fra et annet løp", divider = false, onClick = {})
+            }
+        }
+    },
+    ShowcaseExample("FormAddRow", "Nederst i lista den legger til i", width = 420) {
+        Column(Modifier.padding(bottom = 16.dp)) {
+            FormSection(header = "Kontakter") {
+                FormRow(leading = { InitialsAvatar("Kari Nordmann") }) { ListPrimaryText("Kari Nordmann") }
+                FormAddRow(text = text("Tekst", "Legg til kontakt"), leadingSize = 36.dp, onClick = {})
             }
         }
     },
@@ -606,6 +618,16 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     ShowcaseExample("InitialsAvatar", width = 260) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             listOf(text("Navn", "Ola Nordmann"), "Kari Nordmann", "Bjørn Dæhlie", "Ås IL").forEach { InitialsAvatar(it) }
+        }
+    },
+    ShowcaseExample("AvatarStack", width = 420) {
+        val names = listOf("Kari Nordmann", "Ola Berg", "Ida Lund", "Per Vik", "Eva Dahl", "Nils Moe")
+        val count = choice("Antall", listOf(1, 2, 4, 6), 6) { "$it" }
+        Box(Modifier.padding(16.dp)) { AvatarStack(names.take(count).map { StackedAvatar(null, it) }, size = 64.dp) }
+    },
+    ShowcaseExample("FlagLogo", "Uten logo: flagget", width = 260) {
+        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            listOf("NOR", "SWE", "DNK").forEach { FlagLogo(logoUrl = null, countryCode = it, size = 32.dp) }
         }
     },
     ShowcaseExample("AppButton", width = 420) {
