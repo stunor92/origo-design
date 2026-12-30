@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.0](https://github.com/stunor92/origo-design/compare/1.15.0...1.16.0) (2026-12-30)
+
+
+### Features
+
+* **web:** add the shared web shell and the look of the profile ([#108](https://github.com/stunor92/origo-design/issues/108)) ([04f08d8](https://github.com/stunor92/origo-design/commit/04f08d84173317fea1490d0bcc4d60383f0a6944))
+
 ## [1.15.0](https://github.com/stunor92/origo-design/compare/1.14.0...1.15.0) (2026-12-30)
 
 
