@@ -107,7 +107,44 @@ data class SelectorOption<T>(
     val anchorLabel: String? = null,
     val group: String? = null,
     val supportingText: String? = null,
-)
+    /** Tegnes foran etiketten i [SelectMenu] i stedet for [icon], som logoen til en klubb. */
+    val leading: (@Composable () -> Unit)? = null,
+    /** Tegnes foran [supportingText] i [SelectMenu], som et flagg. */
+    val supportingLeading: (@Composable () -> Unit)? = null,
+) {
+    @Deprecated("Har fått leading og supportingLeading.", level = DeprecationLevel.HIDDEN)
+    constructor(
+        value: T,
+        label: String,
+        icon: ImageVector? = null,
+        testTag: String? = null,
+        markerColor: Color? = null,
+        iconTint: Color? = null,
+        iconDescription: String? = null,
+        enabled: Boolean = true,
+        shortLabel: String? = null,
+        anchorLabel: String? = null,
+        group: String? = null,
+        supportingText: String? = null,
+    ) : this(value, label, icon, testTag, markerColor, iconTint, iconDescription, enabled, shortLabel, anchorLabel, group, supportingText, null, null)
+
+    @Deprecated("Har fått leading og supportingLeading.", level = DeprecationLevel.HIDDEN)
+    fun copy(
+        value: T = this.value,
+        label: String = this.label,
+        icon: ImageVector? = this.icon,
+        testTag: String? = this.testTag,
+        markerColor: Color? = this.markerColor,
+        iconTint: Color? = this.iconTint,
+        iconDescription: String? = this.iconDescription,
+        enabled: Boolean = this.enabled,
+        shortLabel: String? = this.shortLabel,
+        anchorLabel: String? = this.anchorLabel,
+        group: String? = this.group,
+        supportingText: String? = this.supportingText,
+    ): SelectorOption<T> =
+        SelectorOption(value, label, icon, testTag, markerColor, iconTint, iconDescription, enabled, shortLabel, anchorLabel, group, supportingText, leading, supportingLeading)
+}
 
 /**
  * En handling helt til høyre i faneraden — typisk «legg til enda et valg». Den er ikke et valg:
