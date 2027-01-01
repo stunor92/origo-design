@@ -1,6 +1,7 @@
 package no.stunor.origo.ui.illustration
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -41,18 +42,28 @@ internal fun IllustrationScope.drawRelayNumbers() {
 
 /** Fellesstart: løperne stiller seg på startstreken, og flagget går. */
 internal fun IllustrationScope.drawMassStart() {
-    box(0f, 122f, 300f, 38f, 0f, colors.grass)
-    dashed(Offset(20f, 122f), Offset(280f, 122f), colors.faintLine, width = 4f, dash = 10f, gap = 6f)
-    drawLine(colors.ink, Offset(250f, 30f), Offset(250f, 122f), 3f, cap = StrokeCap.Round)
-    group(dx = 250f, dy = 30f, degrees = ringDegrees(p)) { drawPath(RelayPaths.flag, colors.red) }
+    startField(flagX = 250f)
     repeat(5) { i ->
         val shown = a(0.03f * i)
         group(alpha = shown, dx = 46f + 40f * i, dy = 72f + 12f * (1f - shown)) {
-            drawPath(RelayPaths.runner, colors.vests[i % colors.vests.size])
-            drawCircle(colors.person, 9f, Offset(0f, 8f))
-            box(-8f, 22f, 16f, 10f, 2f, colors.card)
+            runner(colors.vests[i % colors.vests.size])
         }
     }
     card(26f, 20f, 64f, 26f, 6f, colors.card, colors.cardEdge, 1f)
     label("18:30", 58f, 33f, 13f, colors.ink, FontWeight.ExtraBold)
+}
+
+/** Gresset, startstreken og flagget ved [flagX]. */
+internal fun IllustrationScope.startField(flagX: Float) {
+    box(0f, 122f, 300f, 38f, 0f, colors.grass)
+    dashed(Offset(20f, 122f), Offset(280f, 122f), colors.faintLine, width = 4f, dash = 10f, gap = 6f)
+    drawLine(colors.ink, Offset(flagX, 30f), Offset(flagX, 122f), 3f, cap = StrokeCap.Round)
+    group(dx = flagX, dy = 30f, degrees = ringDegrees(p)) { drawPath(RelayPaths.flag, colors.red) }
+}
+
+/** En løper med startnummer på brystet, 46 høy, med midten i origo. */
+internal fun IllustrationScope.runner(vest: Color) {
+    drawPath(RelayPaths.runner, vest)
+    drawCircle(colors.person, 9f, Offset(0f, 8f))
+    box(-8f, 22f, 16f, 10f, 2f, colors.card)
 }
