@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.0](https://github.com/stunor92/origo-design/compare/1.16.0...1.17.0) (2027-01-01)
+
+
+### Features
+
+* **illustration:** add drawings for the organiser's race jobs ([#112](https://github.com/stunor92/origo-design/issues/112)) ([b40007e](https://github.com/stunor92/origo-design/commit/b40007e09484f8fce316ac317b5d24e13a08778f))
+
 ## [1.16.0](https://github.com/stunor92/origo-design/compare/1.15.0...1.16.0) (2026-12-30)
 
 
