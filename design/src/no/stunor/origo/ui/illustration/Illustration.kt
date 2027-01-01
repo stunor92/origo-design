@@ -100,6 +100,24 @@ enum class OrigoIllustration(val id: String) {
 
     /** Løpere stiller seg på startstreken, og flagget går. */
     MassStart("mass-start"),
+
+    /** Løpere går fra start én etter én, når de er klare. */
+    FreeStart("free-start"),
+
+    /** Et ark med tekst og kart, og en blyant som skriver på det. */
+    Invitation("invitation"),
+
+    /** Et kart og et ark i en mappe. */
+    FilesAndMaps("files-and-maps"),
+
+    /** Tre startnumre legges ut. */
+    StartNumbers("start-numbers"),
+
+    /** En liste krysses av, og målflagget går. */
+    CloseRace("close-race"),
+
+    /** Linjene på et ark legges sammen, med mynter ved siden av. */
+    Settlement("settlement"),
     ;
 
     companion object {
@@ -190,6 +208,12 @@ private fun IllustrationScope.drawIllustration(illustration: OrigoIllustration) 
             OrigoIllustration.Overall -> drawOverall()
             OrigoIllustration.RelayNumbers -> drawRelayNumbers()
             OrigoIllustration.MassStart -> drawMassStart()
+            OrigoIllustration.FreeStart -> drawFreeStart()
+            OrigoIllustration.Invitation -> drawInvitation()
+            OrigoIllustration.FilesAndMaps -> drawFilesAndMaps()
+            OrigoIllustration.StartNumbers -> drawStartNumbers()
+            OrigoIllustration.CloseRace -> drawCloseRace()
+            OrigoIllustration.Settlement -> drawSettlement()
         }
     }
 

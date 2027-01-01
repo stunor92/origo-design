@@ -17,7 +17,8 @@ class IllustrationModelTest {
         assertEquals(
             listOf(
                 "entries", "courses", "classes-and-courses", "forking", "start-times", "fees", "rental-cards",
-                "officials", "publish", "overall", "relay-numbers", "mass-start",
+                "officials", "publish", "overall", "relay-numbers", "mass-start", "free-start", "invitation",
+                "files-and-maps", "start-numbers", "close-race", "settlement",
             ),
             OrigoIllustration.entries.map { it.id },
         )
