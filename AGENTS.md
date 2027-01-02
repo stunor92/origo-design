@@ -59,7 +59,12 @@ keep them.
   or filled, icons and pictures, subtitle and `AccentCardAction`s are parameters), `OptionSelector`,
   `AvatarStack` (several photos over each other), `FlagLogo` (a logo with the flag as the fallback), `FormAddRow`,
   `rememberImagePicker` (the platform's picker; the bytes decide the type), `ExpandableFab`, `ListDetailLayout`, `BrandScope` (an entry to another tool in that tool's colours), `AdaptiveFormContainer`, the web shell (`WebShell`, the frame the web apps share: the top bar, the page title, the scrolling and the profile's
-  fixed place behind the account button, with `WebPageColumn` for the width; `WebTopBar`, `WebPageHeader`, which draws the test environment strip on the web, and `WebLanding`, a tool's front page with its main image, the same before and after signing in: the card beside it holds the sign-in or the user's own things, the store links in the image carry a `PlatformLogo`, and a `backdrop` such as a map can fill the page under the image, with the selling points moved up into it, and `aside` stands under the card), `EnvironmentBanner`,
+  fixed place behind the account button, with `WebPageColumn` for the width; `WebTopBar`, `WebPageHeader`, which draws the test environment strip on the web, and `WebLanding`, a tool's front page with its main image, the same before and after signing in: the card beside it holds the sign-in or the user's own things, the store links in the image carry a `PlatformLogo`, and a `backdrop` such as a map can fill the page under the image, with the selling points moved up into it, and `aside` stands under the card), `EnvironmentBanner`, the
+  desktop shell in `ui/desktop/` (`DesktopShell`: the menu bar and the account button that a program on the computer has
+  instead of `WebTopBar`; `AppMenu` and `MenuEntry` are the entries, also for right-click menus, and `MenuShortcuts` their
+  keys), `FrontPage` (the front page of an app on a phone or tablet: the main image, `FrontPageHighlight` and a short list
+  over the content; `WebLanding` is the one on the web), `PromptCard` (a page with nothing to show yet, and the one thing to
+  do about it), `ShortcutTiles`,
   `GeoMap` in `components/map/` (the map on the web and desktop: OpenStreetMap tiles, o-map images, lines and post
   symbols, with `contentPadding` for what lies over it; Android and iOS keep their platform maps), `Timeline` and
   `TimelineEditor` in `components/timeline/` (blocks in lanes along a time axis: `Timeline` shows the whole window

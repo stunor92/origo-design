@@ -67,6 +67,19 @@ class WebLandingTest {
     }
 
     @Test
+    fun kortetUtenInnholdStårPåPlassenTilKortetVedSidenAv() = runComposeUiTest {
+        setContent {
+            OriGoTheme(darkTheme = false, brand = OriBrand.Maps) {
+                Box(Modifier.requiredWidth(1000.dp)) {
+                    WebLanding(title = "Kartarkivet", prompt = { Text("Hvem er du?", Modifier.testTag("prompt")) })
+                }
+            }
+        }
+        onNodeWithTag("prompt").assertIsDisplayed()
+        onAllNodesWithTag(WEB_LANDING_SIGN_IN_TAG).assertCountEquals(0)
+    }
+
+    @Test
     fun detUnderKortetStårIHøyreSpaltePåBredSkjerm() = runComposeUiTest {
         show(width = 1000.dp, signedIn = true, aside = true)
         val panel = onNodeWithTag(WEB_LANDING_SIGN_IN_TAG).getBoundsInRoot()

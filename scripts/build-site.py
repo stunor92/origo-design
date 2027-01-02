@@ -46,6 +46,7 @@ COMPONENT_DIRS = [
     ("components/map", "Kart (map/)"),
     ("components/timeline", "Tidslinje (timeline/)"),
     ("web", "Web (web/)"),
+    ("desktop", "Datamaskin (desktop/)"),
     ("illustration", "Illustrasjoner (illustration/)"),
 ]
 # Tegningene av utstyret med forklarende tekst, som OriGos hjelpesider viser.
