@@ -41,7 +41,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -49,6 +48,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import no.stunor.origo.ui.components.AlertStripe
 import no.stunor.origo.ui.components.BrandLogo
+import no.stunor.origo.ui.components.overlapUp
 import no.stunor.origo.ui.theme.LocalOriBrand
 import no.stunor.origo.ui.theme.OriBrand
 import no.stunor.origo.ui.theme.backgroundOrange
@@ -140,6 +140,43 @@ fun WebLanding(
     extra: (@Composable () -> Unit)? = null,
     backdrop: (@Composable (contentPadding: PaddingValues) -> Unit)? = null,
     aside: (@Composable () -> Unit)? = null,
+) = LandingPage(title, intro, features, modifier, brand, testEnvironment, signedIn, links, extra, backdrop, aside) { cardModifier ->
+    LandingPanel(panelTitle, panel, cardModifier)
+}
+
+/**
+ * Forsiden for en som er logget inn, men som ikke har noe å vise ennå: [prompt] er et
+ * [PromptCard][no.stunor.origo.ui.components.PromptCard] med det hen kan gjøre, på plassen til kortet ved siden av.
+ */
+@Composable
+fun WebLanding(
+    title: String,
+    prompt: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    brand: OriBrand = LocalOriBrand.current,
+    testEnvironment: Boolean = false,
+    links: List<WebLandingLink> = emptyList(),
+    extra: (@Composable () -> Unit)? = null,
+    backdrop: (@Composable (contentPadding: PaddingValues) -> Unit)? = null,
+    aside: (@Composable () -> Unit)? = null,
+) = LandingPage(title, "", emptyList(), modifier, brand, testEnvironment, signedIn = true, links, extra, backdrop, aside) { cardModifier ->
+    Box(cardModifier, contentAlignment = Alignment.TopCenter) { prompt() }
+}
+
+@Composable
+private fun LandingPage(
+    title: String,
+    intro: String,
+    features: List<WebLandingFeature>,
+    modifier: Modifier,
+    brand: OriBrand,
+    testEnvironment: Boolean,
+    signedIn: Boolean,
+    links: List<WebLandingLink>,
+    extra: (@Composable () -> Unit)?,
+    backdrop: (@Composable (contentPadding: PaddingValues) -> Unit)?,
+    aside: (@Composable () -> Unit)?,
+    panelCard: @Composable (Modifier) -> Unit,
 ) {
     BoxWithConstraints(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
         val wide = maxWidth >= WebLandingSideBySideMinWidth
@@ -178,7 +215,6 @@ fun WebLanding(
                     extra?.invoke()
                 }
             }
-            val panelCard: @Composable (Modifier) -> Unit = { panelModifier -> LandingPanel(panelTitle, panel, panelModifier) }
             // Først når bildet er målt: kartet bak skal ikke tilpasse utsnittet til en høyde det ikke får.
             val showBackdrop = backdrop != null && topHeight > 0.dp
             if (wide) {
@@ -521,10 +557,3 @@ private fun LandingPanel(title: String, content: @Composable () -> Unit, modifie
 
 /** Hvor mye av merkevarefargen kortet har over den tonede flaten. */
 private const val PanelTint = 0.14f
-
-/** Løfter kortet [by] opp, og trekker det fra høyden, så det ikke blir stående et hull under det. */
-private fun Modifier.overlapUp(by: Dp) = layout { measurable, constraints ->
-    val placeable = measurable.measure(constraints)
-    val dy = by.roundToPx()
-    layout(placeable.width, (placeable.height - dy).coerceAtLeast(0)) { placeable.place(0, -dy) }
-}

@@ -91,4 +91,12 @@
     <string name="profile_delete_account">Radera konto</string>
     <string name="profile_delete_confirm">Vill du radera kontot? Det går inte att ångra.</string>
     <string name="profile_delete">Radera</string>
+    <string name="desktop_menu_view">Visa</string>
+    <string name="desktop_menu_go_to">Gå till</string>
+    <string name="desktop_menu_account">Konto</string>
+    <string name="desktop_menu_help">Hjälp</string>
+    <string name="desktop_theme_system">Tema som systemet</string>
+    <string name="desktop_theme_light">Ljust tema</string>
+    <string name="desktop_theme_dark">Mörkt tema</string>
+    <string name="shortcut_tiles_more">Mer</string>
 </resources>

@@ -91,4 +91,12 @@
     <string name="profile_delete_account">Delete account</string>
     <string name="profile_delete_confirm">Do you want to delete your account? This cannot be undone.</string>
     <string name="profile_delete">Delete</string>
+    <string name="desktop_menu_view">View</string>
+    <string name="desktop_menu_go_to">Go to</string>
+    <string name="desktop_menu_account">Account</string>
+    <string name="desktop_menu_help">Help</string>
+    <string name="desktop_theme_system">Theme as the system</string>
+    <string name="desktop_theme_light">Light theme</string>
+    <string name="desktop_theme_dark">Dark theme</string>
+    <string name="shortcut_tiles_more">More</string>
 </resources>

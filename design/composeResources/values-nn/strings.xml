@@ -91,4 +91,12 @@
     <string name="profile_delete_account">Slett konto</string>
     <string name="profile_delete_confirm">Vil du slette kontoen? Det kan ikkje angrast.</string>
     <string name="profile_delete">Slett</string>
+    <string name="desktop_menu_view">Vis</string>
+    <string name="desktop_menu_go_to">Gå til</string>
+    <string name="desktop_menu_account">Konto</string>
+    <string name="desktop_menu_help">Hjelp</string>
+    <string name="desktop_theme_system">Tema som systemet</string>
+    <string name="desktop_theme_light">Lyst tema</string>
+    <string name="desktop_theme_dark">Mørkt tema</string>
+    <string name="shortcut_tiles_more">Meir</string>
 </resources>

@@ -24,11 +24,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDate
 import no.stunor.origo.ui.components.AccentCard
@@ -56,6 +57,9 @@ import no.stunor.origo.ui.components.FabAction
 import no.stunor.origo.ui.components.FilterCard
 import no.stunor.origo.ui.components.FilterCheckmarkRow
 import no.stunor.origo.ui.components.FilterRow
+import no.stunor.origo.ui.components.FrontPage
+import no.stunor.origo.ui.components.FrontPageAction
+import no.stunor.origo.ui.components.FrontPageHighlight
 import no.stunor.origo.ui.components.IconTag
 import no.stunor.origo.ui.components.InitialsAvatar
 import no.stunor.origo.ui.components.LabelBadge
@@ -72,9 +76,12 @@ import no.stunor.origo.ui.components.ProfileLink
 import no.stunor.origo.ui.components.ProfileOverview
 import no.stunor.origo.ui.components.ProfilePerson
 import no.stunor.origo.ui.components.ProfilePhotos
+import no.stunor.origo.ui.components.PromptCard
 import no.stunor.origo.ui.components.SectionHeader
 import no.stunor.origo.ui.components.SectionStatus
 import no.stunor.origo.ui.components.SelectorOption
+import no.stunor.origo.ui.components.ShortcutTile
+import no.stunor.origo.ui.components.ShortcutTiles
 import no.stunor.origo.ui.components.TextField
 import no.stunor.origo.ui.components.UsageCard
 import no.stunor.origo.ui.components.UsageCardFailed
@@ -120,6 +127,17 @@ import no.stunor.origo.ui.components.timeline.TimelineLane
 import no.stunor.origo.ui.components.timeline.TimelineLegend
 import no.stunor.origo.ui.components.timeline.TimelineTone
 import no.stunor.origo.ui.components.timeline.find
+import no.stunor.origo.ui.desktop.AppMenu
+import no.stunor.origo.ui.desktop.DesktopMenuBar
+import no.stunor.origo.ui.desktop.DesktopShell
+import no.stunor.origo.ui.desktop.MenuBar
+import no.stunor.origo.ui.desktop.MenuEntries
+import no.stunor.origo.ui.desktop.MenuEntry
+import no.stunor.origo.ui.desktop.MenuShortcut
+import no.stunor.origo.ui.desktop.desktopAccountMenu
+import no.stunor.origo.ui.desktop.desktopGoToMenu
+import no.stunor.origo.ui.desktop.desktopHelpMenu
+import no.stunor.origo.ui.desktop.desktopViewMenu
 import no.stunor.origo.ui.icons.OrigoIcons
 import no.stunor.origo.ui.illustration.EquipmentIllustration
 import no.stunor.origo.ui.illustration.EquipmentScene
@@ -245,11 +263,46 @@ val showcaseExamples: List<ShowcaseExample> = listOf(
     ShowcaseExample("WebLanding", "Bred skjerm, innlogget, kart bak", width = 1180) {
         Box(Modifier.height(640.dp)) { ExampleLanding(signedIn = true, map = true) }
     },
+    ShowcaseExample("WebLanding", "Innlogget, ingenting å vise ennå", width = 1180) {
+        Box(Modifier.height(560.dp)) { WebLanding(title = "Følg løpene dine", prompt = { ExamplePrompt() }) }
+    },
     ShowcaseExample("WebLanding", "Smal skjerm", width = 390) {
         Box(Modifier.height(1500.dp)) { ExampleLanding(signedIn = false) }
     },
     ShowcaseExample("WebLanding", "Smal skjerm, innlogget", width = 390) {
         Box(Modifier.height(900.dp)) { ExampleLanding(signedIn = true) }
+    },
+    ShowcaseExample("DesktopShell", width = 1180) {
+        Box(Modifier.height(420.dp)) { ExampleDesktopShell() }
+    },
+    ShowcaseExample("DesktopMenuBar", width = 1180) { ExampleDesktopBar() },
+    ShowcaseExample("MenuBar", width = 520) { MenuBar(listOf(exampleFileMenu())) },
+    ShowcaseExample("MenuEntries", width = 320) {
+        Surface { Column { MenuEntries(exampleFileMenu().groups, onDone = {}, mac = toggle("Mac", false)) } }
+    },
+    ShowcaseExample("FrontPage", "Telefon", width = 390) {
+        Box(Modifier.height(820.dp)) { ExampleFrontPage(columns = 4) }
+    },
+    ShowcaseExample("FrontPage", "Telefon, ingenting å vise ennå", width = 390) {
+        Box(Modifier.height(620.dp)) { FrontPage(highlight = { ExamplePrompt() }) {} }
+    },
+    ShowcaseExample("FrontPage", "Nettbrett på høykant", width = 800) {
+        Box(Modifier.height(780.dp)) { ExampleFrontPage(columns = 5) }
+    },
+    ShowcaseExample("FrontPage", "Nettbrett på tvers", width = 1180) {
+        Box(Modifier.height(640.dp)) { ExampleFrontPage(columns = 5) }
+    },
+    ShowcaseExample("FrontPageHighlight", width = 390) {
+        Box(Modifier.padding(16.dp)) { ExampleHighlight() }
+    },
+    ShowcaseExample("FrontPageAction") {
+        Box(Modifier.padding(16.dp)) { FrontPageAction(OrigoIcons.Account, "Profil", {}) }
+    },
+    ShowcaseExample("PromptCard", width = 390) {
+        Box(Modifier.padding(16.dp)) { ExamplePrompt() }
+    },
+    ShowcaseExample("ShortcutTiles", width = 390) {
+        Box(Modifier.padding(16.dp)) { ExampleTiles(columns = 4) }
     },
     ShowcaseExample("WebPageHeader", width = 520) {
         WebPageHeader(
@@ -1171,5 +1224,87 @@ private fun ExampleLandingRows(rows: List<Pair<String, String>>) {
                 }
             }
         }
+    }
+}
+
+private fun exampleFileMenu() = AppMenu(
+    "Fil",
+    listOf(
+        listOf(MenuEntry("Åpne …", MenuShortcut(Key.O, "O", ctrl = true)) {}),
+        listOf(MenuEntry("Nattløpet") {}, MenuEntry("Vårsprinten") {}),
+        listOf(MenuEntry("Lukk", MenuShortcut(Key.W, "W", ctrl = true), enabled = false) {}, MenuEntry("Avslutt") {}),
+    ),
+)
+
+@Composable
+private fun exampleMenus(): List<AppMenu> = listOf(
+    exampleFileMenu(),
+    desktopViewMenu(null, {}, WebLanguages.all, WebLanguages.Bokmal, {}),
+    desktopGoToMenu({}),
+    desktopAccountMenu({}),
+    desktopHelpMenu(listOf(MenuEntry("Hjelpesider") {}), {}),
+)
+
+@Composable
+private fun ShowcaseScope.ExampleDesktopBar() {
+    val status = text("Status", "Frakoblet")
+    DesktopMenuBar(
+        menus = exampleMenus(),
+        onOpenAccount = {},
+        status = if (status.isBlank()) null else ({ LabelBadge(status) }),
+    )
+}
+
+@Composable
+private fun ShowcaseScope.ExampleDesktopShell() = DesktopShell(menus = exampleMenus(), onOpenAccount = {}) {
+    ExampleLandingContent(loggedIn = true, backdrop = false)
+}
+
+@Composable
+private fun ShowcaseScope.ExampleHighlight() = FrontPageHighlight(
+    label = text("Når", "I morgen"),
+    title = text("Tittel", "Skogsprinten"),
+    text = text("Tekst", "28. sep., 11:00"),
+    actionLabel = text("Knappen", "Åpne løpet"),
+    onAction = {},
+)
+
+@Composable
+private fun ShowcaseScope.ExamplePrompt() = PromptCard(
+    icon = OrigoIcons.Account,
+    title = text("Tittel", "Hvem er du?"),
+    text = text("Tekst", "Legg til deg selv, så kommer løpene dine hit."),
+    actionLabel = text("Knappen", "Legg til deg selv").ifBlank { null },
+    note = text("Under", "Er du ny, oppretter du bruker underveis.").ifBlank { null },
+)
+
+@Composable
+private fun ExampleTiles(columns: Int) = ShortcutTiles(
+    tiles = listOf(
+        ShortcutTile(OrigoIcons.Settlement, "Fakturaer", {}, attention = "2 ubetalte"),
+        ShortcutTile(OrigoIcons.Fees, "Betaling", {}),
+        ShortcutTile(OrigoIcons.Event, "Kalender", {}),
+        ShortcutTile(OrigoIcons.Results, "Resultater", {}),
+        ShortcutTile(OrigoIcons.Club, "Klubbinfo", {}),
+    ),
+    columns = columns,
+    onMore = {},
+)
+
+@Composable
+private fun ShowcaseScope.ExampleFrontPage(columns: Int) = FrontPage(
+    actions = { FrontPageAction(OrigoIcons.Account, "Profil", {}) },
+    highlight = { ExampleHighlight() },
+    side = {
+        FormSection(header = "Sist åpnet") {
+            FormValueRow("Nattløpet", "22. aug.")
+            FormValueRow("Vårsprinten", "14. mai", divider = false)
+        }
+    },
+) {
+    Box(Modifier.padding(16.dp)) { ExampleTiles(columns) }
+    FormSection(header = "Oktober") {
+        FormValueRow("Tirsdagstrening", "1. okt.")
+        FormValueRow("Tredagers", "11. okt.", divider = false)
     }
 }
