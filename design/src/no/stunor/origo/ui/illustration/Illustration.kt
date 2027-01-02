@@ -57,6 +57,7 @@ import no.stunor.origo.ui.theme.courseOverprintColor
 import no.stunor.origo.ui.theme.primaryColor
 import no.stunor.origo.ui.theme.resultColor
 import no.stunor.origo.ui.theme.successColor
+import no.stunor.origo.ui.theme.weatherColor
 
 /**
  * Tegningene i designsystemet: små, animerte scener i appens farger, på en flate på 300 × 160. Hver har en
@@ -118,6 +119,9 @@ enum class OrigoIllustration(val id: String) {
 
     /** Linjene på et ark legges sammen, med mynter ved siden av. */
     Settlement("settlement"),
+
+    /** Tre o-kart legges ut, og det øverste velges. */
+    Maps("maps"),
     ;
 
     companion object {
@@ -214,6 +218,7 @@ private fun IllustrationScope.drawIllustration(illustration: OrigoIllustration) 
             OrigoIllustration.StartNumbers -> drawStartNumbers()
             OrigoIllustration.CloseRace -> drawCloseRace()
             OrigoIllustration.Settlement -> drawSettlement()
+            OrigoIllustration.Maps -> drawMaps()
         }
     }
 
@@ -238,6 +243,7 @@ internal class IllustrationPalette(
     val openArea: Color,
     val contour: Color,
     val grass: Color,
+    val water: Color,
     val bell: Color,
     /** Myntene i avgiftstegningen, med kant og ring i [orange]. */
     val coin: Color,
@@ -267,8 +273,9 @@ internal fun rememberIllustrationPalette(): IllustrationPalette {
     val result = resultColor()
     val overprint = courseOverprintColor()
     val success = successColor()
-    return remember(scheme, orange, alert, result, overprint, success) {
-        illustrationPalette(scheme, orange, alert, result, overprint, success)
+    val water = weatherColor()
+    return remember(scheme, orange, alert, result, overprint, success, water) {
+        illustrationPalette(scheme, orange, alert, result, overprint, success, water)
     }
 }
 
@@ -279,6 +286,7 @@ private fun illustrationPalette(
     result: Color,
     overprint: Color,
     success: Color,
+    water: Color,
 ) = IllustrationPalette(
     // Samme som illustrationPaperColor().
     paper = scheme.surfaceContainerLow,
@@ -294,6 +302,7 @@ private fun illustrationPalette(
     openArea = alert.copy(alpha = 0.35f),
     contour = orange.copy(alpha = 0.5f),
     grass = success.copy(alpha = 0.3f),
+    water = water.copy(alpha = 0.45f),
     bell = alert,
     coin = alert,
     banknote = success,

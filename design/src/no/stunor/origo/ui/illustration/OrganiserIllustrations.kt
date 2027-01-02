@@ -2,13 +2,15 @@ package no.stunor.origo.ui.illustration
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.text.font.FontWeight
 import no.stunor.origo.ui.components.ControlMarkerShape
 import no.stunor.origo.ui.components.drawControlSymbol
 
-// Arrangørens jobber rundt løpet: fri start, innbydelse, filer og kart, startnummer, avslutning og oppgjør.
+// Arrangørens jobber rundt løpet: fri start, innbydelse, filer og kart, kart, startnummer, avslutning og oppgjør.
 // Koordinatene er skissenes, i en flate på 300 × 160.
 
 private object OrganiserPaths {
@@ -26,6 +28,20 @@ private object OrganiserPaths {
     /** Baksiden av mappa. Den er åpen nederst, bak forsiden ([folderFront]). */
     val folderBack by lazy { svgPath("M60 104 V48 a8 8 0 0 1 8 -8 h44 l14 16 h106 a8 8 0 0 1 8 8 V104") }
     val folderFront by lazy { svgPath("M52 84 h196 l-10 46 a10 10 0 0 1 -10 8 H72 a10 10 0 0 1 -10 -8z") }
+
+    // Terrenget på et o-kart, i en flate på 114 × 90.
+    val terrainOpen by lazy { svgPath("M0 55.8 C22.8 40.5 39.9 72 62.7 63 S96.9 45 114 55.8 V90 H0Z") }
+    val terrainForest by lazy { svgPath("M75.2 0 C68.4 18 88.9 30.6 114 27 V0Z") }
+    val terrainLake by lazy { svgPath("M77.5 66.6 c5.7 -10.8 22.8 -9 22.8 1.8 s-6.8 12.6 -14.8 9.9 s-11.4 -4.5 -8 -11.7z") }
+    val terrainContours by lazy {
+        listOf(
+            svgPath("M11.4 30.6 C11.4 3.6 61.6 1.8 61.6 28.8 S16 59.4 11.4 30.6Z"),
+            svgPath("M18.7 30.6 C18.7 12.2 52.8 11 52.8 28.8 S21.8 50.2 18.7 30.6Z"),
+            svgPath("M26 30.6 C26 20.9 44 20.2 44 28.8 S27.6 41 26 30.6Z"),
+        )
+    }
+    val terrainTrail by lazy { svgPath("M0 77.4 C28.5 66.6 45.6 88.2 66.1 54 S82.1 27 114 39.6") }
+
     val check by lazy { svgPath("M-4 0 l3 3 l5 -6") }
 }
 
@@ -80,6 +96,42 @@ internal fun IllustrationScope.drawFilesAndMaps() {
     drawPath(OrganiserPaths.folderFront, colors.card)
     drawPath(OrganiserPaths.folderFront, colors.orange.copy(alpha = 0.35f))
     drawPath(OrganiserPaths.folderFront, colors.orange, style = roundStroke(3f))
+}
+
+/** Kart: to o-kart legges bak, det valgte foran, og haken kommer på til slutt. */
+internal fun IllustrationScope.drawMaps() {
+    rising(0f, x = 34f, y = 42f) { group(degrees = -9f, scale = 0.875f) { mapSheet(chosen = false) } }
+    rising(0.08f, x = 158f, y = 20f) { group(degrees = 8f, scale = 0.875f) { mapSheet(chosen = false) } }
+    rising(0.18f, x = 86f, y = 34f) { mapSheet(chosen = true) }
+    group(dx = 210f, dy = 40f, scale = pop(0.3f)) {
+        drawCircle(colors.card, 16f, Offset.Zero)
+        drawCircle(colors.banknote, 14f, Offset.Zero)
+        group(scale = 1.5f) { drawPath(OrganiserPaths.check, colors.onBanknote, style = roundStroke(2.2f)) }
+    }
+}
+
+/** Et o-kart på et ark, 128 × 104. Det [chosen] har kant i appens farge og vann, så det skiller seg ut. */
+private fun IllustrationScope.mapSheet(chosen: Boolean) {
+    box(0f, 0f, 128f, 104f, 5f, colors.card)
+    group(dx = 7f, dy = 7f) {
+        clipped(114f, 90f) {
+            drawPath(OrganiserPaths.terrainOpen, colors.openArea)
+            drawPath(OrganiserPaths.terrainForest, colors.grass)
+            if (chosen) {
+                // Papiret under, så vannet er blått og ikke blandet med det gule.
+                drawPath(OrganiserPaths.terrainLake, colors.card)
+                drawPath(OrganiserPaths.terrainLake, colors.water)
+            }
+            OrganiserPaths.terrainContours.forEach { drawPath(it, colors.contour, style = roundStroke(1.5f)) }
+            drawPath(
+                OrganiserPaths.terrainTrail,
+                colors.ink,
+                style = Stroke(1.6f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 3f))),
+            )
+        }
+    }
+    val edge = if (chosen) colors.orange else colors.cardEdge
+    card(0f, 0f, 128f, 104f, 5f, Color.Transparent, edge, if (chosen) 3f else 1.5f)
 }
 
 /** Startnummer: tre numre legges ut etter hverandre. */
@@ -142,3 +194,7 @@ private inline fun IllustrationScope.rising(start: Float, x: Float = 0f, y: Floa
     val shown = a(start)
     group(alpha = shown, dx = x, dy = y + 12f * (1f - shown)) { block() }
 }
+
+/** [block] klippet til en flate på [w] × [h] fra origo. */
+private inline fun IllustrationScope.clipped(w: Float, h: Float, crossinline block: () -> Unit) =
+    clipRect(0f, 0f, w, h) { block() }
