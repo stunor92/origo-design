@@ -122,6 +122,9 @@ enum class OrigoIllustration(val id: String) {
 
     /** Tre o-kart legges ut, og det øverste velges. */
     Maps("maps"),
+
+    /** En faktura med linjer og en sum, og et godkjent segl over hjørnet. */
+    Licence("licence"),
     ;
 
     companion object {
@@ -219,6 +222,7 @@ private fun IllustrationScope.drawIllustration(illustration: OrigoIllustration) 
             OrigoIllustration.CloseRace -> drawCloseRace()
             OrigoIllustration.Settlement -> drawSettlement()
             OrigoIllustration.Maps -> drawMaps()
+            OrigoIllustration.Licence -> drawLicence()
         }
     }
 

@@ -9,8 +9,9 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.text.font.FontWeight
 import no.stunor.origo.ui.components.ControlMarkerShape
 import no.stunor.origo.ui.components.drawControlSymbol
+import no.stunor.origo.ui.icons.OrigoIcons
 
-// Arrangørens jobber rundt løpet: fri start, innbydelse, filer og kart, kart, startnummer, avslutning og oppgjør.
+// Arrangørens jobber rundt løpet: fri start, innbydelse, filer og kart, kart, startnummer, avslutning, oppgjør og lisens.
 // Koordinatene er skissenes, i en flate på 300 × 160.
 
 private object OrganiserPaths {
@@ -43,6 +44,10 @@ private object OrganiserPaths {
     val terrainTrail by lazy { svgPath("M0 77.4 C28.5 66.6 45.6 88.2 66.1 54 S82.1 27 114 39.6") }
 
     val check by lazy { svgPath("M-4 0 l3 3 l5 -6") }
+
+    /** Kanten og haken i `OrigoIcons.Licence`, på ikonets 256 × 256. */
+    val seal by lazy { iconPaths(OrigoIcons.Licence) }
+    val ribbon by lazy { svgPath("M-14 8 L-22 46 L-10 40 L-3 46 L0 30 L3 46 L10 40 L22 46 L14 8Z") }
 }
 
 /** Fri start: løperne går når de er klare, én etter én. */
@@ -188,6 +193,43 @@ internal fun IllustrationScope.drawSettlement() {
         }
     }
 }
+
+/** Lisens: en faktura med linjer, beløp og sum, og seglet som settes på hjørnet. */
+internal fun IllustrationScope.drawLicence() {
+    card(66f, 10f, 122f, 140f, 6f, colors.card, colors.cardEdge)
+    // Avsenderen til venstre, fakturanummeret og datoen til høyre.
+    box(78f, 22f, 44f, 10f, 3f, colors.orange)
+    box(146f, 22f, 30f, 4f, 2f, colors.faintLine)
+    box(152f, 30f, 24f, 4f, 2f, colors.faintLine)
+    drawLine(colors.cardEdge, Offset(78f, 46f), Offset(176f, 46f), 1.5f)
+    listOf(46f to 18f, 38f to 22f, 42f to 16f).forEachIndexed { i, (text, amount) ->
+        val y = 55f + 13f * i
+        rising(0.08f * i) {
+            box(78f, y, text, 5f, 2f, colors.faintLine)
+            box(176f - amount, y, amount, 5f, 2f, colors.nameLine)
+        }
+    }
+    dashed(Offset(78f, 96f), Offset(176f, 96f), colors.faintLine)
+    rising(0.28f) {
+        box(78f, 104f, 26f, 8f, 3f, colors.ink)
+        box(134f, 104f, 36f, 8f, 3f, colors.ink)
+    }
+    val seal = Offset(204f, 112f)
+    group(scale = pop(0.38f), pivot = seal) {
+        group(dx = seal.x, dy = seal.y) { drawPath(OrganiserPaths.ribbon, colors.coin) }
+        group(dx = seal.x - 128f * SEAL_SCALE, dy = seal.y - 126f * SEAL_SCALE, scale = SEAL_SCALE) {
+            val (edge, check) = OrganiserPaths.seal
+            // Kortfargen rundt seglet skiller det fra arket og båndet.
+            drawPath(edge, colors.card, style = roundStroke(44f))
+            drawPath(edge, colors.orange)
+            drawPath(edge, colors.orange, style = roundStroke(20f))
+            drawPath(check, colors.onOrange, style = roundStroke(24f))
+        }
+    }
+}
+
+/** Seglet er tegnet i ikonets rutenett på 256, og blir 52 enheter bredt her. */
+private const val SEAL_SCALE = 52f / 220f
 
 /** [block] med origo i ([x], [y]), som stiger 12 enheter på plass fra [start]. */
 private inline fun IllustrationScope.rising(start: Float, x: Float = 0f, y: Float = 0f, block: () -> Unit) {
