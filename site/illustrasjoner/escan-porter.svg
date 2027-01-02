@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="640" height="300" role="img">
+  <path d="M16,0H304A16,16 0 0 1 320,16V134A16,16 0 0 1 304,150H16A16,16 0 0 1 0,134V16A16,16 0 0 1 16,0Z" fill="#F6E5D9"/>
+  <g transform="translate(85 32) scale(1)">
+    <path d="M14,0H136A14,14 0 0 1 150,14V46A14,14 0 0 1 136,60H14A14,14 0 0 1 0,46V14A14,14 0 0 1 14,0Z" fill="#D81B1E"/>
+    <path d="M16,8H134A8,8 0 0 1 142,16V44A8,8 0 0 1 134,52H16A8,8 0 0 1 8,44V16A8,8 0 0 1 16,8Z" fill="#A21511"/>
+    <path d="M23,16H43A3,3 0 0 1 46,19V39A3,3 0 0 1 43,42H23A3,3 0 0 1 20,39V19A3,3 0 0 1 23,16Z" fill="#1E1C1B"/>
+    <path d="M28,34H38A1,1 0 0 1 39,35V39A1,1 0 0 1 38,40H28A1,1 0 0 1 27,39V35A1,1 0 0 1 28,34Z" fill="#77706B"/>
+    <path d="M25.5,19H25.9A0.5,0.5 0 0 1 26.4,19.5V24.5A0.5,0.5 0 0 1 25.9,25H25.5A0.5,0.5 0 0 1 25,24.5V19.5A0.5,0.5 0 0 1 25.5,19Z" fill="#77706B"/>
+    <path d="M28.5,19H28.9A0.5,0.5 0 0 1 29.4,19.5V24.5A0.5,0.5 0 0 1 28.9,25H28.5A0.5,0.5 0 0 1 28,24.5V19.5A0.5,0.5 0 0 1 28.5,19Z" fill="#77706B"/>
+    <path d="M31.5,19H31.9A0.5,0.5 0 0 1 32.4,19.5V24.5A0.5,0.5 0 0 1 31.9,25H31.5A0.5,0.5 0 0 1 31,24.5V19.5A0.5,0.5 0 0 1 31.5,19Z" fill="#77706B"/>
+    <path d="M34.5,19H34.9A0.5,0.5 0 0 1 35.4,19.5V24.5A0.5,0.5 0 0 1 34.9,25H34.5A0.5,0.5 0 0 1 34,24.5V19.5A0.5,0.5 0 0 1 34.5,19Z" fill="#77706B"/>
+    <path d="M37.5,19H37.9A0.5,0.5 0 0 1 38.4,19.5V24.5A0.5,0.5 0 0 1 37.9,25H37.5A0.5,0.5 0 0 1 37,24.5V19.5A0.5,0.5 0 0 1 37.5,19Z" fill="#77706B"/>
+    <path d="M40.5,19H40.9A0.5,0.5 0 0 1 41.4,19.5V24.5A0.5,0.5 0 0 1 40.9,25H40.5A0.5,0.5 0 0 1 40,24.5V19.5A0.5,0.5 0 0 1 40.5,19Z" fill="#77706B"/>
+    <path d="M62,22L67,17H81L86,22V41H62Z" fill="#1E1C1B"/>
+    <path d="M68.5,26H79.5A1.5,1.5 0 0 1 81,27.5V33.5A1.5,1.5 0 0 1 79.5,35H68.5A1.5,1.5 0 0 1 67,33.5V27.5A1.5,1.5 0 0 1 68.5,26Z" fill="#77706B"/>
+    <path d="M103,25H133A3,3 0 0 1 136,28V32A3,3 0 0 1 133,35H103A3,3 0 0 1 100,32V28A3,3 0 0 1 103,25Z" fill="#1E1C1B"/>
+    <path d="M109,30A9,9 0 1 1 127,30A9,9 0 1 1 109,30Z" fill="#1E1C1B"/>
+    <path d="M66,14H82A7,7 0 0 1 89,21V37A7,7 0 0 1 82,44H66A7,7 0 0 1 59,37V21A7,7 0 0 1 66,14Z" fill="none" stroke="#FF812B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="118" y="118" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A2A1E">Serieport</text>
+  <text x="118" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#8C7B6E">seriell skriver</text>
+  <text x="159" y="22" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#B85614">USB: PC, telefon og lading</text>
+  <text x="205" y="118" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A2A1E">Strekkode</text>
+  <text x="205" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#8C7B6E">og QR</text>
+  <path d="M118,105V80" fill="none" stroke="#8C7B6E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205,105V80" fill="none" stroke="#8C7B6E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
