@@ -1258,6 +1258,7 @@ final enum class no.stunor.origo.ui.illustration/OrigoIllustration : kotlin/Enum
     enum entry FreeStart // no.stunor.origo.ui.illustration/OrigoIllustration.FreeStart|null[0]
     enum entry Invitation // no.stunor.origo.ui.illustration/OrigoIllustration.Invitation|null[0]
     enum entry Licence // no.stunor.origo.ui.illustration/OrigoIllustration.Licence|null[0]
+    enum entry Maps // no.stunor.origo.ui.illustration/OrigoIllustration.Maps|null[0]
     enum entry MassStart // no.stunor.origo.ui.illustration/OrigoIllustration.MassStart|null[0]
     enum entry Officials // no.stunor.origo.ui.illustration/OrigoIllustration.Officials|null[0]
     enum entry Overall // no.stunor.origo.ui.illustration/OrigoIllustration.Overall|null[0]
