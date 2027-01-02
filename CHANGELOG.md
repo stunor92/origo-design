@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.0](https://github.com/stunor92/origo-design/compare/1.18.0...1.19.0) (2027-01-02)
+
+
+### Features
+
+* **illustration:** add a drawing for the licence ([#116](https://github.com/stunor92/origo-design/issues/116)) ([1aa163e](https://github.com/stunor92/origo-design/commit/1aa163ed2c8214a37aa7d8536be562c8ad060040))
+
 ## [1.18.0](https://github.com/stunor92/origo-design/compare/1.17.0...1.18.0) (2027-01-02)
 
 
