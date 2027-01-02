@@ -109,7 +109,7 @@ Komponentene i `design/.../ui/components/` og `design/.../ui/web/` er de delte b
 
 Tegningene er små scener i appenes farger. De følger merkevaren og temaet, og de har ingen tekst som må oversettes: teksten ved siden av sier hva de viser. Det er to slags.
 
-- **Animerte tegninger** (`OrigoIllustration`, vist med `Illustration`): tolv scener på en flate på 300 × 160, som veiviseren i OriGo bruker til hvert steg. De går i løkke på fem sekunder når skjermen tillater det, og står ellers på plakatbildet, der alt er kommet inn. Redusert bevegelse i systemet stopper dem.
+- **Animerte tegninger** (`OrigoIllustration`, vist med `Illustration`): små scener på en flate på 300 × 160, som veiviseren i OriGo bruker til hvert steg. De går i løkke på fem sekunder når skjermen tillater det, og står ellers på plakatbildet, der alt er kommet inn. Redusert bevegelse i systemet stopper dem.
 - **Utstyret** (`EquipmentScene`, vist med `EquipmentIllustration`): eScan2, skriveren, ETS mini og maskinene de kobles til, tegnet av `scripts/equipment-illustrations.py`. Samme tegning blir en vektortegning uten tekst til appene og en SVG med forklarende tekst til OriGos hjelpesider, i [`illustrasjoner/utstyr/`](illustrasjoner/utstyr/). Under ser du SVG-ene.
 
 En ny tegning lages her, i samme stil: flate former i fargene fra temaet, runde streker, ingen skygger og ingen tekst i appene. Endre en tegning i kilden og kjør skriptet på nytt; de genererte filene endres aldri for hånd.

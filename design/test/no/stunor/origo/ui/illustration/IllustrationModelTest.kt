@@ -18,7 +18,7 @@ class IllustrationModelTest {
             listOf(
                 "entries", "courses", "classes-and-courses", "forking", "start-times", "fees", "rental-cards",
                 "officials", "publish", "overall", "relay-numbers", "mass-start", "free-start", "invitation",
-                "files-and-maps", "start-numbers", "close-race", "settlement",
+                "files-and-maps", "start-numbers", "close-race", "settlement", "licence",
             ),
             OrigoIllustration.entries.map { it.id },
         )

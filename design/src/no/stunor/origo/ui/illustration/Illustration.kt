@@ -118,6 +118,9 @@ enum class OrigoIllustration(val id: String) {
 
     /** Linjene på et ark legges sammen, med mynter ved siden av. */
     Settlement("settlement"),
+
+    /** En faktura med linjer og en sum, og et godkjent segl over hjørnet. */
+    Licence("licence"),
     ;
 
     companion object {
@@ -214,6 +217,7 @@ private fun IllustrationScope.drawIllustration(illustration: OrigoIllustration) 
             OrigoIllustration.StartNumbers -> drawStartNumbers()
             OrigoIllustration.CloseRace -> drawCloseRace()
             OrigoIllustration.Settlement -> drawSettlement()
+            OrigoIllustration.Licence -> drawLicence()
         }
     }
 
