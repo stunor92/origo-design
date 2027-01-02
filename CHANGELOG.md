@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.0](https://github.com/stunor92/origo-design/compare/1.19.0...1.20.0) (2027-01-02)
+
+
+### Features
+
+* **desktop:** add the desktop shell, the app front page and the prompt card ([#119](https://github.com/stunor92/origo-design/issues/119)) ([e20f4bd](https://github.com/stunor92/origo-design/commit/e20f4bdf0d48f702d20be2f0282b68f43f75e198))
+
 ## [1.19.0](https://github.com/stunor92/origo-design/compare/1.18.0...1.19.0) (2027-01-02)
 
 
