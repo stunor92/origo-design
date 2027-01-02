@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.0](https://github.com/stunor92/origo-design/compare/1.17.0...1.18.0) (2027-01-02)
+
+
+### Features
+
+* **illustration:** add a drawing for choosing a map ([#114](https://github.com/stunor92/origo-design/issues/114)) ([34a2f2d](https://github.com/stunor92/origo-design/commit/34a2f2d07d64d15d0b6edeeb75271d5b794c9c35))
+
 ## [1.17.0](https://github.com/stunor92/origo-design/compare/1.16.0...1.17.0) (2027-01-01)
 
 
