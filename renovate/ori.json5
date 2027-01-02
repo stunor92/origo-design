@@ -22,7 +22,7 @@
   enabledManagers: ['custom.regex', 'github-actions', 'dockerfile', 'npm'],
 
   timezone: 'Europe/Oslo',
-  // Én bunke i uka for andres pakker. Våre egne slipper køen (se packageRules).
+  // Én bunke i uka, både for andres pakker og for våre egne biblioteker.
   schedule: ['before 6am on monday'],
 
   // `chore(deps): …` går gjennom pr-title.yml, og release-please skjuler
@@ -270,17 +270,28 @@
     },
     {
       // Våre egne biblioteker (origo-design, origo-account, ocad, ocad-compose,
-      // oricourse core, oridrive domain) tas inn med en gang de er publisert,
-      // også major: et major-bump som krever endringer i koden blir rødt i CI og står åpent,
-      // ett som bygger er trygt å ta.
+      // oricourse core, oridrive domain) tas inn samlet, én PR i uka. De gis ut
+      // flere ganger om dagen, og med en PR for hver utgivelse gikk en stor del av
+      // CI-tiden til bump. Haster en rettelse, kryss av for gruppen i Dependency
+      // Dashboard, eller løft versjonen i PR-en som trenger den.
+      //
+      // Major går i samme PR (`separateMajorMinor: false`): bibliotekene er bygd mot
+      // hverandre og skal løftes sammen. Krever en major endringer i koden, blir PR-en
+      // rød i CI og står åpen. Da holder den igjen de andre til den er ordnet.
+      //
+      // Ventetiden på tre dager gjelder ikke, siden utgivelsene er våre egne.
+      // `prPriority` gjør at PR-en ikke blir stående bak andres pakker i
+      // `prHourlyLimit`.
       //
       // `fix(deps)` i stedet for `chore(deps)`: da lager release-please en
       // release av appen, så en rettelse i et bibliotek faktisk når brukerne.
       // Bibliotekene selv (origo-account) overstyrer dette i sin egen fil.
-      description: 'Egne biblioteker: straks, alle versjoner, automerge',
+      description: 'Egne biblioteker: én samlet PR i uka, alle versjoner, automerge',
       matchPackageNames: ['/^no\\.stunor\\./'],
-      schedule: ['at any time'],
+      groupName: 'origo libraries',
+      separateMajorMinor: false,
       minimumReleaseAge: null,
+      prPriority: 10,
       automerge: true,
       semanticCommitType: 'fix',
     },
